@@ -101,11 +101,11 @@
 
   "venue": {
     "label": "Location",
-    "title": "New Delhi",
-    "body": "The venue is being finalised. Shortlisted: Bharat Mandapam and Yashobhoomi, New Delhi.",
+    "title": "Bharat Mandapam",
+    "body": "Pragati Maidan, New Delhi — India's premier international convention and exhibition centre.",
     "date": "Dates to be announced · 2027",
-    "cta": "Get directions (soon)",
-    "ctaUrl": "#"
+    "cta": "Get directions",
+    "ctaUrl": "https://maps.google.com/?q=Bharat+Mandapam,+Pragati+Maidan,+New+Delhi"
   },
 
   "getInvolved": {
@@ -133,7 +133,7 @@
     },
     {
       "q": "When and where is it?",
-      "a": "Dates and venue are being finalised for 2027 in New Delhi. The shortlisted venues are Bharat Mandapam and Yashobhoomi. Join the waitlist to be notified first."
+      "a": "PsyCon takes place at Bharat Mandapam, Pragati Maidan, New Delhi. Dates are being finalised for 2027 — join the waitlist to be notified first."
     },
     {
       "q": "Do I need any experience with psychedelics or meditation?",
