@@ -74,8 +74,11 @@ body {
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;                      /* never allow horizontal scroll */
+  -webkit-tap-highlight-color: transparent;
 }
-img { max-width: 100%; display: block; }
+img, video, canvas, svg, iframe { max-width: 100%; }
+img { display: block; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
 
@@ -89,6 +92,16 @@ h1, h2, h3, h4 {
 }
 
 ::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* Grid/flex children must be allowed to shrink below their min-content width,
+   otherwise long content overflows the viewport on phones. Apply liberally. */
+.pillars > *,
+.stats__grid > *,
+.halls > *,
+.tiers > *,
+.gi > *,
+.speakers > *,
+.footer__inner > * { min-width: 0; }
 
 /* ============================================================================
    Layout utilities
@@ -425,6 +438,15 @@ h1, h2, h3, h4 {
   gap: var(--space-6);
   align-items: start;
 }
+/* min-width: 0 lets grid/flex items shrink below their min-content so long
+   content wraps instead of forcing horizontal overflow on small screens. */
+.day__grid > *,
+.track,
+.track__head,
+.track__name,
+.track__kind,
+.item,
+.item > div { min-width: 0; }
 .track { background: var(--surface); border: 1px solid var(--line); }
 .track__head {
   padding: var(--space-5) var(--space-6);
@@ -435,6 +457,7 @@ h1, h2, h3, h4 {
   gap: var(--space-3);
 }
 .track__name { font-family: var(--font-display); font-weight: 900; font-size: var(--text-lg); }
+.track__kind { white-space: nowrap; }
 .track--main .track__head { background: var(--ink); color: var(--on-dark); }
 .track--workshop .track__head { background: var(--accent-2); color: var(--accent-2-ink); }
 .track__kind {
@@ -711,7 +734,15 @@ h1, h2, h3, h4 {
 
 /* ============================================================================
    Responsive
+   ----------------------------------------------------------------------------
+   Mobile-first is a hard requirement for this project — see AGENTS.md.
+   Breakpoints: 1020px (tablet), 760px (phone), 520px (small phone).
+   Rules to always respect on mobile:
+     • No horizontal scrolling (body overflow-x: clip + sized elements).
+     • Display type scales down to fit narrow viewports.
+     • Touch targets >= ~44px.
    ========================================================================== */
+
 @media (max-width: 1020px) {
   .pillars { grid-template-columns: repeat(2, 1fr); }
   .pillar { grid-column: span 1; }
@@ -721,22 +752,61 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 760px) {
+  .container { padding: 0 20px; }
+
+  /* Nav: collapse into a hamburger menu with full-height links */
   .nav__links, .nav__cta { display: none; }
-  .nav__toggle { display: flex; margin-left: auto; }
+  .nav__toggle {
+    display: flex;
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
   .nav.is-open { flex-wrap: wrap; }
   .nav.is-open .nav__links {
     display: flex;
     flex-direction: column;
     width: 100%;
     order: 3;
-    gap: var(--space-3);
+    gap: 0;
     padding-top: var(--space-3);
   }
+  .nav.is-open .nav__links a { padding: var(--space-3) 0; }
+
+  /* Type scales down to fit narrow screens */
+  .hero__title { font-size: clamp(30px, 12vw, 56px); letter-spacing: -0.02em; }
+  .hero__sub { font-size: var(--text-base); }
+  .hero__actions { flex-direction: column; align-items: stretch; }
+  .hero__actions .btn { width: 100%; }
+  .section-title { font-size: clamp(28px, 9vw, 40px); }
+  .venue__title { font-size: clamp(40px, 13vw, 64px); }
+  .venue__body { font-size: var(--text-base); }
+
+  /* Stats: 2-up with smaller numerals */
+  .stats__grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-5); }
+  .stat__value { font-size: clamp(28px, 9vw, 44px); }
+
+  /* Tabs: full-width, two equal columns */
+  .tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .tab { width: 100%; padding: 12px 12px; }
+
   .day__grid, .halls { grid-template-columns: 1fr; }
   .tiers { grid-template-columns: 1fr; }
   .item { grid-template-columns: 1fr; gap: 2px; }
   .speakers { grid-template-columns: repeat(2, 1fr); }
   .footer__legal { flex-direction: column; gap: var(--space-2); }
+  .footer__inner { flex-direction: column; }
   .section { padding: var(--space-7) 0; }
   .hero { padding: var(--space-7) 0; }
+  .modal__panel { padding: var(--space-6); }
+}
+
+@media (max-width: 520px) {
+  .pillars { grid-template-columns: 1fr; }
+  .gi { grid-template-columns: 1fr; }
+  .announce { padding: 10px 16px; font-size: var(--text-xs); }
+  .tier { padding: var(--space-5); }
+  .hero__ring { width: 90vw; }
 }
