@@ -1,0 +1,86 @@
+# PsyCon Delhi 2027 — Website
+
+Single-page marketing site for **PsyCon Delhi 2027**, modelled on the editorial
+style of [tryp.de](https://tryp.de). Built as a static site on **Cloudflare
+Workers** (deployed with `wrangler`).
+
+## Stack
+
+- **Static site** — plain HTML/CSS/JS, no build step.
+- **Cloudflare Workers** — serves static assets from `public/` plus one dynamic
+  endpoint (`POST /api/waitlist`) backed by KV.
+- **Design tokens** — every colour, font and shape is a CSS custom property.
+
+## Project layout
+
+```
+public/
+  index.html        # page shell / template
+  styles.css        # design tokens (:root) + all component styles
+  main.js           # renders content.json + programme.json into the page
+  content.json      # editable copy: hero, about, tickets, venue, FAQ, socials…
+  programme.json    # the full 2-day schedule (editable)
+  theme.json        # optional design-token overrides (re-theme without CSS)
+src/
+  index.js          # Worker: serves assets + /api/waitlist
+wrangler.jsonc      # deployment config (KV namespace, assets binding)
+```
+
+## How to edit content
+
+All copy, prices, dates and the schedule live in **JSON**, so non-developers can
+edit the site without touching code:
+
+| What you want to change        | Where                                            |
+| ------------------------------ | ------------------------------------------------ |
+| Ticket prices / tiers / features | `public/content.json` → `tickets`              |
+| Dates, venue, city             | `public/content.json` → `hero`, `venue`          |
+| Hero / about / FAQ / socials   | `public/content.json`                            |
+| The 2-day schedule             | `public/programme.json`                          |
+| Speakers (add names when ready)| `public/content.json` → `speakers.items`         |
+
+## How to re-theme
+
+There are two ways, both safe:
+
+1. **CSS tokens (recommended for UI/UX people).** Edit the `:root` block at the
+   top of `public/styles.css`. It is the source of truth for colours, fonts,
+   radii and spacing. Rename-free: just change a value and the whole site updates.
+2. **Quick palette experiments (no CSS).** Edit `public/theme.json`. Values
+   there override the CSS defaults at runtime. Delete `theme.json` (or any key)
+   to fall back to the CSS defaults.
+
+A few useful tokens:
+
+| Token         | Default   | Purpose                     |
+| ------------- | --------- | --------------------------- |
+| `--bg`        | `#F5F3EB` | page background (cream)     |
+| `--ink`       | `#08070C` | primary text (near-black)   |
+| `--accent`    | `#C6F135` | acid-lime primary accent    |
+| `--accent-2`  | `#7A5CFF` | electric-violet secondary   |
+| `--dark`      | `#08070C` | inverse section background  |
+| `--font-display` | Archivo | headings / display type   |
+| `--font-body` | Inter     | body text                   |
+
+## Run locally
+
+```sh
+wrangler dev
+```
+
+Then open the printed `http://localhost:8787` (the waitlist form also works
+locally, writing to your local KV).
+
+## Deploy
+
+```sh
+wrangler deploy
+```
+
+This publishes to your `*.workers.dev` subdomain.
+
+## Waitlist backend
+
+`POST /api/waitlist` accepts JSON `{ name, email, tier }`, validates the email,
+and stores a lead in the `WAITLIST` KV namespace. Keys are `wl:<email>` (one
+lead per address).

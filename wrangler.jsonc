@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "psycon2027",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-16",
+
+  // Static assets are served from ./public. Any request that doesn't match a
+  // file falls through to the Worker (src/index.js), which handles /api/waitlist.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+
+  "kv_namespaces": [
+    {
+      "binding": "WAITLIST",
+      "id": "a2bcbee1396547ec990b72e7d4d6a947"
+    }
+  ]
+}

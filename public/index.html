@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PsyCon Delhi 2027 — The Ancient. The New.</title>
+<meta name="description" content="PsyCon Delhi 2027 — an evidence-based forum on psychedelic science, harm reduction and the future of consciousness in the age of AI. New Delhi, 2027.">
+<meta property="og:title" content="PsyCon Delhi 2027 — The Ancient. The New.">
+<meta property="og:description" content="An evidence-based forum on psychedelic science, harm reduction and the future of consciousness in the age of AI.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308070C'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='900' fill='%23C6F135' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- Announcement bar -->
+  <div class="announce" id="announce" hidden>
+    <span class="announce__text" id="announce-text"></span>
+    <a class="announce__cta" id="announce-cta" href="#tickets"></a>
+  </div>
+
+  <!-- Header / nav -->
+  <header class="nav" id="site-nav">
+    <a class="nav__logo" href="#top" id="nav-logo">PSYCON</a>
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#programme">Programme</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#venue">Venue</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--dark nav__cta" href="#tickets" id="nav-cta">Get Tickets</a>
+    <button class="nav__toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero__art" aria-hidden="true">
+        <span class="hero__ring"></span>
+        <span class="hero__blob hero__blob--a"></span>
+        <span class="hero__blob hero__blob--b"></span>
+      </div>
+      <div class="container hero__inner">
+        <p class="hero__kicker" id="hero-kicker"></p>
+        <h1 class="hero__title">
+          <span id="hero-line1"></span>
+          <span id="hero-line2"></span>
+        </h1>
+        <p class="hero__sub" id="hero-sub"></p>
+        <div class="hero__actions">
+          <a class="btn btn--accent" id="hero-cta" href="#tickets"></a>
+          <a class="btn btn--ghost" id="hero-secondary" href="#programme"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / pillars -->
+    <section class="section" id="about">
+      <div class="container">
+        <p class="eyebrow" id="about-label"></p>
+        <h2 class="section-title" id="about-title"></h2>
+        <p class="lede" id="about-body"></p>
+        <p class="eyebrow eyebrow--mt" id="pillars-label"></p>
+        <div class="pillars" id="pillars"></div>
+      </div>
+    </section>
+
+    <!-- Stats band -->
+    <section class="stats" id="stats">
+      <div class="container stats__grid" id="stats-grid"></div>
+    </section>
+
+    <!-- Two halls -->
+    <section class="section" id="halls">
+      <div class="container">
+        <p class="eyebrow">Two-hall experience</p>
+        <h2 class="section-title">Choose how you explore.</h2>
+        <div class="halls" id="halls-grid"></div>
+      </div>
+    </section>
+
+    <!-- Programme -->
+    <section class="section section--tint" id="programme">
+      <div class="container">
+        <p class="eyebrow" id="programme-label"></p>
+        <h2 class="section-title" id="programme-title"></h2>
+        <p class="lede" id="programme-body"></p>
+        <div class="tabs" id="programme-tabs" role="tablist" aria-label="Days"></div>
+        <div class="programme" id="programme-days"></div>
+      </div>
+    </section>
+
+    <!-- Speakers -->
+    <section class="section" id="speakers">
+      <div class="container">
+        <p class="eyebrow" id="speakers-label"></p>
+        <h2 class="section-title" id="speakers-title"></h2>
+        <div id="speakers-grid"></div>
+      </div>
+    </section>
+
+    <!-- Tickets -->
+    <section class="section section--tint" id="tickets">
+      <div class="container">
+        <p class="eyebrow" id="tickets-label"></p>
+        <h2 class="section-title" id="tickets-title"></h2>
+        <p class="lede" id="tickets-note"></p>
+        <div class="tiers" id="ticket-tiers"></div>
+      </div>
+    </section>
+
+    <!-- Venue -->
+    <section class="venue" id="venue">
+      <div class="container venue__inner">
+        <p class="eyebrow eyebrow--dark" id="venue-label"></p>
+        <h2 class="venue__title" id="venue-title"></h2>
+        <p class="venue__body" id="venue-body"></p>
+        <p class="venue__date" id="venue-date"></p>
+        <a class="btn btn--accent" id="venue-cta" href="#"></a>
+      </div>
+    </section>
+
+    <!-- Get involved -->
+    <section class="section" id="get-involved">
+      <div class="container">
+        <p class="eyebrow" id="gi-label"></p>
+        <h2 class="section-title" id="gi-title"></h2>
+        <p class="lede" id="gi-body"></p>
+        <div class="gi" id="gi-grid"></div>
+        <a class="btn btn--dark" id="gi-cta" href="mailto:hello@psycon2027.in"></a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--tint" id="faq">
+      <div class="container container--narrow">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="section-title">Still got questions?</h2>
+        <div class="faq" id="faq-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="container footer__inner">
+      <div>
+        <a class="footer__logo" href="#top">PSYCON</a>
+        <p class="footer__line" id="footer-line"></p>
+      </div>
+      <div class="footer__col">
+        <a href="mailto:hello@psycon2027.in" id="footer-contact">hello@psycon2027.in</a>
+        <div class="footer__socials" id="footer-socials"></div>
+      </div>
+    </div>
+    <div class="container footer__legal">
+      <span>© 2027 PsyCon Delhi. All rights reserved.</span>
+      <span>An educational &amp; cultural event. No sale or consumption of controlled substances.</span>
+    </div>
+  </footer>
+
+  <!-- Waitlist modal -->
+  <div class="modal" id="waitlist-modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal__close" data-close aria-label="Close">&times;</button>
+      <p class="eyebrow">Early access</p>
+      <h3 class="modal__title" id="modal-title">Join the waitlist</h3>
+      <p class="modal__sub">Be first to know when dates, venues and tickets go live.</p>
+      <form class="form" id="waitlist-form" novalidate>
+        <label class="field">
+          <span>Name</span>
+          <input type="text" name="name" autocomplete="name" placeholder="Your name">
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+        </label>
+        <label class="field">
+          <span>Interested in</span>
+          <select name="tier">
+            <option value="">Just exploring</option>
+            <option value="Day Pass">Day Pass</option>
+            <option value="Full Access">Full Access</option>
+            <option value="Patron">Patron</option>
+          </select>
+        </label>
+        <button class="btn btn--dark form__submit" type="submit">Join the waitlist</button>
+        <p class="form__msg" id="form-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>
