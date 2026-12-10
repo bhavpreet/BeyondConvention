@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PsyCon — The Ancient. The New. · Concept Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <div id="scene" aria-hidden="true"></div>
+
+  <div class="hud">
+    <a class="hud__brand" href="/">PSYCON <span>· concept</span></a>
+    <div class="hud__progress"><span id="pct">00</span><span>%</span></div>
+  </div>
+
+  <main class="story" id="story">
+    <section class="panel" data-step="0">
+      <p class="kicker">Concept · Soma</p>
+      <h2>The Spore</h2>
+      <p class="lede">A single spore of light in the dark — the seed of an ancient sacrament.</p>
+    </section>
+    <section class="panel panel--right" data-step="1">
+      <p class="kicker">Chapter I</p>
+      <h2>The Ancient</h2>
+      <p class="lede">Sri Yantra, lotus and the third eye — geometry the rishis once saw.</p>
+    </section>
+    <section class="panel" data-step="2">
+      <p class="kicker">Chapter II</p>
+      <h2>The Mycelium</h2>
+      <p class="lede">Roots beneath the earth. Consciousness, quietly connecting.</p>
+    </section>
+    <section class="panel panel--right" data-step="3">
+      <p class="kicker">Chapter III</p>
+      <h2>The New</h2>
+      <p class="lede">From molecule to mind — the psychedelic renaissance.</p>
+    </section>
+    <section class="panel panel--center" data-step="4">
+      <p class="kicker">The Union</p>
+      <h2>The Ancient.<br>The New.</h2>
+      <p class="lede">One breath. One design.</p>
+    </section>
+  </main>
+
+  <div class="dots" id="dots" aria-hidden="true"></div>
+</div>
+
+<script>
+  window.__errors = [];
+  window.addEventListener("error", (e) => window.__errors.push(String(e.message || e.error)));
+  window.addEventListener("unhandledrejection", (e) => window.__errors.push(String(e.reason)));
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
