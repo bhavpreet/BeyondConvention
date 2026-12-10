@@ -128,64 +128,196 @@ function backlight() {
   return m;
 }
 
-/* --- mushroom builder (Psilocybe cubensis) --------------------------------- */
-function cubensis({ capR = 1, stemH = 2, stemR = 0.22, tilt = 0 } = {}) {
-  const g = new THREE.Group();
+/* --- value-noise / fBm (seeded, dependency-free) --------------------------- */
+function hash2(x, y, seed) {
+  const n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453;
+  return n - Math.floor(n);
+}
+function valueNoise(x, y, seed) {
+  const xi = Math.floor(x), yi = Math.floor(y);
+  const xf = x - xi, yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const a = hash2(xi, yi, seed), b = hash2(xi + 1, yi, seed);
+  const c = hash2(xi, yi + 1, seed), d = hash2(xi + 1, yi + 1, seed);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+function fbm(x, y, seed, octaves = 4) {
+  let v = 0, amp = 0.5, f = 1, tot = 0;
+  for (let i = 0; i < octaves; i++) {
+    v += amp * valueNoise(x * f, y * f, seed + i * 17.31);
+    tot += amp;
+    amp *= 0.5;
+    f *= 2.03;
+  }
+  return v / tot; // ~0..1
+}
 
-  // cap — golden-brown, satiny
-  const cap = new THREE.Mesh(
-    new THREE.SphereGeometry(capR, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2),
-    new THREE.MeshStandardMaterial({ color: C.cap, roughness: 0.42, metalness: 0 })
+function bufferGeom(positions, colors, indices) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  g.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  g.setIndex(indices);
+  g.computeVertexNormals();
+  return g;
+}
+
+/* --- cap: a noisy surface of revolution (organic dome, wavy margin) -------- */
+function capGeometry(capR, seed) {
+  const capH = capR * 0.62;
+  const rSeg = 44, cSeg = 40;
+  // normalized profile: [r/capR, y/capH] — broad umbo at center, flaring rim
+  const profile = [
+    [0.00, 1.00], [0.22, 0.97], [0.48, 0.85], [0.68, 0.66],
+    [0.83, 0.42], [0.94, 0.20], [1.00, 0.08],
+  ];
+  const curve = new THREE.CatmullRomCurve3(
+    profile.map(([x, y]) => new THREE.Vector3(x, y, 0)),
+    false, "catmullrom", 0.5
   );
-  cap.scale.y = 0.6;
+  const positions = [], colors = [], indices = [];
+  const cCenter = new THREE.Color(0x8a5a28); // darker, umbo
+  const cMid = new THREE.Color(0xb98a4a);    // golden
+  const cEdge = new THREE.Color(0xd9b878);   // pale margin
+  const tmp = new THREE.Color();
+
+  for (let i = 0; i <= rSeg; i++) {
+    const t0 = i / rSeg;
+    for (let j = 0; j < cSeg; j++) {
+      const a0 = (j / cSeg) * Math.PI * 2;
+      const nx = t0 * Math.cos(a0), ny = t0 * Math.sin(a0);
+      // radial noise (pinch/extend the dome), angular noise (wavy margin),
+      // normal noise (surface lumps)
+      const radn = -Math.abs(fbm(nx * 1.6, ny * 1.6, seed) - 0.5) * 0.22;
+      const t = clamp(t0 * (1 + radn), 0.004, 1);
+      const angn = (fbm(nx * 1.6 + 11, ny * 1.6 + 11, seed + 3) - 0.5) * 0.30;
+      const a = a0 + angn;
+      const pt = curve.getPointAt(t);
+      const rr = pt.x * capR;
+      const y = pt.y * capH;
+      const lump = (fbm(nx * 2 + 23, ny * 2 + 23, seed + 9) - 0.5) * 0.16 * capR * t;
+      positions.push(Math.cos(a) * (rr + lump), y, Math.sin(a) * (rr + lump));
+
+      // mottled colour: dark umbo -> golden mid -> pale rim
+      tmp.copy(cMid).lerp(cEdge, clamp(t * 1.15, 0, 1));
+      if (t < 0.3) tmp.lerp(cCenter, 1 - t / 0.3);
+      const mottle = 0.82 + fbm(nx * 3 + 37, ny * 3 + 37, seed + 21) * 0.36;
+      tmp.multiplyScalar(mottle);
+      colors.push(tmp.r, tmp.g, tmp.b);
+    }
+  }
+  for (let i = 0; i < rSeg; i++) {
+    for (let j = 0; j < cSeg; j++) {
+      const a = i * cSeg + j;
+      const b = i * cSeg + (j + 1) % cSeg;
+      const c = (i + 1) * cSeg + j;
+      const d = (i + 1) * cSeg + (j + 1) % cSeg;
+      indices.push(a, b, c, b, d, c);
+    }
+  }
+  return bufferGeom(positions, colors, indices);
+}
+
+/* --- gills: radiating lamellae under the cap ------------------------------- */
+function gillsGeometry(innerR, outerR, seed) {
+  const seg = 72;
+  const positions = [], colors = [], indices = [];
+  const dark = new THREE.Color(0x241a14);
+  const lam = new THREE.Color(0x4a3a28);
+  for (let i = 0; i <= seg; i++) {
+    const a = (i / seg) * Math.PI * 2;
+    const c = Math.cos(a), s = Math.sin(a);
+    positions.push(c * innerR, 0, s * innerR);
+    positions.push(c * outerR, 0, s * outerR);
+    const col = (i % 4 < 2) ? lam : dark;
+    colors.push(col.r, col.g, col.b, col.r, col.g, col.b);
+  }
+  for (let i = 0; i < seg; i++) {
+    const a = i * 2, b = i * 2 + 1, c = i * 2 + 2, d = i * 2 + 3;
+    indices.push(a, b, c, b, d, c);
+  }
+  const g = bufferGeom(positions, colors, indices);
+  g.rotateX(-Math.PI / 2);
+  return g;
+}
+
+/* --- stipe: noisy tapered stem with a bulbous base ------------------------- */
+function stipeGeometry(height, baseR, topR, seed) {
+  const vSeg = 30, rSeg = 24;
+  const positions = [], colors = [], indices = [];
+  const base = new THREE.Color(0xe6dcc8);
+  const top = new THREE.Color(0xf3ead8);
+  const tmp = new THREE.Color();
+  for (let i = 0; i <= vSeg; i++) {
+    const t = i / vSeg;
+    let r = lerp(baseR, topR, t) * (1 + (1 - t) * (1 - t) * 0.55);
+    r *= 1 + (fbm(Math.cos(t * 5.0) * 1.8, t * 4.0, seed) - 0.5) * 0.14;
+    const cx = (fbm(t * 3, 1.0, seed + 5) - 0.5) * 0.06;
+    const cz = (fbm(1.0, t * 3, seed + 7) - 0.5) * 0.06;
+    const y = t * height;
+    for (let j = 0; j < rSeg; j++) {
+      const a = (j / rSeg) * Math.PI * 2;
+      positions.push(cx + Math.cos(a) * r, y, cz + Math.sin(a) * r);
+      tmp.copy(base).lerp(top, t);
+      tmp.multiplyScalar(0.9 + fbm(Math.cos(a) * 1.6, t * 3, seed + 11) * 0.2);
+      colors.push(tmp.r, tmp.g, tmp.b);
+    }
+  }
+  for (let i = 0; i < vSeg; i++) {
+    for (let j = 0; j < rSeg; j++) {
+      const a = i * rSeg + j;
+      const b = i * rSeg + (j + 1) % rSeg;
+      const c = (i + 1) * rSeg + j;
+      const d = (i + 1) * rSeg + (j + 1) % rSeg;
+      indices.push(a, b, c, b, d, c);
+    }
+  }
+  return bufferGeom(positions, colors, indices);
+}
+
+/* --- mushroom builder (Psilocybe cubensis) --------------------------------- */
+function cubensis({ capR = 1, stemH = 2, stemR = 0.22, tilt = 0, seed = 0 } = {}) {
+  const g = new THREE.Group();
+  const capH = capR * 0.62;
+
+  const cap = new THREE.Mesh(
+    capGeometry(capR, seed),
+    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.4, metalness: 0 })
+  );
   cap.position.y = stemH;
   cap.castShadow = true;
   g.add(cap);
 
-  // umbo — small darker central bump
-  const umbo = new THREE.Mesh(
-    new THREE.SphereGeometry(capR * 0.36, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2),
-    new THREE.MeshStandardMaterial({ color: C.capDark, roughness: 0.5 })
-  );
-  umbo.scale.y = 0.5;
-  umbo.position.y = stemH + capR * 0.6 * 0.8;
-  g.add(umbo);
-
-  // gills — dark band under the cap
   const gills = new THREE.Mesh(
-    new THREE.CylinderGeometry(capR * 0.9, capR * 0.55, capR * 0.34, 40, 1, true),
-    new THREE.MeshStandardMaterial({ color: C.gill, roughness: 0.9, side: THREE.DoubleSide })
+    gillsGeometry(stemR * 1.15, capR * 0.95, seed),
+    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide })
   );
-  gills.position.y = stemH - capR * 0.06;
+  gills.position.y = stemH - capR * 0.04;
   g.add(gills);
 
-  // stem — pale, bulbous base
   const stem = new THREE.Mesh(
-    new THREE.CylinderGeometry(stemR * 0.8, stemR * 1.35, stemH, 20),
-    new THREE.MeshStandardMaterial({ color: C.stem, roughness: 0.7 })
+    stipeGeometry(stemH, stemR * 1.5, stemR * 0.82, seed),
+    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.68 })
   );
-  stem.position.y = stemH / 2;
   stem.castShadow = true;
   g.add(stem);
 
-  // annulus — the veil remnant
+  // annulus — thin flared veil remnant
   const annulus = new THREE.Mesh(
-    new THREE.TorusGeometry(stemR * 1.18, stemR * 0.3, 10, 28),
-    new THREE.MeshStandardMaterial({ color: C.annulus, roughness: 0.8 })
+    new THREE.CylinderGeometry(stemR * 1.05, stemR * 1.5, stemH * 0.14, 24, 1, true),
+    new THREE.MeshStandardMaterial({ color: C.annulus, roughness: 0.85, side: THREE.DoubleSide })
   );
   annulus.position.y = stemH * 0.58;
-  annulus.rotation.x = Math.PI / 2;
   g.add(annulus);
 
   // blue bruising at the base — the mark of psilocybin (glows under bloom)
   const bruise = new THREE.Mesh(
-    new THREE.CylinderGeometry(stemR * 1.34, stemR * 1.5, stemH * 0.3, 20),
+    new THREE.CylinderGeometry(stemR * 1.44, stemR * 1.6, stemH * 0.26, 24),
     new THREE.MeshStandardMaterial({
       color: C.bruise, roughness: 0.55,
       emissive: C.bruiseGlow, emissiveIntensity: 0.35,
     })
   );
-  bruise.position.y = stemH * 0.13;
+  bruise.position.y = stemH * 0.12;
   g.add(bruise);
 
   g.rotation.z = tilt;
@@ -208,9 +340,10 @@ function cluster() {
     { x: -0.95, z: 1.2, capR: 0.34, stemH: 0.7, tilt: -0.05 },
     { x: -1.7, z: -0.6, capR: 0.3, stemH: 0.6, tilt: -0.1 },
   ];
+  let seed = 1;
   const mains = [];
   main.forEach((d) => {
-    const m = cubensis(d);
+    const m = cubensis({ ...d, seed: seed++ });
     m.position.set(d.x, 0, d.z);
     m.rotation.y = Math.random() * Math.PI * 2;
     m.userData.phase = Math.random() * Math.PI * 2;
@@ -218,17 +351,16 @@ function cluster() {
     mains.push(m);
   });
   back.forEach((d) => {
-    const m = cubensis(d);
+    const m = cubensis({ ...d, seed: seed++ });
     m.position.set(d.x, 0, d.z);
     m.rotation.y = Math.random() * Math.PI * 2;
     m.userData.phase = Math.random() * Math.PI * 2;
     g.add(m);
   });
   // a couple of pins just breaking the surface
-  const pinGeo = new THREE.SphereGeometry(0.22, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2);
-  const pinMat = new THREE.MeshStandardMaterial({ color: C.capDark, roughness: 0.5 });
+  const pinMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42 });
   [[1.9, 0.4], [-2.0, 0.7], [0.3, 1.7]].forEach(([x, z]) => {
-    const p = new THREE.Mesh(pinGeo, pinMat);
+    const p = new THREE.Mesh(capGeometry(0.26, seed++), pinMat);
     p.position.set(x, 0.06, z);
     g.add(p);
   });
