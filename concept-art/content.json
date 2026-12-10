@@ -1,0 +1,43 @@
+{
+  "kicker": "PsyCon Delhi 2027",
+  "title": "The Ancient. The New.",
+  "chapters": [
+    {
+      "kicker": "PsyCon Delhi 2027",
+      "title": "Two days. Two halls.",
+      "lede": "One conversation — an evidence-based forum on psychedelic science, harm reduction and the future of consciousness in the age of AI, at Bharat Mandapam, New Delhi."
+    },
+    {
+      "kicker": "Day One",
+      "title": "The Ancient",
+      "lede": "Yoga, meditation, sound healing, breathwork — living traditions. The lotus opens, the Sri Yantra turns, and a single note rings out."
+    },
+    {
+      "kicker": "The Five Pillars",
+      "title": "Five petals",
+      "lede": "One design, held by five pillars:",
+      "pillars": [
+        "Psychedelic Science",
+        "Harm Reduction & Public Health",
+        "Consciousness & Contemplation",
+        "AI & the Future of Wellbeing",
+        "Law, Policy & Ethics"
+      ]
+    },
+    {
+      "kicker": "Day Two",
+      "title": "The New",
+      "lede": "From molecules to medicine. Neurotechnology, AI and the psychedelic renaissance — the signal travels, the network lights up."
+    },
+    {
+      "kicker": "The Union",
+      "title": "Medicine meets wisdom",
+      "lede": "Where modern medicine meets ancient wisdom — one source, one breath. The sacred sound and the digital signal are the same pulse."
+    },
+    {
+      "kicker": "The Beginning",
+      "title": "The Ancient. The New.",
+      "lede": "Bharat Mandapam · New Delhi · 2027 — the beginning of something new."
+    }
+  ]
+}
