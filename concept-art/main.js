@@ -271,6 +271,8 @@ function molecule() {
 
   const atomColor = { C: C.cream, N: C.peacock, O: C.lime, P: C.saffron };
   const atomGeo = new THREE.SphereGeometry(0.16, 20, 20);
+  // dimmed: keep the molecule quiet in the background, not a bright focal point
+  const dimAtom = (hex) => new THREE.Color(hex).multiplyScalar(0.5);
   const atoms = [
     { p: [0, 1.0, 0], e: "C" }, { p: [0.866, 0.5, 0], e: "C" }, { p: [0.866, -0.5, 0], e: "C" },
     { p: [0, -1.0, 0], e: "C" }, { p: [-0.866, -0.5, 0], e: "C" }, { p: [-0.866, 0.5, 0], e: "C" },
@@ -286,13 +288,13 @@ function molecule() {
   ];
 
   atoms.forEach((a) => {
-    const m = new THREE.Mesh(atomGeo, new THREE.MeshBasicMaterial({ color: atomColor[a.e] || C.cream }));
+    const m = new THREE.Mesh(atomGeo, new THREE.MeshBasicMaterial({ color: dimAtom(atomColor[a.e] || C.cream), transparent: true, opacity: 0.85 }));
     m.position.set(...a.p);
     g.add(m);
   });
 
   const bondGeo = new THREE.CylinderGeometry(0.045, 0.045, 1, 10);
-  const bondMat = new THREE.MeshBasicMaterial({ color: C.violet, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false });
+  const bondMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(C.violet).multiplyScalar(0.55), transparent: true, opacity: 0.28, depthWrite: false });
   bonds.forEach(([i, j]) => {
     const a = new THREE.Vector3(...atoms[i].p);
     const b = new THREE.Vector3(...atoms[j].p);
@@ -308,6 +310,59 @@ function molecule() {
 
   g.scale.setScalar(0.001);
   g.position.set(0, 0, 2.4);
+  return g;
+}
+
+/* --- soma (Amanita muscaria) — the ancient sacrament ---------------------- */
+// Per Wasson (and the Khajuraho essay): soma = A. muscaria — vermillion cap,
+// white spots, the sacred mushroom at the threshold of the sanctum.
+function soma() {
+  const g = new THREE.Group();
+  g.name = "soma";
+
+  const cap = new THREE.Mesh(
+    new THREE.SphereGeometry(0.85, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: C.vermillion, transparent: true, opacity: 0.95 })
+  );
+  cap.scale.y = 0.62;
+  cap.position.y = 0.72;
+  g.add(cap);
+
+  const spots = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.09, 10, 10),
+    new THREE.MeshBasicMaterial({ color: C.cream, transparent: true, opacity: 0.9 }),
+    12
+  );
+  const d = new THREE.Object3D();
+  for (let i = 0; i < 12; i++) {
+    const th = Math.random() * Math.PI * 2;
+    const ph = Math.random() * Math.PI * 0.45;
+    const r = 0.85 * Math.sin(ph);
+    d.position.set(Math.cos(th) * r * 0.82, 0.72 + Math.cos(ph) * 0.85 * 0.62 * 0.82, Math.sin(th) * r * 0.82);
+    d.scale.setScalar(0.5 + Math.random() * 0.7);
+    d.updateMatrix();
+    spots.setMatrixAt(i, d.matrix);
+  }
+  spots.instanceMatrix.needsUpdate = true;
+  g.add(spots);
+
+  const stem = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.2, 0.32, 1.1, 24),
+    new THREE.MeshBasicMaterial({ color: 0xe8d9c0, transparent: true, opacity: 0.9 })
+  );
+  stem.position.y = 0.05;
+  g.add(stem);
+
+  // the veil / annulus the essay reads on the temple sculptures
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(0.28, 0.04, 10, 32),
+    new THREE.MeshBasicMaterial({ color: 0xe8d9c0, transparent: true, opacity: 0.85 })
+  );
+  ring.position.y = 0.28;
+  ring.rotation.x = Math.PI / 2;
+  g.add(ring);
+
+  g.scale.setScalar(0.001);
   return g;
 }
 
@@ -330,6 +385,10 @@ scene.add(net);
 
 const mol = molecule();
 scene.add(mol);
+
+const somaMesh = soma();
+somaMesh.position.set(0, -1.6, -0.6);
+scene.add(somaMesh);
 
 /* --- content: render chapters + dots ------------------------------------- */
 const FALLBACK = {
@@ -540,6 +599,16 @@ function animate() {
   mol.rotation.z += dt * (0.1 - union * 0.08);
   mol.position.z = lerp(2.4, 0.8, union);
 
+  // soma — rises with the Ancient, yields to the New
+  const somaGlow = clamp(smooth(0.1, 0.28, smoothScroll) * (1 - smooth(0.44, 0.58, smoothScroll)), 0, 1);
+  somaMesh.scale.setScalar(0.001 + somaGlow * 0.85 * (1 + breathe * 0.05));
+  somaMesh.rotation.y += dt * 0.15;
+  if (!somaMesh.userData.bases) {
+    somaMesh.userData.bases = [];
+    somaMesh.traverse((o) => { if (o.material && o.material.transparent) { o.userData.baseOpacity = o.material.opacity; somaMesh.userData.bases.push(o); } });
+  }
+  somaMesh.userData.bases.forEach((o) => { o.material.opacity = o.userData.baseOpacity * somaGlow; });
+
   // stars drift
   stars.rotation.y += dt * 0.01;
 
@@ -573,7 +642,7 @@ function rafLoop() {
 }
 
 // expose for console debugging / headless testing
-window.__psycon = { scene, camera, mand, net, mol, binduMesh, ripplesGroup, tick: () => animate() };
+window.__psycon = { scene, camera, mand, net, mol, somaMesh, binduMesh, ripplesGroup, tick: () => animate() };
 
 loadContent();
 
