@@ -530,7 +530,7 @@ void main(){
     // Era indicator
     if (S.dotEl) {
       const e = Math.min(1, Math.max(0, ((SC + CH / 2) / DH) * 1.15 - 0.05 + S.bias));
-      S.dotEl.style.left = (e * 100).toFixed(1) + "%";
+      S.dotEl.style.transform = "scaleX(" + e.toFixed(3) + ")";
     }
 
     const settling = Math.abs(nTarget - S.nt) > 0.002 || Math.abs(bTarget - S.bias) > 0.002;
@@ -549,7 +549,7 @@ void main(){
      * @param {HTMLCanvasElement} o.bgCanvas    fixed full-page background
      * @param {HTMLCanvasElement} o.heroCanvas  hero forest
      * @param {HTMLElement} o.heroEl            hero section (pointer + size)
-     * @param {HTMLElement} [o.dotEl]           era indicator dot
+     * @param {HTMLElement} [o.dotEl]           era indicator fill (scaleX 0..1)
      * @param {boolean} [o.night]
      * @param {"auto"|"3d"|"still"} [o.mode]
      * @param {(tier:string)=>void} [o.onTier]  called if quality drops to still

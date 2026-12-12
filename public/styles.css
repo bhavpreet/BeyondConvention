@@ -699,23 +699,24 @@ body.is-live { cursor: crosshair; }
    ========================================================================== */
 .era {
   position: fixed;
-  left: 14px;
-  bottom: 14px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 15;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: var(--radius-pill);
-  background: var(--glass-strong);
-  border: 1px solid var(--line);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  height: 3px;
+  pointer-events: none;
+  background: var(--line);
 }
-.era__track { position: relative; width: 64px; height: 2px; background: var(--line-2); }
-.era__dot { position: absolute; top: -4px; left: 0; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--kicker); box-shadow: 0 0 10px var(--kicker); }
+/* Full-width gradient, revealed by scaleX (set by scene.js), so its colour
+   shifts from ancient to new as you go. */
+.era__fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #E0913A, var(--violet) 60%, var(--accent));
+  box-shadow: 0 0 8px rgba(122, 92, 255, 0.5);
+}
 
 /* ============================================================================
    Responsive

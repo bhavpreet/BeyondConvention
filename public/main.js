@@ -87,8 +87,6 @@
     $("#nav-menu").innerHTML =
       c.nav.map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("") +
       `<a class="btn btn--accent" href="${esc(c.navCta.url)}">${esc(c.navCta.label)}</a>`;
-    text("#era-from", c.era.from);
-    text("#era-to", c.era.to);
   }
 
   function renderHero(c) {

@@ -144,8 +144,6 @@
     "error": "Something went wrong. Please email hello@psycon2027.in"
   },
 
-  "era": { "from": "Ancient", "to": "New" },
-
   "socials": [
     { "label": "Instagram", "url": "#" },
     { "label": "X / Twitter", "url": "#" },
