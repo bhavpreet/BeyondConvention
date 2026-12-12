@@ -394,6 +394,10 @@ void main(){
     // down, cursor walk, sprouting), at lower resolution and at most ~30fps.
     // Phones get the same behaviour as desktop.
     const heroOn = !hr || hr.bottom > 0;
+    // The bottom of the page (footer on screen) is alive like the hero.
+    const fr = (S.footEl || (S.footEl = document.querySelector("footer"))).getBoundingClientRect();
+    const footOn = fr.top < CH;
+    const alive = heroOn || footOn;
 
     // EXPERIMENT: density follows how far down the page you are. Thick at the
     // top, thinning as you read, then a full jungle again at the very end.
@@ -414,7 +418,7 @@ void main(){
     if (dSC > 0) S.pgT += dSC / 3200; // one full replace per ~3200px scrolled
     // On the hero the forest renews itself slowly with no scrolling: each clump
     // takes ~50s to cycle, so a sprout takes ~12s and a fade ~10s.
-    if (!calm && S.tier === "3d" && SC < HH * 0.8) S.pgT += dt / 1000 / 50;
+    if (!calm && S.tier === "3d" && (SC < HH * 0.8 || footOn)) S.pgT += dt / 1000 / 50;
     const prevDn = S.dn, prevPg = S.pg;
     const kk = calm ? 1 : 1 - Math.pow(0.02, dt / 1000);
     S.dn += (S.dnT - S.dn) * kk;
@@ -431,7 +435,7 @@ void main(){
     if (!S.ptr.on && S.touch) {
       // Slow drift on the hero, plus the glide left over from a swipe.
       if (!S.drag) S.fv *= Math.pow(0.08, dt / 1000);
-      cxT = S.cx + (heroOn && !S.drag ? (0.05 + S.fv) * dt / 1000 : 0);
+      cxT = S.cx + (alive && !S.drag ? (0.05 + S.fv) * dt / 1000 : 0);
     }
     else if (S.pan === "look") { cxT = S.mx * 0.25; ywT = S.mx * 0.5; }
     else if (S.pan === "walk") {
@@ -447,10 +451,9 @@ void main(){
     S.cx += (cxT - S.cx) * (S.pan === "walk" || S.touch ? 1 : k);
     S.yw += (ywT - S.yw) * k;
     const moving = Math.abs(S.pg - prevPg) > 1e-4 || Math.abs(S.dn - prevDn) > 1e-4 || Math.abs(S.cx - prevCx) > 1e-4 || Math.abs(S.yw - prevYw) > 1e-4;
-    const live = S.tier === "3d" && !calm && heroOn;
+    const live = S.tier === "3d" && !calm && alive;
     if (live) S.st += dt / 1000; // sway/glow time only runs on the hero
     // The hero/footer veil edges move with scroll, so redraw while one is on screen.
-    const fr = (S.footEl || (S.footEl = document.querySelector("footer"))).getBoundingClientRect();
     const edge = dSC !== 0 && ((hr && hr.bottom > 0) || fr.top < CH);
     // Cap the live forest at ~60fps. On 120Hz screens it can't hold 120, and a
     // mix of 8ms and 33ms frames reads as stutter; a steady 60 reads as smooth.
@@ -463,7 +466,7 @@ void main(){
       S.heroDirty = false;
       const { gl, U } = S.hero;
       const dpr = Math.min(lite ? 1.5 : 2, window.devicePixelRatio || 1);
-      const [w, h] = fit(S.heroCanvas, (heroOn ? (live ? S.scale : 0.5) : lite ? 0.45 : 0.3) * dpr);
+      const [w, h] = fit(S.heroCanvas, (alive ? (live ? S.scale : 0.5) : lite ? 0.45 : 0.3) * dpr);
       gl.viewport(0, 0, w, h);
       gl.uniform2f(U("R"), w, h);
       gl.uniform1f(U("T"), S.st);
@@ -571,28 +574,31 @@ void main(){
         kick();
       });
       document.documentElement.addEventListener("pointerleave", () => { S.ptr.on = false; kick(); });
-      hero.addEventListener("pointerdown", (e) => {
-        S.pulse = 1;
-        if (e.pointerType === "touch") S.drag = { x: e.clientX, t: performance.now() };
-        kick();
+      // The hero and the footer are the two live ends of the page.
+      [hero, document.querySelector("footer")].filter(Boolean).forEach((el) => {
+        el.addEventListener("pointerdown", (e) => {
+          S.pulse = 1;
+          if (e.pointerType === "touch") S.drag = { x: e.clientX, t: performance.now() };
+          kick();
+        });
+        // EXPERIMENT: on touch, a sideways swipe on the hero (or footer) walks you through the
+        // forest (drag the world under your finger), with a little glide after
+        // you let go. Both allow only vertical panning (touch-action: pan-y),
+        // so up/down swipes still scroll the page and cancel the drag.
+        el.addEventListener("pointermove", (e) => {
+          if (e.pointerType !== "touch" || !S.drag) return;
+          const now = performance.now(), dx = (e.clientX - S.drag.x) / innerWidth * 1.4;
+          S.cx -= dx;
+          const v = -dx / Math.max(8, now - S.drag.t) * 1000;
+          S.fv = S.fv * 0.5 + v * 0.5;
+          S.drag = { x: e.clientX, t: now };
+          S.heroDirty = true; // also redraw when the hero is a still picture
+          kick();
+        });
+        const endDrag = () => { S.drag = null; S.fv = Math.max(-1.5, Math.min(1.5, S.fv)); kick(); };
+        el.addEventListener("pointerup", endDrag);
+        el.addEventListener("pointercancel", () => { S.drag = null; S.fv = 0; });
       });
-      // EXPERIMENT: on touch, a sideways swipe on the hero walks you through the
-      // forest (drag the world under your finger), with a little glide after
-      // you let go. The hero allows only vertical panning (touch-action: pan-y),
-      // so up/down swipes still scroll the page and cancel the drag.
-      hero.addEventListener("pointermove", (e) => {
-        if (e.pointerType !== "touch" || !S.drag) return;
-        const now = performance.now(), dx = (e.clientX - S.drag.x) / innerWidth * 1.4;
-        S.cx -= dx;
-        const v = -dx / Math.max(8, now - S.drag.t) * 1000;
-        S.fv = S.fv * 0.5 + v * 0.5;
-        S.drag = { x: e.clientX, t: now };
-        S.heroDirty = true; // also redraw when the hero is a still picture
-        kick();
-      });
-      const endDrag = () => { S.drag = null; S.fv = Math.max(-1.5, Math.min(1.5, S.fv)); kick(); };
-      hero.addEventListener("pointerup", endDrag);
-      hero.addEventListener("pointercancel", () => { S.drag = null; S.fv = 0; });
       window.addEventListener("scroll", kick, { passive: true });
       window.addEventListener("resize", () => { S.heroDirty = true; S.specDirty = true; kick(); });
       mqReduce.addEventListener("change", kick);
