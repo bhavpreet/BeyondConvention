@@ -1,0 +1,468 @@
+// PsyCon 2027 — WebGL scene.
+//
+// Three things are drawn here, all with plain WebGL 1 (no libraries):
+//   1. The living background: a domain-warped fbm wash behind the whole page.
+//      It drifts from a warm "ancient" palette to lime/violet "new" as you
+//      scroll (and as you switch to Day 2), and fades to the page colour past
+//      the hero.
+//   2. The hero: a raymarched forest of mushrooms in the style of a botanical
+//      atlas. Follows the pointer; a tap makes it glow at night.
+//   3. Pillar specimens: one mushroom per pillar card, rendered once to an
+//      offscreen context and copied into each card's 2D canvas.
+//
+// Quality adapts: low-power devices get a still hero, and the live hero drops
+// resolution / detail if frames are slow. Reduced-motion users get stills.
+//
+// API (used by main.js):  window.PsyconScene.init({...}) → tier
+//                          .setTheme(night) .setDay(n) .setCards(canvases)
+
+(function () {
+  "use strict";
+
+  const VS = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+
+  const PRECISION = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+`;
+
+  const NOISE = `
+float h1(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
+`;
+
+  // Uniforms: R res, T time, NT night 0..1, SC scrollY, HH hero height,
+  // CH canvas height, DH document height, BI day bias, M pointer.
+  const BG = PRECISION + `uniform vec2 R;uniform float T,NT,SC,HH,CH,DH,BI;uniform vec2 M;
+` + NOISE + `
+void main(){
+ vec2 uv=gl_FragCoord.xy/R;
+ float py=SC+(1.-uv.y)*CH;
+ float era=clamp(py/DH*1.15-.05+BI,0.,1.);
+ float wash=smoothstep(HH*.75,HH*1.6,py);
+ vec2 p=vec2(uv.x*R.x/R.y,uv.y-SC/CH*.3)*1.1;
+ float t=T*.035;
+ vec2 q=vec2(fbm(p+vec2(0.,t)),fbm(p+vec2(5.2,1.3)-t));
+ vec2 w=vec2(fbm(p+1.8*q+vec2(1.7,9.2)+M*.3),fbm(p+1.8*q+vec2(8.3,2.8)));
+ float f=fbm(p+1.6*w);
+ vec3 c1=mix(vec3(1.,.6,.28),vec3(.76,.95,.22),era);
+ vec3 c2=mix(vec3(.36,.28,.8),vec3(.5,.38,1.),era);
+ vec3 c3=mix(vec3(.98,.8,.42),vec3(1.,.55,.8),era);
+ vec3 col=mix(c2,c1,smoothstep(.28,.75,f));
+ col=mix(col,c3,smoothstep(.4,.8,w.x)*.7);
+ col=mix(col,c1,smoothstep(.55,.85,q.y)*.5);
+ col=mix(col,vec3(dot(col,vec3(.299,.587,.114))),.22);
+ float glo=smoothstep(.55,.9,f)*(.6+.4*sin(T*.3));
+ vec3 L=mix(col,vec3(1.),.42)+glo*.06;
+ L=mix(L,vec3(.97,.957,.933),wash*.7);
+ vec3 D=col*(.1+.38*f*f)+glo*c1*.18;
+ D=mix(D,vec3(.043,.039,.063),wash*.55);
+ gl_FragColor=vec4(mix(L,D,NT),1.);
+}`;
+
+  // Uniforms: ER era, PU tap pulse, MODE 0 forest / 1 single specimen,
+  // LQ low quality, SID specimen seed, SP specimen shape (cap type, palette,
+  // spots, count).
+  const HERO = PRECISION + `uniform vec2 R;uniform float T,NT,ER,PU,MODE,LQ;uniform vec2 M,SID;uniform vec4 SP;
+float h1(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
+const float S=1.8;
+vec3 gI;vec3 gL;float gS;
+float map(vec3 p){
+ float d=1e5;vec2 id,lc;float bnd=1e5;
+ if(MODE>.5){id=SID;lc=p.xz;float bv=length(p.xz)-.95;if(bv>.05)return bv;}
+ else{id=floor(p.xz/S);if(id.y<0.)return max(-p.z,.03);lc=p.xz-(id+.5)*S;bnd=S*.5-max(abs(lc.x),abs(lc.y));}
+ float s0=h1(id),s1=h1(id+3.1),s2=h1(id+5.7),s3=h1(id+9.2),s4=h1(id+11.4),s5=h1(id+17.3);
+ if(MODE<.5&&s0<.1)return bnd+.04;
+ float ct=floor(s1*4.);
+ float k=floor(s3*5.)+(ER>s5*.9+.05?5.:0.);
+ float spot=step(.72,s4);
+ if(MODE>.5){ct=SP.x;k=SP.y;spot=SP.z;}
+ float Hb=.45+.8*s2;
+ float Rb=ct<.5?.1+.07*s3:ct<1.5?.15+.09*s3:ct<2.5?.13+.08*s3:.16+.11*s3;
+ float wb=.016+.02*s4;
+ float bulb=(ct>1.5&&ct<2.5)||s5>.8?.9+1.1*s5:0.;
+ float n=1.+floor(s0*2.999);
+ if(MODE>.5)n=1.+floor(SP.w*2.999);
+ if(LQ>.5)n=min(n,2.);
+ vec2 cc=MODE>.5?vec2(0.):(vec2(s2,s4)-.5)*.3;
+ for(int i=0;i<3;i++){
+  float fi=float(i);if(fi>=n)break;
+  float r1=h1(id+fi*7.7+1.3),r2=h1(id+fi*3.3+8.1),r3=h1(id+fi*5.1+2.2);
+  vec2 off=cc+(fi>.5?(vec2(r1,r2)-.5)*vec2(.42,.26)+vec2(fi==1.?.14:-.14,0.):vec2(0.));
+  float sc=fi>.5?.55+.35*r3:1.;
+  float H=Hb*sc,Rr=Rb*(.7+.3*sc),w=wb*(.8+.2*sc);
+  vec3 q=vec3(lc.x-off.x,p.y,lc.y-off.y);
+  float yy=clamp(q.y/H,0.,1.);
+  vec2 bd=(vec2(r2,r1)-.5)*.28*H+vec2(sin(T*.8+r1*6.28)*.025+M.x*.03,0.);
+  float wig=.035*H*(1.-step(1.5,ct)*step(ct,2.5));
+  vec2 cy=bd*yy*yy+vec2(sin(yy*3.14+r3*6.),cos(yy*2.+r1*5.))*wig*yy;
+  vec2 sxz=q.xz-cy;
+  float rad=w*(1.+bulb*1.7*exp(-pow((yy-.24)/.24,2.)))*(1.-.35*yy);
+  float st=max((length(sxz)-rad)*.7,max(-q.y,q.y-H));
+  vec2 top=bd+vec2(sin(3.14+r3*6.),cos(2.+r1*5.))*wig;
+  vec3 cq=q-vec3(top.x,H,top.y);
+  float rr=length(cq.xz),an=atan(cq.z,cq.x);
+  float rf=sin(an*(5.+floor(r1*4.))+r2*6.)*.6+sin(an*11.+r3*9.)*.4;
+  float Re=Rr*(1.+rf*(ct>2.5?.13:.06));
+  float u=clamp(rr/Re,0.,1.);
+  float pr;
+  if(ct<.5)pr=Rr*1.2*(1.-pow(u,1.25))-Rr*.22;
+  else if(ct<1.5)pr=Rr*.6*(1.-pow(u,2.2))-Rr*.16*u*u*u*u+rf*Rr*.06*u*u*u-Rr*.06;
+  else if(ct<2.5)pr=Rr*.8*u*u-Rr*.1+rf*Rr*.12*u*u*u;
+  else pr=Rr*.2*(1.-u*u)+rf*Rr*.2*u*u;
+  float th=Rr*(.05+.12*(1.-u));
+  float dy=cq.y-pr;
+  float cap=max(abs(dy-th*.5)-th*.5,rr-Re)*.38;
+  if(st<d){d=st;gI=vec3(3.,k,yy);gL=q;}
+  if(cap<d){bool under=dy<th*.5;if(ct>1.5&&ct<2.5)under=!under;d=cap;gI=vec3(under?2.:1.,k,u);gL=vec3(an,rr/Rr,dy);gS=spot;}
+ }
+ if(p.y<.3){
+  float gs=.045;vec2 gid=floor(p.xz/gs);vec2 gl=p.xz-(gid+.5)*gs;
+  float g1=h1(gid*1.37+id),g2=h1(gid*2.11+4.),g3=h1(gid+9.);
+  float near=length(lc-cc)*(MODE>.5?1.5:1.);
+  float dens=smoothstep(.62,.12,near+(g2-.5)*.25);
+  if(g1<dens*(LQ>.5?.4:.75)){
+   float hb=.05+.15*g2*dens+.04*g3;
+   float y=clamp(p.y/hb,0.,1.);
+   vec2 bp=gl-(vec2(g1,g3)-.5)*.02-(vec2(g2,g1)-.5)*.5*hb*y*y;
+   float bl=max((length(bp)-.0038*(1.-y)-.0007)*.6,max(-p.y,p.y-hb));
+   if(bl<d){d=bl;gI=vec3(4.,g2,y);}
+  }
+  d=min(d,gs*.5-max(abs(gl.x),abs(gl.y))+.012);
+ }
+ return min(d,bnd+.04);
+}
+void pal(float k,out vec3 cap,out vec3 stem,out vec3 rim,out vec3 gill){
+ if(k<.5){cap=vec3(.86,.6,.3);stem=vec3(.93,.84,.86);rim=vec3(.9,.66,.34);gill=vec3(.9,.74,.48);}
+ else if(k<1.5){cap=vec3(.93,.8,.76);stem=vec3(.72,.86,.68);rim=cap;gill=vec3(.86,.72,.7);}
+ else if(k<2.5){cap=vec3(.92,.84,.66);stem=vec3(.62,.76,.76);rim=vec3(.88,.78,.56);gill=vec3(.82,.72,.56);}
+ else if(k<3.5){cap=vec3(.78,.64,.8);stem=vec3(.93,.58,.77);rim=cap;gill=vec3(.72,.58,.72);}
+ else if(k<4.5){cap=vec3(.8,.64,.46);stem=vec3(.93,.89,.64);rim=vec3(.42,.56,.9);gill=vec3(.8,.64,.47);}
+ else if(k<5.5){cap=vec3(.64,.83,.78);stem=vec3(.9,.62,.74);rim=cap;gill=vec3(.74,.86,.8);}
+ else if(k<6.5){cap=vec3(.58,.8,.68);stem=vec3(.78,.9,.8);rim=vec3(.86,.36,.72);gill=vec3(.58,.78,.64);}
+ else if(k<7.5){cap=vec3(.86,.38,.68);stem=vec3(.9,.7,.8);rim=vec3(.42,.56,.92);gill=vec3(.55,.58,.86);}
+ else if(k<8.5){cap=vec3(.47,.76,.47);stem=vec3(.55,.83,.88);rim=vec3(.42,.7,.42);gill=vec3(.66,.8,.66);}
+ else{cap=vec3(.66,.4,.86);stem=vec3(.93,.86,.58);rim=cap;gill=vec3(.58,.38,.72);}
+}
+void main(){
+ vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;
+ vec3 ro,fw;float fl;
+ if(MODE>.5){float Hc=.45+.8*h1(SID+5.7);ro=vec3(0.,.5*Hc+.14,-(1.+1.55*Hc));fw=normalize(vec3(0.,.02,1.));fl=1.6;}
+ else{ro=vec3(T*.12+M.x*.2,.5+M.y*.08,-1.1);fw=normalize(vec3(0.,.12,1.));fl=R.x<R.y?.95:1.3;}
+ vec3 rt=normalize(cross(vec3(0.,1.,0.),fw));vec3 up=cross(fw,rt);
+ vec3 rd=normalize(fw*fl+uv.x*rt+uv.y*up);
+ float t=.1,d=1.;bool hit=false;
+ float ms=LQ>.5?90.:120.;float tm=LQ>.5?9.5:13.;
+ for(int i=0;i<120;i++){
+  if(float(i)>ms)break;
+  vec3 p=ro+rd*t;d=map(p);
+  if(d<.0008*t){hit=true;break;}
+  if(t>tm||(p.y<-.02&&rd.y<0.)||(p.y>1.9&&rd.y>0.))break;
+  t+=d*.85;
+ }
+ if(!hit){gl_FragColor=vec4(0.);return;}
+ vec3 p=ro+rd*t;vec3 I=gI,L=gL;float sp=gS;
+ vec2 e=vec2(.0015,-.0015);
+ vec3 n=normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));
+ vec3 cap,stem,rim,gill;pal(I.y,cap,stem,rim,gill);
+ vec3 base;float em=0.;vec3 ec=rim;
+ float m=I.x;
+ if(m<1.5){base=mix(cap,rim,smoothstep(.72,.98,I.z));
+  float sd=h1(floor(vec2(L.x*14.,L.y*26.)));base=mix(base,vec3(.97,.96,.92),step(.9,sd)*sp*step(.15,I.z));
+  em=smoothstep(.7,1.,I.z)*.8+step(.9,sd)*sp*1.4;}
+ else if(m<2.5){float g=.72+.28*sin(L.x*70.);base=mix(gill,rim,smoothstep(.82,1.,I.z)*.7)*g;em=.45*g;ec=mix(gill,rim,.5);}
+ else if(m<3.5){base=stem*(.92+.08*sin(I.z*24.));em=.08*I.z;ec=stem;}
+ else{base=mix(vec3(.12,.3,.17),vec3(.3,.52,.3),I.z*(.5+.5*I.y));}
+ if(m<3.5){float gr=h1(floor(p.xy*vec2(260.,210.))+floor(p.z*230.));base*=.82+.3*gr;}
+ vec3 ld=normalize(vec3(-.45,.8,-.45));
+ float dif=clamp(dot(n,ld)*.6+.4,0.,1.),amb=.55+.45*n.y;
+ float tr=(m<2.5)?clamp(dot(-n,ld),0.,1.)*.25:0.;
+ vec3 day=base*(.42*amb+.62*dif+tr);
+ float pul=1.+PU*1.5;
+ vec3 nig=base*(.06+.18*dif)+ec*em*pul*(.8+.2*sin(T*1.5+I.y*3.));
+ if(m>3.5)nig=base*(.12+.2*dif);
+ vec3 col=mix(day,nig,NT);
+ col+=(h1(gl_FragCoord.xy+fract(T)*100.)-.5)*.035;
+ float a=MODE>.5?1.:1.-smoothstep(LQ>.5?4.:5.,LQ>.5?9.:11.5,t);
+ gl_FragColor=vec4(col*a,a);
+}`;
+
+  // One specimen per pillar, in pillar order: seed + [cap type, palette, spots, count].
+  const SPECIMENS = [
+    { sid: [1, 7], sp: [0, 0, 0, 0.9] },   // orange conical caps, pale stems
+    { sid: [19, 7], sp: [0, 1, 0, 0.7] },  // blush-pink bells, green stems
+    { sid: [7, 7], sp: [2, 5, 0, 0.6] },   // teal trumpets, pink stems
+    { sid: [25, 7], sp: [0, 8, 0, 0.9] },  // green cones, cyan stems
+    { sid: [10, 7], sp: [3, 0, 0, 0.95] }, // flat frilled orange caps
+  ];
+
+  /* ---------- GL helpers ---------- */
+
+  function program(canvas, fs, opts) {
+    try {
+      const gl = canvas.getContext("webgl", opts);
+      if (!gl) return null;
+      const sh = (type, src) => {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          console.warn(gl.getShaderInfoLog(s));
+          return null;
+        }
+        return s;
+      };
+      const v = sh(gl.VERTEX_SHADER, VS);
+      const f = sh(gl.FRAGMENT_SHADER, fs);
+      if (!v || !f) return null;
+      const p = gl.createProgram();
+      gl.attachShader(p, v);
+      gl.attachShader(p, f);
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
+      gl.useProgram(p);
+      const b = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(p, "a");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const cache = {};
+      return { gl, U: (n) => (n in cache ? cache[n] : (cache[n] = gl.getUniformLocation(p, n))) };
+    } catch {
+      return null;
+    }
+  }
+
+  function fit(c, scale) {
+    const w = Math.max(1, Math.round(c.clientWidth * scale));
+    const h = Math.max(1, Math.round(c.clientHeight * scale));
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    return [w, h];
+  }
+
+  // "3d" = live hero, "still" = one frame, "none" = no WebGL.
+  function detectTier(mode) {
+    let ok = false;
+    try {
+      const c = document.createElement("canvas");
+      const gl = c.getContext("webgl");
+      ok = !!gl;
+      const lose = gl && gl.getExtension("WEBGL_lose_context");
+      if (lose) lose.loseContext();
+    } catch { ok = false; }
+    if (!ok) return "none";
+    if (mode === "3d" || mode === "still") return mode;
+    const cores = navigator.hardwareConcurrency || 4;
+    const mem = navigator.deviceMemory || 4;
+    const save = navigator.connection && navigator.connection.saveData;
+    return cores >= 4 && mem >= 4 && !save ? "3d" : "still";
+  }
+
+  /* ---------- Scene ---------- */
+
+  const S = {
+    tier: "none", night: 0, day: 1,
+    nt: 0, bias: 0, pulse: 0, scale: 0.6, lq: 0,
+    mx: 0, my: 0, ptr: { on: false, nx: 0, ny: 0 },
+    meas: { n: 0, sum: 0 }, raf: 0, last: 0, lastBg: 0,
+    heroDirty: true, specDirty: true,
+    bg: null, hero: null, spec: null, cards: [],
+    mode: "auto", onTier: null, heroEl: null, dotEl: null, bgEl: null, heroCanvas: null,
+  };
+
+  const mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mqLite = window.matchMedia("(max-width: 760px), (pointer: coarse)");
+  const still = () => mqReduce.matches;
+
+  function kick() { if (!S.raf) S.raf = requestAnimationFrame(frame); }
+
+  function drawSpecimens() {
+    if (S.spec === null) {
+      const oc = document.createElement("canvas");
+      S.spec = program(oc, HERO, { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false }) || false;
+      if (S.spec) S.spec.c = oc;
+    }
+    if (!S.spec) return;
+    const { gl, U, c: oc } = S.spec;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    SPECIMENS.forEach((sp, i) => {
+      const el = S.cards[i];
+      if (!el || !el.clientWidth) return;
+      const [w, h] = fit(el, dpr);
+      oc.width = w; oc.height = h;
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(U("R"), w, h);
+      gl.uniform1f(U("T"), 3 + i);
+      gl.uniform1f(U("NT"), S.night);
+      gl.uniform1f(U("ER"), 0);
+      gl.uniform1f(U("PU"), 0);
+      gl.uniform1f(U("MODE"), 1);
+      gl.uniform1f(U("LQ"), 0);
+      gl.uniform2f(U("SID"), sp.sid[0], sp.sid[1]);
+      gl.uniform4f(U("SP"), sp.sp[0], sp.sp[1], sp.sp[2], sp.sp[3]);
+      gl.uniform2f(U("M"), 0, 0);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      const g = el.getContext("2d");
+      g.clearRect(0, 0, w, h);
+      g.drawImage(oc, 0, 0);
+    });
+  }
+
+  function frame(ms) {
+    S.raf = 0;
+    const dt = S.last ? Math.min(100, ms - S.last) : 16;
+    S.last = ms;
+    const t = ms / 1000, calm = still(), lite = mqLite.matches;
+    const nTarget = S.night, bTarget = S.day === 2 ? 0.4 : 0;
+    const prevNt = S.nt, prevB = S.bias;
+    S.nt += (nTarget - S.nt) * (calm ? 1 : 0.07);
+    S.bias += (bTarget - S.bias) * (calm ? 1 : 0.05);
+    S.pulse *= 0.95;
+
+    const ease = calm ? 1 : 1 - Math.pow(0.04, dt / 1000);
+    const tx = S.ptr.on ? S.ptr.nx : 0, ty = S.ptr.on ? S.ptr.ny : 0;
+    S.mx += (tx - S.mx) * ease;
+    S.my += (ty - S.my) * ease;
+    const easing = Math.abs(tx - S.mx) > 0.002 || Math.abs(ty - S.my) > 0.002;
+
+    const SC = window.scrollY || 0, CH = window.innerHeight || 800;
+    const DH = Math.max(CH + 1, document.documentElement.scrollHeight || 4000);
+    const HH = S.heroEl ? S.heroEl.offsetHeight : 700;
+
+    // 1. Background (throttled; it moves slowly)
+    const bgGap = lite ? 66 : S.tier === "3d" ? 32 : 66;
+    if (S.bg && (calm || ms - S.lastBg > bgGap)) {
+      S.lastBg = ms;
+      const { gl, U } = S.bg;
+      const [w, h] = fit(S.bgEl, lite ? 0.25 : 0.35);
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(U("R"), w, h);
+      gl.uniform1f(U("T"), t);
+      gl.uniform1f(U("NT"), S.nt);
+      gl.uniform1f(U("SC"), SC);
+      gl.uniform1f(U("HH"), HH);
+      gl.uniform1f(U("CH"), S.bgEl.clientHeight || CH);
+      gl.uniform1f(U("DH"), DH);
+      gl.uniform1f(U("BI"), S.bias);
+      gl.uniform2f(U("M"), S.mx, S.my);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+
+    // 2. Hero (only while on screen)
+    const hr = S.heroEl ? S.heroEl.getBoundingClientRect() : null;
+    const heroVis = !hr || (hr.bottom > 0 && hr.top < CH);
+    const live = S.tier === "3d" && !calm && heroVis;
+    if (S.hero && heroVis && (live || S.heroDirty || prevNt !== S.nt || prevB !== S.bias)) {
+      S.heroDirty = false;
+      const { gl, U } = S.hero;
+      const dpr = Math.min(lite ? 1.5 : 2, window.devicePixelRatio || 1);
+      const [w, h] = fit(S.heroCanvas, (live ? S.scale : 0.5) * dpr);
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(U("R"), w, h);
+      gl.uniform1f(U("T"), live ? t : 12);
+      gl.uniform1f(U("NT"), S.nt);
+      gl.uniform1f(U("ER"), Math.min(1, Math.max(0, S.bias + 0.05)));
+      gl.uniform1f(U("PU"), S.pulse);
+      gl.uniform1f(U("MODE"), 0);
+      gl.uniform1f(U("LQ"), S.lq);
+      gl.uniform2f(U("SID"), 0, 0);
+      gl.uniform4f(U("SP"), 0, 0, 0, 0);
+      gl.uniform2f(U("M"), live ? S.mx : 0, live ? S.my : 0);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+      // Adaptive quality: average frame time over 40 frames, step down if slow.
+      if (live && S.mode === "auto") {
+        const M = S.meas;
+        M.n++;
+        if (M.n > 10) M.sum += dt;
+        if (M.n === 50) {
+          const avg = M.sum / 40;
+          if (avg > 24) {
+            if (S.scale > 0.36) S.scale = Math.max(0.35, S.scale * 0.75);
+            else if (!S.lq) { S.lq = 1; S.scale = 0.5; }
+            else setTier("still");
+            S.meas = { n: 0, sum: 0 };
+          } else if (avg < 14 && S.scale < 0.75 && !lite) {
+            S.scale = 0.75;
+          }
+        }
+      }
+    }
+
+    // 3. Pillar specimens (only when asked)
+    if (S.specDirty) { S.specDirty = false; drawSpecimens(); }
+
+    // Era indicator
+    if (S.dotEl) {
+      const e = Math.min(1, Math.max(0, ((SC + CH / 2) / DH) * 1.15 - 0.05 + S.bias));
+      S.dotEl.style.left = (e * 100).toFixed(1) + "%";
+    }
+
+    const settling = Math.abs(nTarget - S.nt) > 0.002 || Math.abs(bTarget - S.bias) > 0.002;
+    if (!calm || settling || easing) kick();
+  }
+
+  function setTier(tier) {
+    S.tier = tier;
+    S.heroDirty = true;
+    if (S.onTier) S.onTier(tier);
+  }
+
+  window.PsyconScene = {
+    /**
+     * @param {object} o
+     * @param {HTMLCanvasElement} o.bgCanvas    fixed full-page background
+     * @param {HTMLCanvasElement} o.heroCanvas  hero forest
+     * @param {HTMLElement} o.heroEl            hero section (pointer + size)
+     * @param {HTMLElement} [o.dotEl]           era indicator dot
+     * @param {boolean} [o.night]
+     * @param {"auto"|"3d"|"still"} [o.mode]
+     * @param {(tier:string)=>void} [o.onTier]  called if quality drops to still
+     * @returns {"3d"|"still"|"none"}
+     */
+    init(o) {
+      S.mode = o.mode || "auto";
+      S.onTier = o.onTier;
+      S.night = S.nt = o.night ? 1 : 0;
+      S.heroEl = o.heroEl;
+      S.dotEl = o.dotEl;
+      S.bgEl = o.bgCanvas;
+      S.heroCanvas = o.heroCanvas;
+      S.tier = detectTier(S.mode);
+      if (mqLite.matches) S.scale = 0.45;
+
+      if (S.tier !== "none") {
+        S.bg = program(o.bgCanvas, BG, { alpha: false, antialias: false });
+        S.hero = program(o.heroCanvas, HERO, { alpha: true, premultipliedAlpha: true, antialias: false });
+        if (!S.hero) S.tier = "none";
+      }
+
+      const hero = o.heroEl;
+      hero.addEventListener("pointermove", (e) => {
+        const r = hero.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        S.ptr = { on: true, nx: (x / r.width) * 2 - 1, ny: 1 - (y / r.height) * 2 };
+        kick();
+      });
+      hero.addEventListener("pointerleave", () => { S.ptr.on = false; kick(); });
+      hero.addEventListener("pointerdown", () => { S.pulse = 1; kick(); });
+      window.addEventListener("scroll", kick, { passive: true });
+      window.addEventListener("resize", () => { S.heroDirty = true; S.specDirty = true; kick(); });
+      mqReduce.addEventListener("change", kick);
+
+      kick();
+      return S.tier;
+    },
+    setTheme(night) { S.night = night ? 1 : 0; S.heroDirty = true; S.specDirty = true; kick(); },
+    setDay(day) { S.day = day; S.heroDirty = true; kick(); },
+    setCards(canvases) { S.cards = canvases; S.specDirty = true; kick(); },
+  };
+})();

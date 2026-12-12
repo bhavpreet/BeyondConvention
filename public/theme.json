@@ -1,30 +1,21 @@
 {
-  "_comment": "Design-token overrides. These override the :root defaults in styles.css at runtime — edit a value here to re-theme without touching CSS. Omit any key (or delete this file) to fall back to the CSS default. Keys map 1:1 to CSS custom properties (e.g. 'accent' -> --accent).",
-
-  "bg": "#F5F3EB",
-  "surface": "#FFFFFF",
-  "surface-2": "#ECEAE0",
-
-  "ink": "#08070C",
-  "ink-soft": "rgba(8, 7, 12, 0.72)",
-  "ink-faint": "rgba(8, 7, 12, 0.50)",
-  "line": "rgba(8, 7, 12, 0.10)",
+  "_comment": "Design-token overrides. These override the :root defaults in styles.css at runtime — edit a value here to re-theme without touching CSS. Top-level keys override the light theme (and brand colours); keys inside \"night\" override the night theme. Omit any key (or delete this file) to fall back to the CSS default. Keys map 1:1 to CSS custom properties (e.g. 'accent' -> --accent).",
 
   "accent": "#C6F135",
-  "accent-ink": "#08070C",
-  "accent-2": "#7A5CFF",
-  "accent-2-ink": "#FFFFFF",
+  "on-accent": "#0B0A10",
+  "violet": "#7A5CFF",
+  "violet-soft": "#A894FF",
 
-  "dark": "#08070C",
-  "dark-2": "#14121A",
-  "on-dark": "#F5F3EB",
-  "on-dark-soft": "rgba(245, 243, 235, 0.72)",
-  "on-dark-line": "rgba(245, 243, 235, 0.14)",
+  "bg": "#F7F4EE",
+  "ink": "#16131F",
+  "kicker": "#5236C9",
 
   "font-display": "\"Archivo\", -apple-system, \"Segoe UI\", sans-serif",
   "font-body": "\"Inter\", -apple-system, \"Segoe UI\", sans-serif",
 
-  "radius": "0px",
-  "radius-sm": "6px",
-  "radius-pill": "999px"
+  "night": {
+    "bg": "#0B0A10",
+    "ink": "#F5F3EB",
+    "kicker": "#B3A3FF"
+  }
 }

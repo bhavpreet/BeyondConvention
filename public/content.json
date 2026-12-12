@@ -1,76 +1,80 @@
 {
   "brand": {
     "short": "PSYCON",
+    "suffix": "’27",
     "full": "PSYCON DELHI 2027",
     "city": "New Delhi, India"
   },
 
-  "announcement": {
-    "enabled": true,
-    "text": "2027 · Delhi · Two Days — Early-bird tickets opening soon. Join the waitlist.",
-    "cta": "Join the waitlist",
-    "ctaUrl": "#tickets"
-  },
+  "nav": [
+    { "label": "About", "url": "#about" },
+    { "label": "Programme", "url": "#programme" },
+    { "label": "Speakers", "url": "#speakers" },
+    { "label": "Venue", "url": "#venue" }
+  ],
+  "navCta": { "label": "Get tickets", "url": "#tickets" },
 
   "hero": {
-    "kicker": "New Delhi · 2027 · Two Days",
+    "kicker": "New Delhi · 2027 · Two days · Two halls",
     "titleLine1": "The Ancient.",
     "titleLine2": "The New.",
     "subtitle": "An evidence-based forum on psychedelic science, harm reduction and the future of consciousness in the age of AI.",
-    "cta": "Get Tickets",
-    "ctaUrl": "#tickets",
-    "secondary": "Explore the Programme",
-    "secondaryUrl": "#programme"
+    "cta": "Join the waitlist",
+    "ctaUrl": "#waitlist",
+    "secondary": "Explore the programme",
+    "secondaryUrl": "#programme",
+    "hintLive": "Move through the forest · tap to make it glow",
+    "hintStill": "A generative mushroom atlas",
+    "artLabel": "A generative 3D forest of mushrooms in the style of a botanical atlas"
   },
+
+  "marquee": [
+    "Psychedelic science",
+    "Harm reduction",
+    "Consciousness & yoga",
+    "AI & wellbeing",
+    "Law, policy & ethics",
+    "Keynotes",
+    "Workshops",
+    "Film",
+    "Music"
+  ],
 
   "about": {
     "label": "What is PsyCon?",
     "title": "Where modern medicine meets ancient wisdom.",
-    "body": "PsyCon Delhi 2027 brings together modern medicine, neuroscience, psychology, traditional knowledge systems, indigenous wisdom, policy and research — through keynotes, panels, workshops, an exhibition, film screenings, music and networking.",
-    "pillarsLabel": "Five Pillars",
+    "body": "PsyCon Delhi 2027 brings together modern medicine, neuroscience, psychology, traditional knowledge systems, indigenous wisdom, policy and research, through keynotes, panels, workshops, an exhibition, film screenings, music and networking.",
     "pillars": [
-      { "title": "Psychedelic Science", "body": "Awareness around the latest clinical research, therapeutic potential and evidence." },
-      { "title": "Harm Reduction & Public Health", "body": "Responsible education, safety and public health frameworks." },
-      { "title": "Consciousness & Contemplation", "body": "Yoga, meditation and contemplative practices from living traditions." },
-      { "title": "AI & the Future of Wellbeing", "body": "AI in therapy, neurotech, digital mental health and ethics." },
-      { "title": "Law, Policy & Ethics", "body": "Regulation, policy reform and the ethical questions ahead." }
+      { "icon": "flask", "title": "Psychedelic Science", "body": "Awareness of the latest clinical research, therapeutic potential and evidence." },
+      { "icon": "shield", "title": "Harm Reduction & Public Health", "body": "Responsible education, safety and public health frameworks." },
+      { "icon": "lotus", "title": "Consciousness, Yoga & Contemplation", "body": "Yoga, meditation and contemplative practice from living traditions." },
+      { "icon": "chip", "title": "AI & the Future of Wellbeing", "body": "AI in therapy, neurotech, digital mental health and ethics." },
+      { "icon": "scales", "title": "Law, Policy & Ethics", "body": "Regulation, policy reform and the ethical questions ahead." }
     ]
   },
 
   "stats": [
-    { "value": "2", "label": "Days" },
-    { "value": "500–600", "label": "Attendees" },
+    { "value": "2", "label": "Days", "tone": "hi" },
+    { "value": "500+", "label": "Attendees" },
     { "value": "2", "label": "Halls" },
     { "value": "5", "label": "Pillars" },
-    { "value": "40+", "label": "Sessions & Workshops" }
-  ],
-
-  "halls": [
-    {
-      "kind": "main",
-      "name": "The Knowledge Stage",
-      "tag": "Main Hall · Cognitive",
-      "body": "Science, consciousness, ancient wisdom, medicine, policy, research and thought-provoking conversations."
-    },
-    {
-      "kind": "workshop",
-      "name": "The Experiential Space",
-      "tag": "Workshop Hall · Experiential",
-      "body": "Yoga, meditation, sound healing, breathwork, aromatherapy, integration and intimate audience participation."
-    }
+    { "value": "11", "label": "Workshops", "tone": "kicker" }
   ],
 
   "speakers": {
     "label": "Speakers",
-    "title": "Voices from science, medicine, policy & living traditions.",
+    "title": "Voices from science, medicine, policy and living traditions.",
     "note": "International and Indian keynote speakers and panellists are being confirmed. Follow us for announcements.",
+    "placeholder": "To be announced",
+    "slots": ["International keynote", "Indian keynote", "International panellist", "Indian panellist"],
     "items": []
   },
 
   "tickets": {
     "label": "Choose your experience",
-    "title": "Two days. Two halls. One conversation.",
-    "note": "Prices below are placeholders — final pricing will be announced soon. Join the waitlist to be notified first.",
+    "title": "Two days. Two halls.\nOne conversation.",
+    "note": "Prices are placeholders. Final pricing will be announced soon, so join the waitlist to hear first.",
+    "flag": "Most chosen",
     "tiers": [
       {
         "name": "Day Pass",
@@ -102,52 +106,47 @@
   "venue": {
     "label": "Location",
     "title": "Bharat Mandapam",
-    "body": "Pragati Maidan, New Delhi — India's premier international convention and exhibition centre.",
+    "body": "Pragati Maidan, New Delhi. India’s premier international convention and exhibition centre.",
     "date": "Dates to be announced · 2027",
     "cta": "Get directions",
-    "ctaUrl": "https://maps.google.com/?q=Bharat+Mandapam,+Pragati+Maidan,+New+Delhi"
+    "ctaUrl": "https://maps.google.com/?q=Bharat+Mandapam,+Pragati+Maidan,+New+Delhi",
+    "photo": "",
+    "photoAlt": "Bharat Mandapam, New Delhi",
+    "photoPlaceholder": "Venue photo"
   },
 
   "getInvolved": {
     "label": "Get involved",
     "title": "Partner with PsyCon.",
-    "body": "We're building partnerships with sponsors, exhibitors, media partners and community organisations.",
     "items": [
       { "title": "Sponsor", "body": "Reach 500–600 attendees across science, wellness and policy." },
       { "title": "Exhibit", "body": "Show your work in the exhibition and wellness marketplace." },
-      { "title": "Media Partner", "body": "Amplify the conversation with editorial and broadcast coverage." },
+      { "title": "Media partner", "body": "Amplify the conversation with editorial and broadcast coverage." },
       { "title": "Speak", "body": "Nominate a speaker or panellist for the programme." }
     ],
     "cta": "Get in touch",
     "ctaUrl": "mailto:hello@psycon2027.in"
   },
 
+  "faqTitle": "Good questions.",
   "faq": [
-    {
-      "q": "What is PsyCon Delhi 2027?",
-      "a": "An evidence-based, two-day forum on psychedelic science, harm reduction and the future of consciousness in the age of AI — bringing together medicine, neuroscience, psychology, traditional knowledge systems, policy and research."
-    },
-    {
-      "q": "Who is it for?",
-      "a": "Researchers, clinicians, therapists, policymakers, students, practitioners of contemplative traditions, and anyone curious about the science and culture of consciousness — no prior experience required."
-    },
-    {
-      "q": "When and where is it?",
-      "a": "PsyCon takes place at Bharat Mandapam, Pragati Maidan, New Delhi. Dates are being finalised for 2027 — join the waitlist to be notified first."
-    },
-    {
-      "q": "Do I need any experience with psychedelics or meditation?",
-      "a": "No. PsyCon is educational and cultural. The experiential hall (yoga, meditation, sound healing, breathwork) is open to all levels, and facilitators guide every session."
-    },
-    {
-      "q": "Is there any sale or consumption of controlled substances?",
-      "a": "No. PsyCon is strictly educational and cultural. We focus on science, education, harm reduction and contemplative practice within the law."
-    },
-    {
-      "q": "How can I sponsor, exhibit or speak?",
-      "a": "Write to hello@psycon2027.in — our team will share the partnership and media decks."
-    }
+    { "q": "What is PsyCon Delhi 2027?", "a": "An evidence-based, two-day forum on psychedelic science, harm reduction and the future of consciousness in the age of AI, bringing together medicine, neuroscience, psychology, traditional knowledge, policy and research." },
+    { "q": "Who is it for?", "a": "Researchers, clinicians, therapists, policymakers, students, contemplative practitioners and anyone curious about the science and culture of consciousness. No prior experience needed." },
+    { "q": "When and where is it?", "a": "Bharat Mandapam, Pragati Maidan, New Delhi. Dates for 2027 are being finalised; join the waitlist to hear first." },
+    { "q": "Do I need experience with meditation or yoga?", "a": "No. The Experiential Space is open to all levels, and facilitators guide every session." },
+    { "q": "Is there any sale or consumption of controlled substances?", "a": "No. PsyCon is strictly educational and cultural, focused on science, harm reduction and contemplative practice within the law." },
+    { "q": "How can I sponsor, exhibit or speak?", "a": "Write to hello@psycon2027.in and the team will share partnership and media decks." }
   ],
+
+  "waitlist": {
+    "title": "Be first in line.",
+    "body": "Early-bird tickets open soon. Leave your details and we’ll write when they do.",
+    "cta": "Join the waitlist",
+    "success": "You’re on the list. See you in Delhi.",
+    "error": "Something went wrong. Please email hello@psycon2027.in"
+  },
+
+  "era": { "from": "Ancient", "to": "New" },
 
   "socials": [
     { "label": "Instagram", "url": "#" },
@@ -157,7 +156,7 @@
   ],
 
   "footer": {
-    "line": "An evidence-based forum on psychedelic science, harm reduction and the future of consciousness.",
+    "line": "An evidence-based forum on psychedelic science, harm reduction and the future of consciousness. Strictly educational and cultural.",
     "contact": "hello@psycon2027.in"
   }
 }

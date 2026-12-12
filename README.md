@@ -18,6 +18,7 @@ public/
   index.html        # page shell / template
   styles.css        # design tokens (:root) + all component styles
   main.js           # renders content.json + programme.json into the page
+  scene.js          # WebGL: living background, mushroom-forest hero, pillar specimens
   content.json      # editable copy: hero, about, tickets, venue, FAQ, socials…
   programme.json    # the full 2-day schedule (editable)
   theme.json        # optional design-token overrides (re-theme without CSS)
@@ -48,17 +49,27 @@ There are two ways, both safe:
    radii and spacing. Rename-free: just change a value and the whole site updates.
 2. **Quick palette experiments (no CSS).** Edit `public/theme.json`. Values
    there override the CSS defaults at runtime. Delete `theme.json` (or any key)
-   to fall back to the CSS defaults.
+   to fall back to the CSS defaults. Top-level keys override the light theme;
+   keys inside a `"night"` object override the night theme.
+
+The site has a **light / night** theme toggle in the nav. Night tokens live in
+the `:root[data-theme="night"]` block right below `:root`. The visitor's choice
+is remembered in `localStorage`.
+
+The WebGL background and hero (`scene.js`) have their own shader palette. When
+WebGL is unavailable the page falls back to the CSS `--bgfall` gradient, and
+low-power devices / reduced-motion users get a still hero.
 
 A few useful tokens:
 
 | Token         | Default   | Purpose                     |
 | ------------- | --------- | --------------------------- |
-| `--bg`        | `#F5F3EB` | page background (cream)     |
-| `--ink`       | `#08070C` | primary text (near-black)   |
+| `--bg`        | `#F7F4EE` | page background (light; night is `#0B0A10`) |
+| `--ink`       | `#16131F` | primary text                |
+| `--kicker`    | `#5236C9` | eyebrow labels, links       |
 | `--accent`    | `#C6F135` | acid-lime primary accent    |
-| `--accent-2`  | `#7A5CFF` | electric-violet secondary   |
-| `--dark`      | `#08070C` | inverse section background  |
+| `--violet`    | `#7A5CFF` | electric-violet secondary   |
+| `--violet-soft` | `#A894FF` | lilac (venue, Day 2)      |
 | `--font-display` | Archivo | headings / display type   |
 | `--font-body` | Inter     | body text                   |
 

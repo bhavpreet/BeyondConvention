@@ -1,81 +1,82 @@
 {
   "label": "Programme",
-  "title": "Two days. Two halls.",
-  "body": "Choose between intellectual exploration on the Knowledge Stage and experiential learning in the Experiential Space — or move freely between the two.",
+  "title": "Two days. Two halls.\nChoose your path.",
+  "body": "The Knowledge Stage is for ideas. The Experiential Space is for the body. Move between them freely: nothing is missed by choosing one.",
+  "_kinds": "k = arrival | talk | keynote | qa | panel | dialogue | performance | workshop | space | break | mainhall (labels + tag colours live in main.js / styles.css)",
+  "halls": [
+    { "key": "main", "label": "Main Hall · Knowledge Stage" },
+    { "key": "work", "label": "Workshop Hall · Experiential" }
+  ],
   "days": [
     {
       "key": "day1",
       "label": "Day 1",
       "theme": "The Ancient",
-      "halls": [
-        { "name": "The Knowledge Stage", "short": "Knowledge Stage", "kind": "main", "items": [
-          { "t": "10:00", "ti": "Registration", "k": "registration" },
-          { "t": "11:15–12:00", "ti": "Opening Invocation", "d": "Indian classical musicians, live instrumental performance and ceremonial opening.", "k": "opening" },
-          { "t": "12:00–12:15", "ti": "Welcome & Introduction", "d": "Vision of the conference and an introduction to the theme: The Ancient.", "k": "opening" },
-          { "t": "12:15–12:30", "ti": "Opening Address", "d": "Organisers introduce the intersection of ancient wisdom and modern science.", "k": "opening" },
-          { "t": "12:30–13:15", "ti": "Keynote 1", "d": "A leading researcher or medical expert on India's relationship with psychedelic science — clinical research, therapeutic potential, evidence and limitations.", "k": "keynote" },
-          { "t": "13:15–14:00", "ti": "Keynote Conversation + Audience Q&A", "d": "A moderated conversation with the keynote speaker.", "k": "qa" },
-          { "t": "14:00–15:00", "ti": "Lunch & Networking", "d": "Food pop-ups, speaker networking, exhibition exploration and community engagement.", "k": "break" },
-          { "t": "15:00–16:15", "ti": "Panel 1: The Science of Consciousness", "d": "Medical doctor, psychiatrist, psychologist, yoga practitioner and Vipassana practitioner.", "k": "panel" },
-          { "t": "16:15–17:00", "ti": "Audience Dialogue & Moderated Circles", "d": "Small-group discussions with facilitators, followed by selected audience reflections.", "k": "dialogue" },
-          { "t": "17:00–18:00", "ti": "Tea Break & Pop-ups", "d": "Community engagement and networking.", "k": "break" },
-          { "t": "18:00–19:00", "ti": "Keynote 2: Harm Reduction & Policy Reform in India", "d": "The current regulatory landscape, public health, responsible education and policy reform.", "k": "keynote" },
-          { "t": "19:00–19:15", "ti": "Audience Q&A", "d": "Questions from attendees and closing reflections.", "k": "qa" },
-          { "t": "19:30–20:00", "ti": "Cultural Closing Performance", "d": "Bharatanatyam or Odissi, connecting ancient Indian traditions with the conference theme.", "k": "performance" },
-          { "t": "20:00–20:15", "ti": "Closing Address", "d": "Key takeaways and an introduction to Day 2.", "k": "closing" }
-        ] },
-        { "name": "The Experiential Space", "short": "Experiential Space", "kind": "workshop", "items": [
-          { "t": "11:15–12:00", "ti": "Immersive Welcome Space", "d": "Ambient soundscapes, a meditation corner and grounding activities.", "k": "workshop" },
-          { "t": "12:00–12:45", "ti": "Workshop 1: Yoga & Conscious Movement", "d": "Guided yoga, breath awareness and body connection.", "k": "workshop" },
-          { "t": "12:45–13:30", "ti": "Workshop 2: Sound Healing Experience", "d": "Singing bowls, gongs and immersive sound meditation.", "k": "workshop" },
-          { "t": "13:30–14:00", "ti": "Integration & Reflection Space", "d": "Journaling and guided reflection.", "k": "reflection" },
-          { "t": "14:00–15:00", "ti": "Lunch Break", "d": "Food pop-ups and networking.", "k": "break" },
-          { "t": "15:00–15:45", "ti": "Workshop 3: Aromatherapy & The Science of Scent", "d": "Essential oils, olfactory pathways, memory and emotional associations.", "k": "workshop" },
-          { "t": "15:45–16:30", "ti": "Workshop 4: Vipassana & Mindfulness", "d": "An introduction to mindfulness and practical meditation techniques.", "k": "workshop" },
-          { "t": "16:30–17:00", "ti": "Workshop 5: Breathwork & Nervous System Regulation", "d": "Guided, gentle breathwork with qualified facilitators.", "k": "workshop" },
-          { "t": "17:00–18:00", "ti": "Tea Break & Wellness Marketplace", "d": "Wellness brands, practitioners and interactive stalls.", "k": "break" },
-          { "t": "18:00–18:45", "ti": "Workshop 6: Integration & Inner Exploration", "d": "Facilitated journaling, self-reflection and practical integration tools.", "k": "workshop" },
-          { "t": "19:30–20:00", "ti": "Cultural Closing Performance", "d": "Shift to the Main Hall — Bharatanatyam or Odissi performance.", "k": "performance" },
-          { "t": "20:00–20:15", "ti": "Closing Address", "d": "Key takeaways and an introduction to Day 2.", "k": "closing" }
-        ] }
-      ]
+      "halls": {
+        "main": [
+          { "t": "10:00", "k": "arrival", "ti": "Registration", "d": "Doors open, badges and morning welcome." },
+          { "t": "11:15–12:00", "k": "performance", "ti": "Opening Invocation", "d": "Indian classical musicians, live instrumental performance and a ceremonial opening." },
+          { "t": "12:00–12:15", "k": "talk", "ti": "Welcome & Introduction", "d": "The vision of the conference and an introduction to the theme: The Ancient." },
+          { "t": "12:15–12:30", "k": "talk", "ti": "Opening Address", "d": "The organisers on where ancient wisdom and modern science meet." },
+          { "t": "12:30–13:15", "k": "keynote", "ti": "Keynote 1: India and Psychedelic Science", "d": "A leading researcher on current clinical research, therapeutic potential, evidence and limitations." },
+          { "t": "13:15–14:00", "k": "qa", "ti": "Keynote Conversation + Audience Q&A", "d": "A moderated conversation with the keynote speaker." },
+          { "t": "14:00–15:00", "k": "break", "ti": "Lunch & Networking", "d": "Food pop-ups, speaker networking and the exhibition." },
+          { "t": "15:00–16:15", "k": "panel", "ti": "Panel 1: The Science of Consciousness", "d": "A medical doctor, psychiatrist, psychologist, yoga practitioner and Vipassana practitioner." },
+          { "t": "16:15–17:00", "k": "dialogue", "ti": "Audience Dialogue & Moderated Circles", "d": "Small-group discussions with facilitators, then selected reflections." },
+          { "t": "17:00–18:00", "k": "break", "ti": "Tea Break & Pop-ups", "d": "Community engagement and networking." },
+          { "t": "18:00–19:00", "k": "keynote", "ti": "Keynote 2: Harm Reduction & Policy Reform in India", "d": "The regulatory landscape, public health, responsible education and reform." },
+          { "t": "19:00–19:15", "k": "qa", "ti": "Audience Q&A", "d": "Questions from attendees and closing reflections." },
+          { "t": "19:30–20:00", "k": "performance", "ti": "Cultural Closing Performance", "d": "Bharatanatyam or Odissi, connecting ancient Indian traditions with the theme." },
+          { "t": "20:00–20:15", "k": "talk", "ti": "Closing Address", "d": "Key takeaways and an introduction to Day 2." }
+        ],
+        "work": [
+          { "t": "11:15–12:00", "k": "space", "ti": "Immersive Welcome Space", "d": "Ambient soundscapes, a meditation corner and grounding activities." },
+          { "t": "12:00–12:45", "k": "workshop", "ti": "Yoga & Conscious Movement", "d": "Guided yoga, breath awareness and body connection." },
+          { "t": "12:45–13:30", "k": "workshop", "ti": "Sound Healing Experience", "d": "Singing bowls, gongs and immersive sound meditation." },
+          { "t": "13:30–14:00", "k": "space", "ti": "Integration & Reflection", "d": "Journaling and guided reflection." },
+          { "t": "14:00–15:00", "k": "break", "ti": "Lunch Break", "d": "Food pop-ups and networking." },
+          { "t": "15:00–15:45", "k": "workshop", "ti": "Aromatherapy & the Science of Scent", "d": "Essential oils, olfactory pathways, memory and emotion." },
+          { "t": "15:45–16:30", "k": "workshop", "ti": "Vipassana & Mindfulness", "d": "An introduction to mindfulness and practical meditation." },
+          { "t": "16:30–17:00", "k": "workshop", "ti": "Breathwork & Nervous System Regulation", "d": "Guided, gentle breathwork with qualified facilitators." },
+          { "t": "17:00–18:00", "k": "break", "ti": "Tea Break & Wellness Marketplace", "d": "Wellness brands, practitioners and interactive stalls." },
+          { "t": "18:00–18:45", "k": "workshop", "ti": "Integration & Inner Exploration", "d": "Facilitated journaling, self-reflection and practical integration tools." },
+          { "t": "19:30–20:15", "k": "mainhall", "ti": "Join the Knowledge Stage", "d": "Cultural closing performance and the closing address." }
+        ]
+      }
     },
     {
       "key": "day2",
       "label": "Day 2",
       "theme": "The New",
-      "halls": [
-        { "name": "The Knowledge Stage", "short": "Knowledge Stage", "kind": "main", "items": [
-          { "t": "9:30", "ti": "Core Team Meditation & Circle", "k": "opening" },
-          { "t": "10:00–11:00", "ti": "Registration & Morning Networking", "d": "Welcome, morning refreshments, exhibition exploration and networking.", "k": "registration" },
-          { "t": "11:00–11:15", "ti": "Opening: Setting the Intention for Day 2", "d": "Moving from ancient knowledge to modern science and the future of psychedelic medicine.", "k": "opening" },
-          { "t": "11:15–12:00", "ti": "Keynote 1: The Psychedelic Renaissance", "d": "An international researcher on the evolution of psychedelic research, breakthroughs, evidence and the next decade.", "k": "keynote" },
-          { "t": "12:00–12:30", "ti": "Audience Q&A", "k": "qa" },
-          { "t": "12:45–13:30", "ti": "Panel 1: From Molecules to Medicine", "d": "Psilocybin, MDMA, ketamine, LSD and emerging compounds — evidence, preparation and integration.", "k": "panel" },
-          { "t": "13:30–14:30", "ti": "Lunch & Networking", "d": "International and Indian speaker networking, exhibition and sponsor interactions.", "k": "break" },
-          { "t": "14:30–15:15", "ti": "Keynote 3: Beyond Psychedelics", "d": "The future of mental healthcare — neurotechnology, VR, brain stimulation, breathwork and complementary therapies.", "k": "keynote" },
-          { "t": "15:15–16:15", "ti": "Panel 2: Building the Psilocybin Therapy Ecosystem in India", "d": "Regulatory models, training, infrastructure and accessibility.", "k": "panel" },
-          { "t": "16:15–17:00", "ti": "Audience Dialogue: The Future We Want to Build", "d": "A moderated conversation on psychedelic medicine in ten years — and India's role.", "k": "dialogue" },
-          { "t": "17:00–18:00", "ti": "Tea Break, Exhibition & Networking", "d": "Wellness marketplace, innovation showcases and sponsor engagement.", "k": "break" },
-          { "t": "18:00–18:45", "ti": "Keynote 4: Ethics, Regulation & The Road Ahead", "d": "Translating research into responsible clinical practice — consent, training, safeguarding and public health.", "k": "keynote" },
-          { "t": "18:45–19:30", "ti": "Closing Panel: The Next Frontier", "d": "A forward-looking conversation on a new paradigm of healing.", "k": "panel" },
-          { "t": "19:30–20:00", "ti": "Closing Performance", "d": "A contemporary expression of consciousness — dance, music or multidisciplinary performance.", "k": "performance" },
-          { "t": "20:00–20:30", "ti": "Closing Address: The Beginning of Something New", "d": "Key takeaways, future initiatives and a collective call to action.", "k": "closing" }
-        ] },
-        { "name": "The Experiential Space", "short": "Experiential Space", "kind": "workshop", "items": [
-          { "t": "11:15–12:00", "ti": "Workshop 1: The Neuroscience of Breathwork", "d": "Breathing patterns, nervous system regulation and a guided breathwork practice.", "k": "workshop" },
-          { "t": "12:30–13:30", "ti": "Workshop 2: Psychedelic Integration", "d": "Integration frameworks, working with challenging experiences and turning insights into change.", "k": "workshop" },
-          { "t": "13:30–14:30", "ti": "Lunch Break & Networking", "d": "Food pop-ups and exploration of the innovation and wellness marketplace.", "k": "break" },
-          { "t": "14:30–16:00", "ti": "Workshop 3: The Future of Therapy", "d": "Technology meets consciousness — an interactive art exhibition.", "k": "workshop" },
-          { "t": "16:00–16:45", "ti": "Workshop 4: The Art of Holding Space", "d": "Active listening, psychological safety and introduction to psychedelic integration skills.", "k": "workshop" },
-          { "t": "16:45–17:00", "ti": "Reflection & Journaling", "d": "Facilitated reflection on the day's experiential sessions.", "k": "reflection" },
-          { "t": "17:00–18:00", "ti": "Tea Break & Innovation Marketplace", "d": "Mental health technologies, wellness innovations and research initiatives.", "k": "break" },
-          { "t": "18:00–18:45", "ti": "Workshop 5: Designing the Future of Mental Healthcare", "d": "A collaborative session to imagine an integrated mental healthcare ecosystem.", "k": "workshop" },
-          { "t": "18:45–19:30", "ti": "Transition to Main Hall", "d": "Join the Knowledge Stage for the closing panel, performance and address.", "k": "transition" },
-          { "t": "19:30–20:00", "ti": "Closing Performance", "d": "A contemporary expression of consciousness.", "k": "performance" },
-          { "t": "20:00–20:30", "ti": "Closing Address", "d": "Final reflections, future initiatives and a collective call to action.", "k": "closing" }
-        ] }
-      ]
+      "halls": {
+        "main": [
+          { "t": "10:00–11:00", "k": "arrival", "ti": "Registration & Morning Networking", "d": "Refreshments, exhibition and networking." },
+          { "t": "11:00–11:15", "k": "talk", "ti": "Setting the Intention for Day 2", "d": "From ancient knowledge to modern science and the future of psychedelic medicine." },
+          { "t": "11:15–12:00", "k": "keynote", "ti": "The Psychedelic Renaissance: Where Are We Now?", "d": "Breakthroughs, current evidence, limitations and the next decade." },
+          { "t": "12:00–12:30", "k": "qa", "ti": "Audience Q&A", "d": "Open questions for the keynote speaker." },
+          { "t": "12:45–13:30", "k": "panel", "ti": "From Molecules to Medicine", "d": "Psilocybin, MDMA, ketamine, LSD; what the evidence says; preparation, integration and contraindications." },
+          { "t": "13:30–14:30", "k": "break", "ti": "Lunch & Networking", "d": "Speaker networking, exhibition, sponsors and food pop-ups." },
+          { "t": "14:30–15:15", "k": "keynote", "ti": "Beyond Psychedelics: The Future of Mental Healthcare", "d": "Neurotechnology, VR, non-invasive brain stimulation, breathwork and more." },
+          { "t": "15:15–16:15", "k": "panel", "ti": "Building the Psilocybin Therapy Ecosystem in India", "d": "Is Asia ready? Regulatory models, training, clinical infrastructure and access." },
+          { "t": "16:15–17:00", "k": "dialogue", "ti": "The Future We Want to Build", "d": "What should psychedelic medicine look like in ten years, and what should India contribute?" },
+          { "t": "17:00–18:00", "k": "break", "ti": "Tea Break, Exhibition & Networking", "d": "Wellness marketplace and innovation showcases." },
+          { "t": "18:00–18:45", "k": "keynote", "ti": "Ethics, Regulation & the Road Ahead", "d": "Consent, therapist training, safeguarding, commercialisation and public health." },
+          { "t": "18:45–19:30", "k": "panel", "ti": "The Next Frontier: A New Paradigm of Healing", "d": "Science, medicine, policy, ancient wisdom and community in one conversation." },
+          { "t": "19:30–20:00", "k": "performance", "ti": "A Contemporary Expression of Consciousness", "d": "Contemporary dance, musical collaboration or a multidisciplinary performance." },
+          { "t": "20:00–20:30", "k": "talk", "ti": "The Beginning of Something New", "d": "Takeaways, future initiatives and a collective call to action." }
+        ],
+        "work": [
+          { "t": "11:15–12:00", "k": "workshop", "ti": "The Neuroscience of Breathwork", "d": "Breathing patterns, the autonomic nervous system and interoception, then a gentle practice." },
+          { "t": "12:30–13:30", "k": "workshop", "ti": "Psychedelic Integration: Insight into Change", "d": "Integration frameworks and working with challenging experiences." },
+          { "t": "13:30–14:30", "k": "break", "ti": "Lunch & Networking", "d": "Food pop-ups and the innovation marketplace." },
+          { "t": "14:30–16:00", "k": "workshop", "ti": "Technology Meets Consciousness", "d": "The future of therapy, explored as an interactive installation." },
+          { "t": "16:00–16:45", "k": "workshop", "ti": "The Art of Holding Space", "d": "For therapists and facilitators: listening, safety, boundaries and ethics." },
+          { "t": "16:45–17:00", "k": "space", "ti": "Reflection & Journaling", "d": "Consolidating the day’s experiential sessions." },
+          { "t": "17:00–18:00", "k": "break", "ti": "Tea Break & Innovation Marketplace", "d": "Mental health tech, wellness innovations and community projects." },
+          { "t": "18:00–18:45", "k": "workshop", "ti": "Designing the Future of Mental Healthcare", "d": "Small groups design an integrated care ecosystem and present it." },
+          { "t": "18:45–20:30", "k": "mainhall", "ti": "Join the Knowledge Stage", "d": "Closing panel, performance and the closing address." }
+        ]
+      }
     }
   ]
 }
