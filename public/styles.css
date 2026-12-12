@@ -100,7 +100,7 @@
   --input:         #0B0A10;
   --slot:          #1B1824;
   --error:         #FF8F8F;
-  --veil: linear-gradient(180deg, rgba(11,10,16,0.5) 0%, rgba(11,10,16,0) 35%, rgba(11,10,16,0.15) 60%, rgba(11,10,16,0.85) 100%);
+  --veil: linear-gradient(180deg, rgba(11,10,16,0.32) 0%, rgba(11,10,16,0) 35%, rgba(11,10,16,0.08) 60%, rgba(11,10,16,0.6) 100%);
   --bgfall: linear-gradient(170deg, #1A1030, #0B0A10 60%);
   --chip-fill: 20%;
   --chip-ring: 40%;
