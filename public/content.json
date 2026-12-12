@@ -53,7 +53,7 @@
 
   "stats": [
     { "value": "2", "label": "Days", "tone": "hi" },
-    { "value": "500+", "label": "Attendees" },
+    { "value": "500+", "label": "Attendees", "lead": true },
     { "value": "2", "label": "Halls" },
     { "value": "5", "label": "Pillars" },
     { "value": "11", "label": "Workshops", "tone": "kicker" }

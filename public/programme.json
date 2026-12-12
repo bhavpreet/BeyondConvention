@@ -4,8 +4,8 @@
   "body": "The Knowledge Stage is for ideas. The Experiential Space is for the body. Move between them freely: nothing is missed by choosing one.",
   "_kinds": "k = arrival | talk | keynote | qa | panel | dialogue | performance | workshop | space | break | mainhall (labels + tag colours live in main.js / styles.css)",
   "halls": [
-    { "key": "main", "label": "Main Hall · Knowledge Stage" },
-    { "key": "work", "label": "Workshop Hall · Experiential" }
+    { "key": "main", "name": "Main Hall", "sub": "Knowledge Stage" },
+    { "key": "work", "name": "Workshop Hall", "sub": "Experiential" }
   ],
   "days": [
     {

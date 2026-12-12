@@ -161,7 +161,7 @@
     $("#stats").innerHTML = c.stats
       .map(
         (s) => `
-        <div>
+        <div class="stat${s.lead ? " stat--lead" : ""}">
           <div class="stat__value${s.tone ? ` stat__value--${esc(s.tone)}` : ""}">${esc(s.value)}</div>
           <div class="stat__label">${esc(s.label)}</div>
         </div>`
@@ -185,7 +185,7 @@
       .join("");
 
     $("#programme-halls").innerHTML = p.halls
-      .map((h) => `<button type="button" class="hall-btn" data-hall="${esc(h.key)}" aria-pressed="${h.key === state.hall}">${esc(h.label)}</button>`)
+      .map((h) => `<button type="button" class="hall-btn" data-hall="${esc(h.key)}" aria-pressed="${h.key === state.hall}"><span class="hall-btn__name">${esc(h.name)}</span><span class="hall-btn__sub">${esc(h.sub)}</span></button>`)
       .join("");
 
     renderSessions(p);

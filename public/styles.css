@@ -453,6 +453,7 @@ h1, h2, h3, p { margin: 0; }
 .stat__value--hi { color: var(--hi); }
 .stat__value--kicker { color: var(--kicker); }
 .stat__label { margin-top: 6px; font-size: 14px; color: var(--soft); }
+/* "lead" stat (content.json): full-width headline number on phones */
 
 /* ============================================================================
    Programme
@@ -475,6 +476,7 @@ h1, h2, h3, p { margin: 0; }
 .halls { margin-top: 14px; display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 5px; border-radius: var(--radius-pill); border: 1px solid var(--line-2); }
 .hall-btn { min-height: 44px; padding: 10px 18px; border-radius: var(--radius-pill); border: 0; font-size: 14px; font-weight: 600; background: transparent; color: var(--soft); }
 .hall-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.hall-btn__sub::before { content: " · "; }
 
 .sessions { list-style: none; margin: 32px 0 0; padding: 4px 24px; border-radius: 24px; border: 1px solid var(--line); }
 .session { display: flex; flex-wrap: wrap; gap: 6px 28px; padding: 20px 0; border-bottom: 1px solid var(--line); }
@@ -674,7 +676,16 @@ h1, h2, h3, p { margin: 0; }
   .nav__actions { gap: 8px; }
   .hero { min-height: 620px; }
   .hero__inner { padding-top: 120px; padding-bottom: 40px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+  .stat--lead { grid-column: 1 / -1; order: -1; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
   .stat__value { font-size: 44px; }
+  .stat--lead .stat__value { font-size: 72px; }
+  /* Hall switch: full width, two equal buttons, stage name on its own line */
+  .halls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; max-width: 720px; border-radius: 18px; }
+  .hall-btn { border-radius: 14px; padding: 10px 12px; min-height: 60px; line-height: 1.25; }
+  .hall-btn__name, .hall-btn__sub { display: block; }
+  .hall-btn__sub { font-size: 12px; font-weight: 500; opacity: 0.75; }
+  .hall-btn__sub::before { content: none; }
   .sessions { padding: 4px 18px; }
   .session__time { flex-basis: 100%; padding-top: 0; }
 }
