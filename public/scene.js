@@ -274,7 +274,7 @@ void main(){
     nt: 0, bias: 0, pulse: 0, scale: 0.6, lq: 0, down: 0, lastSC: -1, lastHero: 0,
     // EXPERIMENT: page-long forest. dn density, cx camera x, yw camera yaw.
     dn: 1.15, cx: 0, yw: 0, idle: 0,
-    pan: (new URLSearchParams(location.search).get("pan") || "follow"),
+    pan: (new URLSearchParams(location.search).get("pan") || "walk"),
     mx: 0, my: 0, ptr: { on: false, nx: 0, ny: 0 },
     meas: { n: 0, sum: 0 }, raf: 0, last: 0, lastBg: 0,
     heroDirty: true, specDirty: true,
