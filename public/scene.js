@@ -294,7 +294,7 @@ void main(){
     tier: "none", night: 0, day: 1,
     nt: 0, bias: 0, pulse: 0, scale: 0.6, lq: 0, down: 0, lastSC: -1, lastHero: 0,
     // EXPERIMENT: page-long forest. dn density, cx camera x, yw camera yaw.
-    dn: 1.15, cx: 0, yw: 0, idle: 0, pg: 0, pgT: 0, gd: 0, st: 12, vx: 0,
+    dn: 1.15, cx: 0, yw: 0, idle: 0, pg: 0, pgT: 0, gd: 0, st: 12, vx: 0, fv: 0, drag: null,
     pan: (new URLSearchParams(location.search).get("pan") || "walk"),
     mx: 0, my: 0, ptr: { on: false, nx: 0, ny: 0 },
     meas: { n: 0, sum: 0 }, raf: 0, last: 0, lastBg: 0,
@@ -432,7 +432,11 @@ void main(){
     // Touch screens have no cursor, so they drift slowly instead.
     const k = 1 - Math.pow(0.03, dt / 1000);
     let cxT = S.cx, ywT = 0;
-    if (!S.ptr.on && S.touch) { cxT = S.cx + (heroOn ? 0.05 * dt / 1000 : 0); }
+    if (!S.ptr.on && S.touch) {
+      // Slow drift on the hero, plus the glide left over from a swipe.
+      if (!S.drag) S.fv *= Math.pow(0.08, dt / 1000);
+      cxT = S.cx + (heroOn && !S.drag ? (0.05 + S.fv) * dt / 1000 : 0);
+    }
     else if (S.pan === "look") { cxT = S.mx * 0.25; ywT = S.mx * 0.5; }
     else if (S.pan === "walk") {
       // Gentle stroll: nothing in the middle 70% of the screen, then a speed
@@ -571,7 +575,28 @@ void main(){
         kick();
       });
       document.documentElement.addEventListener("pointerleave", () => { S.ptr.on = false; kick(); });
-      hero.addEventListener("pointerdown", () => { S.pulse = 1; kick(); });
+      hero.addEventListener("pointerdown", (e) => {
+        S.pulse = 1;
+        if (e.pointerType === "touch") S.drag = { x: e.clientX, t: performance.now() };
+        kick();
+      });
+      // EXPERIMENT: on touch, a sideways swipe on the hero walks you through the
+      // forest (drag the world under your finger), with a little glide after
+      // you let go. The hero allows only vertical panning (touch-action: pan-y),
+      // so up/down swipes still scroll the page and cancel the drag.
+      hero.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "touch" || !S.drag) return;
+        const now = performance.now(), dx = (e.clientX - S.drag.x) / innerWidth * 1.4;
+        S.cx -= dx;
+        const v = -dx / Math.max(8, now - S.drag.t) * 1000;
+        S.fv = S.fv * 0.5 + v * 0.5;
+        S.drag = { x: e.clientX, t: now };
+        S.heroDirty = true; // also redraw when the hero is a still picture
+        kick();
+      });
+      const endDrag = () => { S.drag = null; S.fv = Math.max(-1.5, Math.min(1.5, S.fv)); kick(); };
+      hero.addEventListener("pointerup", endDrag);
+      hero.addEventListener("pointercancel", () => { S.drag = null; S.fv = 0; });
       window.addEventListener("scroll", kick, { passive: true });
       window.addEventListener("resize", () => { S.heroDirty = true; S.specDirty = true; kick(); });
       mqReduce.addEventListener("change", kick);
