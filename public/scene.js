@@ -400,20 +400,27 @@ void main(){
     // Only scrolling DOWN changes the scene: it advances the mushroom cycle
     // (old ones fade, new ones sprout) and updates the target density.
     // Scrolling up changes nothing.
-    const dSC = S.prevSC === undefined ? 0 : SC - S.prevSC;
-    S.prevSC = SC;
-    const prog = Math.min(1, Math.max(0, SC / Math.max(1, DH - CH)));
-    if (S.dnT === undefined || dSC > 0) {
+    // Clamp at 0: the iOS bounce at the top briefly scrolls past it and back,
+    // and that spring-back must not count as scrolling down.
+    const SCc = Math.max(0, SC);
+    const dSC = S.prevSC === undefined ? 0 : SCc - S.prevSC;
+    S.prevSC = SCc;
+    // On phones the forest below the hero is a still picture, so its state
+    // must not move on unseen either; otherwise coming back up to the hero
+    // shows all the skipped change at once, like a reset.
+    const freeze = lite && !heroOn;
+    const prog = Math.min(1, Math.max(0, SCc / Math.max(1, DH - CH)));
+    if (S.dnT === undefined || (dSC > 0 && !freeze)) {
       const thin = 1.15 - 0.95 * (prog < 0.75 ? Math.pow(prog / 0.75, 0.8) : 1);
       S.dnT = Math.max(thin, 1.15 * Math.min(1, Math.max(0, (prog - 0.88) / 0.12)));
       if (S.dnT0 === undefined) { S.dnT0 = 1; S.dn = S.dnT; }
     }
-    if (dSC > 0) S.pgT += dSC / 3200; // one full replace per ~3200px scrolled
+    if (dSC > 0 && !freeze) S.pgT += dSC / 3200; // one full replace per ~3200px scrolled
     // On the hero the forest renews itself slowly with no scrolling: each clump
     // takes ~50s to cycle, so a sprout takes ~12s and a fade ~10s.
     if (!calm && S.tier === "3d" && SC < HH * 0.8) S.pgT += dt / 1000 / 50;
     const prevDn = S.dn, prevPg = S.pg;
-    const kk = calm ? 1 : 1 - Math.pow(0.02, dt / 1000);
+    const kk = freeze ? 0 : calm ? 1 : 1 - Math.pow(0.02, dt / 1000);
     S.dn += (S.dnT - S.dn) * kk;
     S.pg += (S.pgT - S.pg) * kk;
     if (S.dnT > S.dn + 1e-3) S.gd = 1; else if (S.dnT < S.dn - 1e-3) S.gd = 0;
