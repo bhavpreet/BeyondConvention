@@ -268,7 +268,7 @@ void main(){
 
   const S = {
     tier: "none", night: 0, day: 1,
-    nt: 0, bias: 0, pulse: 0, scale: 0.6, lq: 0,
+    nt: 0, bias: 0, pulse: 0, scale: 0.6, lq: 0, down: 0, lastSC: -1, lastHero: 0,
     mx: 0, my: 0, ptr: { on: false, nx: 0, ny: 0 },
     meas: { n: 0, sum: 0 }, raf: 0, last: 0, lastBg: 0,
     heroDirty: true, specDirty: true,
@@ -337,10 +337,13 @@ void main(){
     const DH = Math.max(CH + 1, document.documentElement.scrollHeight || 4000);
     const HH = S.heroEl ? S.heroEl.offsetHeight : 700;
 
-    // 1. Background (throttled; it moves slowly)
+    // 1. Background. Its drift is slow, so time alone redraws it ~30x/s; but it
+    // also parallaxes with scroll, so redraw every frame while the page moves,
+    // or it steps behind content that scrolls at the display's full rate.
     const bgGap = lite ? 66 : S.tier === "3d" ? 32 : 66;
-    if (S.bg && (calm || ms - S.lastBg > bgGap)) {
+    if (S.bg && (calm || SC !== S.lastSC || ms - S.lastBg > bgGap)) {
       S.lastBg = ms;
+      S.lastSC = SC;
       const { gl, U } = S.bg;
       const [w, h] = fit(S.bgEl, lite ? 0.25 : 0.35);
       gl.viewport(0, 0, w, h);
@@ -360,7 +363,13 @@ void main(){
     const hr = S.heroEl ? S.heroEl.getBoundingClientRect() : null;
     const heroVis = !hr || (hr.bottom > 0 && hr.top < CH);
     const live = S.tier === "3d" && !calm && heroVis;
-    if (S.hero && heroVis && (live || S.heroDirty || prevNt !== S.nt || prevB !== S.bias)) {
+    // Cap the live forest at ~60fps. On 120Hz screens it can't hold 120, and a
+    // mix of 8ms and 33ms frames reads as stutter; a steady 60 reads as smooth.
+    if (!heroVis) S.lastHero = 0;
+    const heroDue = !live || ms - S.lastHero > 14;
+    if (S.hero && heroVis && heroDue && (live || S.heroDirty || prevNt !== S.nt || prevB !== S.bias)) {
+      const hdt = S.lastHero ? Math.min(100, ms - S.lastHero) : 16;
+      S.lastHero = ms;
       S.heroDirty = false;
       const { gl, U } = S.hero;
       const dpr = Math.min(lite ? 1.5 : 2, window.devicePixelRatio || 1);
@@ -381,21 +390,25 @@ void main(){
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
       // Adaptive quality: average frame time over 40 frames, step down if slow.
-      // Many phones cap rAF at 30fps (~33ms, e.g. iOS Low Power Mode), so a
-      // slow-ish average only lowers resolution/detail; the hero only freezes
-      // to a still when it is genuinely struggling (< ~20fps at lowest quality).
+      // Below ~55fps (avg > 18ms) the forest visibly stutters, so lower its
+      // resolution, then its detail. Once stepped down it never steps back up,
+      // or it would bounce between sizes (each bounce reallocates the canvas).
+      // Many phones cap rAF at 30fps (~33ms, e.g. iOS Low Power Mode), so the
+      // hero only freezes to a still when it is genuinely struggling
+      // (< ~20fps at lowest quality).
       if (live && S.mode === "auto") {
         const M = S.meas;
         M.n++;
-        if (M.n > 10) M.sum += dt;
+        if (M.n > 10) M.sum += hdt;
         if (M.n === 50) {
           const avg = M.sum / 40;
-          if (avg > 24) {
+          if (avg > 18) {
+            S.down = 1;
             if (S.scale > 0.36) S.scale = Math.max(0.35, S.scale * 0.75);
             else if (!S.lq) { S.lq = 1; S.scale = 0.5; }
             else if (avg > 50) setTier("still");
             S.meas = { n: 0, sum: 0 };
-          } else if (avg < 14 && S.scale < 0.75 && !lite) {
+          } else if (avg < 14 && S.scale < 0.75 && !lite && !S.down) {
             S.scale = 0.75;
           }
         }
