@@ -294,7 +294,7 @@ void main(){
     tier: "none", night: 0, day: 1,
     nt: 0, bias: 0, pulse: 0, scale: 0.6, lq: 0, down: 0, lastSC: -1, lastHero: 0,
     // EXPERIMENT: page-long forest. dn density, cx camera x, yw camera yaw.
-    dn: 1.15, cx: 0, yw: 0, idle: 0, pg: 0, pgT: 0, gd: 0,
+    dn: 1.15, cx: 0, yw: 0, idle: 0, pg: 0, pgT: 0, gd: 0, st: 12,
     pan: (new URLSearchParams(location.search).get("pan") || "walk"),
     mx: 0, my: 0, ptr: { on: false, nx: 0, ny: 0 },
     meas: { n: 0, sum: 0 }, raf: 0, last: 0, lastBg: 0,
@@ -386,9 +386,14 @@ void main(){
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 
-    // 2. Hero (only while on screen)
+    // 2. Forest (fixed behind the whole page)
     const hr = S.heroEl ? S.heroEl.getBoundingClientRect() : null;
-    const heroVis = true; void hr;
+    const heroVis = true;
+    // EXPERIMENT: the forest only animates on its own while the hero is on
+    // screen. Below the hero it is drawn only when something changes (scroll
+    // down, cursor walk, sprouting), at lower resolution and at most ~30fps;
+    // on phones it stays a still picture there.
+    const heroOn = !hr || hr.bottom > 0;
 
     // EXPERIMENT: density follows how far down the page you are. Thick at the
     // top, thinning as you read, then a full jungle again at the very end.
@@ -420,7 +425,7 @@ void main(){
     // Touch screens have no cursor, so they drift slowly instead.
     const k = 1 - Math.pow(0.03, dt / 1000);
     let cxT = S.cx, ywT = 0;
-    if (!S.ptr.on && S.touch) { cxT = S.cx + 0.05 * dt / 1000; }
+    if (!S.ptr.on && S.touch) { cxT = S.cx + (heroOn ? 0.05 * dt / 1000 : 0); }
     else if (S.pan === "look") { cxT = S.mx * 0.25; ywT = S.mx * 0.5; }
     else if (S.pan === "walk") {
       const v = Math.sign(S.mx) * Math.max(0, Math.abs(S.mx) - 0.3) / 0.7;
@@ -430,21 +435,26 @@ void main(){
     S.cx += (cxT - S.cx) * (S.pan === "walk" || S.touch ? 1 : k);
     S.yw += (ywT - S.yw) * k;
     const moving = Math.abs(S.pg - prevPg) > 1e-4 || Math.abs(S.dn - prevDn) > 1e-4 || Math.abs(S.cx - prevCx) > 1e-4 || Math.abs(S.yw - prevYw) > 1e-4;
-    const live = S.tier === "3d" && !calm && heroVis;
+    const live = S.tier === "3d" && !calm && heroOn;
+    if (live) S.st += dt / 1000; // sway/glow time only runs on the hero
+    // The hero/footer veil edges move with scroll, so redraw while one is on screen.
+    const fr = (S.footEl || (S.footEl = document.querySelector("footer"))).getBoundingClientRect();
+    const edge = dSC !== 0 && ((hr && hr.bottom > 0) || fr.top < CH);
     // Cap the live forest at ~60fps. On 120Hz screens it can't hold 120, and a
     // mix of 8ms and 33ms frames reads as stutter; a steady 60 reads as smooth.
-    if (!heroVis) S.lastHero = 0;
-    const heroDue = !live || ms - S.lastHero > 14;
-    if (S.hero && heroVis && heroDue && (live || moving || S.heroDirty || prevNt !== S.nt || prevB !== S.bias)) {
+    // Below the hero, ~30fps is plenty for slow sprouting and walking.
+    const heroDue = !S.lastHero || ms - S.lastHero > (live ? 14 : 30);
+    const want = live || edge || S.heroDirty || prevNt !== S.nt || prevB !== S.bias || (moving && !lite);
+    if (S.hero && heroVis && heroDue && want) {
       const hdt = S.lastHero ? Math.min(100, ms - S.lastHero) : 16;
       S.lastHero = ms;
       S.heroDirty = false;
       const { gl, U } = S.hero;
       const dpr = Math.min(lite ? 1.5 : 2, window.devicePixelRatio || 1);
-      const [w, h] = fit(S.heroCanvas, (live ? S.scale : 0.5) * dpr);
+      const [w, h] = fit(S.heroCanvas, (heroOn ? (live ? S.scale : 0.5) : 0.3) * dpr);
       gl.viewport(0, 0, w, h);
       gl.uniform2f(U("R"), w, h);
-      gl.uniform1f(U("T"), live ? t : 12);
+      gl.uniform1f(U("T"), S.st);
       gl.uniform1f(U("NT"), S.nt);
       gl.uniform1f(U("ER"), Math.min(1, Math.max(0, S.bias + 0.05)));
       gl.uniform1f(U("PU"), S.pulse);
@@ -455,7 +465,6 @@ void main(){
       gl.uniform1f(U("GD"), S.gd);
 
       const cssH = S.heroCanvas.clientHeight || CH, px = h / cssH;
-      const fr = (S.footEl || (S.footEl = document.querySelector("footer"))).getBoundingClientRect();
       gl.uniform1f(U("HY"), (cssH - (hr ? hr.bottom : 0)) * px);
       gl.uniform1f(U("FY"), (cssH - fr.top) * px);
       gl.uniform1f(U("CX"), S.cx);
