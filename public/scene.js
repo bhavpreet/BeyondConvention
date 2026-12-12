@@ -198,9 +198,12 @@ void main(){
  float pul=1.+PU*1.5;
  vec3 nig=base*(.06+.18*dif)+ec*em*pul*(.8+.2*sin(T*1.5+I.y*3.));
  if(m>3.5)nig=base*(.12+.2*dif);
+ // EXPERIMENT: by day the page-long forest is a pale botanical print, so dark
+ // text reads over it: half desaturated, then washed toward the page colour.
+ if(MODE<.5){day=mix(day,vec3(dot(day,vec3(.299,.587,.114))),.45);day=mix(day,vec3(.97,.957,.933),.5);}
  vec3 col=mix(day,nig,NT);
  col+=(h1(gl_FragCoord.xy+fract(T)*100.)-.5)*.035;
- float a=(MODE>.5?1.:1.-smoothstep(LQ>.5?4.:5.,LQ>.5?9.:11.5,t))*fd;
+ float a=(MODE>.5?1.:(1.-smoothstep(LQ>.5?4.:5.,LQ>.5?9.:11.5,t))*mix(.75,1.,NT))*fd;
  gl_FragColor=vec4(col*a,a);
 }`;
 
