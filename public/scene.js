@@ -84,8 +84,8 @@ float map(vec3 p){
   float cyc=PG+h1(id+23.9),gen=floor(cyc),f=fract(cyc);
   id+=gen*vec2(37.,17.);
   float gate=clamp((DN-h1(id+41.7))/.12,0.,1.);
-  grow=smoothstep(0.,.14,f)*(GD>.5?gate:1.);
-  fade=(1.-smoothstep(.86,1.,f))*(GD>.5?1.:gate);
+  grow=smoothstep(0.,.25,f)*(GD>.5?gate:1.);
+  fade=(1.-smoothstep(.8,1.,f))*(GD>.5?1.:gate);
   if(grow*fade<.002)return bnd+.04;
  }
  float s0=h1(id),s1=h1(id+3.1),s2=h1(id+5.7),s3=h1(id+9.2),s4=h1(id+11.4),s5=h1(id+17.3);
@@ -393,7 +393,10 @@ void main(){
       S.dnT = Math.max(thin, 1.15 * Math.min(1, Math.max(0, (prog - 0.88) / 0.12)));
       if (S.dnT0 === undefined) { S.dnT0 = 1; S.dn = S.dnT; }
     }
-    if (dSC > 0) S.pgT += dSC / 1400; // one full replace per ~1400px scrolled
+    if (dSC > 0) S.pgT += dSC / 3200; // one full replace per ~3200px scrolled
+    // On the hero the forest renews itself slowly with no scrolling: each clump
+    // takes ~50s to cycle, so a sprout takes ~12s and a fade ~10s.
+    if (!calm && S.tier === "3d" && SC < HH * 0.8) S.pgT += dt / 1000 / 50;
     const prevDn = S.dn, prevPg = S.pg;
     const kk = calm ? 1 : 1 - Math.pow(0.02, dt / 1000);
     S.dn += (S.dnT - S.dn) * kk;
