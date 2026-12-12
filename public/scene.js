@@ -391,8 +391,8 @@ void main(){
     const heroVis = true;
     // EXPERIMENT: the forest only animates on its own while the hero is on
     // screen. Below the hero it is drawn only when something changes (scroll
-    // down, cursor walk, sprouting), at lower resolution and at most ~30fps;
-    // on phones it stays a still picture there.
+    // down, cursor walk, sprouting), at lower resolution and at most ~30fps.
+    // Phones get the same behaviour as desktop.
     const heroOn = !hr || hr.bottom > 0;
 
     // EXPERIMENT: density follows how far down the page you are. Thick at the
@@ -405,22 +405,18 @@ void main(){
     const SCc = Math.max(0, SC);
     const dSC = S.prevSC === undefined ? 0 : SCc - S.prevSC;
     S.prevSC = SCc;
-    // On phones the forest below the hero is a still picture, so its state
-    // must not move on unseen either; otherwise coming back up to the hero
-    // shows all the skipped change at once, like a reset.
-    const freeze = lite && !heroOn;
     const prog = Math.min(1, Math.max(0, SCc / Math.max(1, DH - CH)));
-    if (S.dnT === undefined || (dSC > 0 && !freeze)) {
+    if (S.dnT === undefined || dSC > 0) {
       const thin = 1.15 - 0.95 * (prog < 0.75 ? Math.pow(prog / 0.75, 0.8) : 1);
       S.dnT = Math.max(thin, 1.15 * Math.min(1, Math.max(0, (prog - 0.88) / 0.12)));
       if (S.dnT0 === undefined) { S.dnT0 = 1; S.dn = S.dnT; }
     }
-    if (dSC > 0 && !freeze) S.pgT += dSC / 3200; // one full replace per ~3200px scrolled
+    if (dSC > 0) S.pgT += dSC / 3200; // one full replace per ~3200px scrolled
     // On the hero the forest renews itself slowly with no scrolling: each clump
     // takes ~50s to cycle, so a sprout takes ~12s and a fade ~10s.
     if (!calm && S.tier === "3d" && SC < HH * 0.8) S.pgT += dt / 1000 / 50;
     const prevDn = S.dn, prevPg = S.pg;
-    const kk = freeze ? 0 : calm ? 1 : 1 - Math.pow(0.02, dt / 1000);
+    const kk = calm ? 1 : 1 - Math.pow(0.02, dt / 1000);
     S.dn += (S.dnT - S.dn) * kk;
     S.pg += (S.pgT - S.pg) * kk;
     if (S.dnT > S.dn + 1e-3) S.gd = 1; else if (S.dnT < S.dn - 1e-3) S.gd = 0;
@@ -460,14 +456,14 @@ void main(){
     // mix of 8ms and 33ms frames reads as stutter; a steady 60 reads as smooth.
     // Below the hero, ~30fps is plenty for slow sprouting and walking.
     const heroDue = !S.lastHero || ms - S.lastHero > (live ? 14 : 30);
-    const want = live || edge || S.heroDirty || prevNt !== S.nt || prevB !== S.bias || (moving && !lite);
+    const want = live || edge || moving || S.heroDirty || prevNt !== S.nt || prevB !== S.bias;
     if (S.hero && heroVis && heroDue && want) {
       const hdt = S.lastHero ? Math.min(100, ms - S.lastHero) : 16;
       S.lastHero = ms;
       S.heroDirty = false;
       const { gl, U } = S.hero;
       const dpr = Math.min(lite ? 1.5 : 2, window.devicePixelRatio || 1);
-      const [w, h] = fit(S.heroCanvas, (heroOn ? (live ? S.scale : 0.5) : 0.3) * dpr);
+      const [w, h] = fit(S.heroCanvas, (heroOn ? (live ? S.scale : 0.5) : lite ? 0.45 : 0.3) * dpr);
       gl.viewport(0, 0, w, h);
       gl.uniform2f(U("R"), w, h);
       gl.uniform1f(U("T"), S.st);
