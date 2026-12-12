@@ -12,6 +12,28 @@
   // Night is the default; apply a saved light/night choice before first paint (no flash).
   try { var t = localStorage.getItem("psycon-theme"); if (t === "night" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
+<!-- Loader: inline so it paints with the very first bytes, before styles.css. main.js adds
+     .is-ready once the page is built; a timeout clears it anyway if something fails. -->
+<style>
+  .loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #0B0A10; transition: opacity .6s ease, visibility 0s linear .6s; }
+  :root:not([data-theme="night"]) .loader { background: #F7F4EE; }
+  .is-ready .loader { opacity: 0; visibility: hidden; }
+  .loader__mark { display: grid; justify-items: center; gap: 18px; }
+  .loader svg { width: 72px; height: 72px; overflow: visible; }
+  .loader__cap { transform-origin: 13px 13px; animation: loader-breathe 2.4s ease-in-out infinite; filter: drop-shadow(0 0 0 rgba(122,92,255,0)); }
+  .loader__stem { transform-origin: 13px 23px; animation: loader-sprout .9s cubic-bezier(.2,.8,.2,1) both; }
+  .loader__spot { animation: loader-twinkle 2.4s ease-in-out infinite; }
+  .loader__spot:nth-of-type(2) { animation-delay: .6s; }
+  .loader__spores { display: flex; gap: 7px; }
+  .loader__spores i { width: 5px; height: 5px; border-radius: 50%; background: #C6F135; opacity: .25; animation: loader-spore 1.2s ease-in-out infinite; }
+  :root:not([data-theme="night"]) .loader__spores i { background: #7A5CFF; }
+  .loader__spores i:nth-child(2) { animation-delay: .2s; } .loader__spores i:nth-child(3) { animation-delay: .4s; }
+  @keyframes loader-sprout { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes loader-breathe { 0%,100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 2px rgba(122,92,255,.25)); } 50% { transform: translateY(-1px) scale(1.06); filter: drop-shadow(0 0 7px rgba(122,92,255,.75)); } }
+  @keyframes loader-twinkle { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+  @keyframes loader-spore { 0%,100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
+  @media (prefers-reduced-motion: reduce) { .loader *, .loader { animation: none !important; transition: none !important; } }
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,6 +45,18 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M3 13a10 10 0 0 1 20 0z' fill='%237A5CFF'/%3E%3Ccircle cx='9' cy='9.5' r='1.6' fill='%23F7F4EE'/%3E%3Ccircle cx='15.5' cy='7.5' r='1.2' fill='%23F7F4EE'/%3E%3Cpath d='M11 13h4l1 10h-6z' fill='%23C6F135'/%3E%3C/svg%3E">
 </head>
 <body>
+
+  <!-- Loader (see the inline <style> in <head>) -->
+  <div class="loader" id="loader" role="status" aria-label="Loading PsyCon Delhi 2027">
+    <div class="loader__mark">
+      <svg viewBox="0 0 26 26" aria-hidden="true">
+        <path class="loader__stem" d="M11 13h4l1 10h-6z" fill="#C6F135"></path>
+        <g class="loader__cap"><path d="M3 13a10 10 0 0 1 20 0z" fill="#7A5CFF"></path><circle class="loader__spot" cx="9" cy="9.5" r="1.6" fill="#F7F4EE"></circle><circle class="loader__spot" cx="15.5" cy="7.5" r="1.2" fill="#F7F4EE"></circle></g>
+      </svg>
+      <div class="loader__spores" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <script>setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 8000);</script>
 
   <!-- Living background: a WebGL wash that drifts from ancient (warm) to new (lime/violet) as you scroll. -->
   <div class="bg" aria-hidden="true"><canvas id="bg-canvas"></canvas><canvas class="bg__forest" id="hero-canvas" hidden></canvas></div>

@@ -525,6 +525,8 @@
     } catch (err) {
       console.error("PsyCon site failed to load:", err);
     }
+    // Lift the loader (index.html) once the page has painted: two frames, built then drawn.
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("is-ready")));
   }
 
   if (document.readyState === "loading") {
