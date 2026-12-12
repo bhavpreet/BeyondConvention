@@ -294,7 +294,7 @@ void main(){
     tier: "none", night: 0, day: 1,
     nt: 0, bias: 0, pulse: 0, scale: 0.6, lq: 0, down: 0, lastSC: -1, lastHero: 0,
     // EXPERIMENT: page-long forest. dn density, cx camera x, yw camera yaw.
-    dn: 1.15, cx: 0, yw: 0, idle: 0, pg: 0, pgT: 0, gd: 0, st: 12,
+    dn: 1.15, cx: 0, yw: 0, idle: 0, pg: 0, pgT: 0, gd: 0, st: 12, vx: 0,
     pan: (new URLSearchParams(location.search).get("pan") || "walk"),
     mx: 0, my: 0, ptr: { on: false, nx: 0, ny: 0 },
     meas: { n: 0, sum: 0 }, raf: 0, last: 0, lastBg: 0,
@@ -428,8 +428,13 @@ void main(){
     if (!S.ptr.on && S.touch) { cxT = S.cx + (heroOn ? 0.05 * dt / 1000 : 0); }
     else if (S.pan === "look") { cxT = S.mx * 0.25; ywT = S.mx * 0.5; }
     else if (S.pan === "walk") {
-      const v = Math.sign(S.mx) * Math.max(0, Math.abs(S.mx) - 0.3) / 0.7;
-      cxT = S.cx + v * 0.9 * dt / 1000; ywT = S.mx * 0.12;
+      // Gentle stroll: nothing in the middle 70% of the screen, then a speed
+      // that builds softly toward the edge (squared), capped at a slow 0.3/s,
+      // and eased in and out so it never lurches.
+      const e = Math.max(0, Math.abs(S.mx) - 0.35) / 0.65;
+      const vT = Math.sign(S.mx) * e * e * 0.3;
+      S.vx += (vT - S.vx) * (1 - Math.pow(0.15, dt / 1000));
+      cxT = S.cx + S.vx * dt / 1000; ywT = S.mx * 0.08;
     } else { cxT = S.mx * 1.8; ywT = S.mx * 0.06; }
     const prevCx = S.cx, prevYw = S.yw;
     S.cx += (cxT - S.cx) * (S.pan === "walk" || S.touch ? 1 : k);
