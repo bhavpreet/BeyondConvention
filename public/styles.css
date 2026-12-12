@@ -668,6 +668,9 @@ body.is-live { cursor: crosshair; }
    Footer
    ========================================================================== */
 .footer { border-top: 1px solid var(--line); }
+/* EXPERIMENT: let the full jungle at the end show through the footer. */
+.footer.glass { background: rgba(250, 248, 243, 0.22); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+:root[data-theme="night"] .footer.glass { background: rgba(11, 10, 16, 0.28); }
 .footer__inner { padding-top: 48px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: flex-end; }
 .footer__brand { flex: 1 1 360px; }
 .footer__logo { text-decoration: none; font-family: var(--font-display); font-weight: 900; font-stretch: 125%; font-size: clamp(44px, 9vw, 120px); line-height: 0.85; letter-spacing: -0.02em; }

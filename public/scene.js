@@ -66,7 +66,7 @@ void main(){
   // Uniforms: ER era, PU tap pulse, MODE 0 forest / 1 single specimen,
   // LQ low quality, SID specimen seed, SP specimen shape (cap type, palette,
   // spots, count).
-  const HERO = PRECISION + `uniform vec2 R;uniform float T,NT,ER,PU,MODE,LQ,DN,CX,YW,PG,GD;uniform vec2 M,SID;uniform vec4 SP;
+  const HERO = PRECISION + `uniform vec2 R;uniform float T,NT,ER,PU,MODE,LQ,DN,CX,YW,PG,GD,HF;uniform vec2 M,SID;uniform vec4 SP;
 float h1(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 const float S=1.8;
 vec3 gI;vec3 gL;float gS,gF;
@@ -200,10 +200,11 @@ void main(){
  if(m>3.5)nig=base*(.12+.2*dif);
  // EXPERIMENT: by day the page-long forest is a pale botanical print, so dark
  // text reads over it: half desaturated, then washed toward the page colour.
- if(MODE<.5){day=mix(day,vec3(dot(day,vec3(.299,.587,.114))),.45);day=mix(day,vec3(.97,.957,.933),.5);}
+ // HF is 1 on the hero, where the original full-colour forest stays.
+ if(MODE<.5){float pf=1.-HF;day=mix(day,vec3(dot(day,vec3(.299,.587,.114))),.45*pf);day=mix(day,vec3(.97,.957,.933),.5*pf);}
  vec3 col=mix(day,nig,NT);
  col+=(h1(gl_FragCoord.xy+fract(T)*100.)-.5)*.035;
- float a=(MODE>.5?1.:(1.-smoothstep(LQ>.5?4.:5.,LQ>.5?9.:11.5,t))*mix(.75,1.,NT))*fd;
+ float a=(MODE>.5?1.:(1.-smoothstep(LQ>.5?4.:5.,LQ>.5?9.:11.5,t))*mix(.75,1.,max(NT,HF)))*fd;
  gl_FragColor=vec4(col*a,a);
 }`;
 
@@ -446,6 +447,7 @@ void main(){
       gl.uniform1f(U("DN"), S.dn);
       gl.uniform1f(U("PG"), S.pg);
       gl.uniform1f(U("GD"), S.gd);
+      gl.uniform1f(U("HF"), 1 - Math.min(1, Math.max(0, (SC - HH * 0.3) / (HH * 0.6))));
       gl.uniform1f(U("CX"), S.cx);
       gl.uniform1f(U("YW"), S.yw);
       gl.uniform2f(U("SID"), 0, 0);
