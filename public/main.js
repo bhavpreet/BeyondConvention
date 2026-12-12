@@ -404,39 +404,9 @@
       onTier: applyTier,
     });
     applyTier(tier);
-    if (new URLSearchParams(location.search).has("tune")) initTuner();
   }
 
-  // EXPERIMENT: ?tune shows sliders for the day-mode forest below the hero.
-  function initTuner() {
-    const box = document.createElement("div");
-    box.className = "tuner glass";
-    const rows = [
-      ["s", "Less colour", 0, 1, 0],
-      ["w", "Paler", 0, 1, 0],
-      ["a", "Solid", 0.2, 1, 1],
-    ];
-    box.innerHTML =
-      `<strong>Day forest below the hero</strong>` +
-      rows.map(([k, label, min, max, v]) =>
-        `<label>${label} <output data-o="${k}">${v.toFixed(2)}</output>` +
-        `<input type="range" data-k="${k}" min="${min}" max="${max}" step="0.01" value="${v}"></label>`).join("") +
-      `<button type="button" data-reset>Original</button>`;
-    document.body.appendChild(box);
-    const read = () => {
-      const t = {};
-      box.querySelectorAll("input").forEach((i) => {
-        t[i.dataset.k] = Number(i.value);
-        box.querySelector(`[data-o="${i.dataset.k}"]`).textContent = Number(i.value).toFixed(2);
-      });
-      scene.setTune(t);
-    };
-    box.addEventListener("input", read);
-    box.querySelector("[data-reset]").addEventListener("click", () => {
-      rows.forEach(([k, , , , v]) => { box.querySelector(`[data-k="${k}"]`).value = v; });
-      read();
-    });
-  }
+
 
   function initPage(content, programme) {
     document.addEventListener("click", (e) => {
