@@ -727,6 +727,9 @@ body.is-live { cursor: crosshair; }
    ========================================================================== */
 @media (max-width: 760px) {
   :root { --section-y: 72px; }
+  /* Topics band: 20px extended caps overpower a phone; scale it down. */
+  .marquee { font-size: 15px; padding: 11px 0; }
+  .marquee__track { gap: 28px; padding-right: 28px; }
   .nav__links, .nav__cta, .theme-toggle__word { display: none; }
   .theme-toggle { width: 44px; padding: 0; justify-content: center; }
   .theme-toggle__icon { width: auto; height: auto; background: none; color: var(--ink); }
@@ -752,6 +755,8 @@ body.is-live { cursor: crosshair; }
   /* Extended-width display type: keep the longest strings ("THE ANCIENT.",
      "PSYCON’27") inside 320px screens. */
   .hero__title { font-size: clamp(36px, 12.5vw, 64px); }
+  .marquee { font-size: 13px; padding: 9px 0; }
+  .marquee__track { gap: 22px; padding-right: 22px; }
   .footer__logo { font-size: clamp(36px, 12vw, 44px); }
   .logo { font-size: 15px; gap: 8px; }
   .hero__actions { flex-direction: column; align-items: stretch; width: 100%; }
