@@ -66,7 +66,7 @@ void main(){
   // Uniforms: ER era, PU tap pulse, MODE 0 forest / 1 single specimen,
   // LQ low quality, SID specimen seed, SP specimen shape (cap type, palette,
   // spots, count).
-  const HERO = PRECISION + `uniform vec2 R;uniform float T,NT,ER,PU,MODE,LQ;uniform vec2 M,SID;uniform vec4 SP;
+  const HERO = PRECISION + `uniform vec2 R;uniform float T,NT,ER,PU,MODE,LQ,DN,CX,YW;uniform vec2 M,SID;uniform vec4 SP;
 float h1(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 const float S=1.8;
 vec3 gI;vec3 gL;float gS;
@@ -76,12 +76,15 @@ float map(vec3 p){
  else{id=floor(p.xz/S);if(id.y<0.)return max(-p.z,.03);lc=p.xz-(id+.5)*S;bnd=S*.5-max(abs(lc.x),abs(lc.y));}
  float s0=h1(id),s1=h1(id+3.1),s2=h1(id+5.7),s3=h1(id+9.2),s4=h1(id+11.4),s5=h1(id+17.3);
  if(MODE<.5&&s0<.1)return bnd+.04;
+ // EXPERIMENT: DN (density) grows/shrinks each clump; cells fill in a fixed random order.
+ float gr=MODE>.5?1.:clamp((DN-h1(id+23.9))/.18,0.,1.);
+ if(gr<=0.)return bnd+.04;
  float ct=floor(s1*4.);
  float k=floor(s3*5.)+(ER>s5*.9+.05?5.:0.);
  float spot=step(.72,s4);
  if(MODE>.5){ct=SP.x;k=SP.y;spot=SP.z;}
- float Hb=.45+.8*s2;
- float Rb=ct<.5?.1+.07*s3:ct<1.5?.15+.09*s3:ct<2.5?.13+.08*s3:.16+.11*s3;
+ float Hb=(.45+.8*s2)*gr;
+ float Rb=mix(.35,1.,gr)*(ct<.5?.1+.07*s3:ct<1.5?.15+.09*s3:ct<2.5?.13+.08*s3:.16+.11*s3);
  float wb=.016+.02*s4;
  float bulb=(ct>1.5&&ct<2.5)||s5>.8?.9+1.1*s5:0.;
  float n=1.+floor(s0*2.999);
@@ -124,7 +127,7 @@ float map(vec3 p){
   float g1=h1(gid*1.37+id),g2=h1(gid*2.11+4.),g3=h1(gid+9.);
   float near=length(lc-cc)*(MODE>.5?1.5:1.);
   float dens=smoothstep(.62,.12,near+(g2-.5)*.25);
-  if(g1<dens*(LQ>.5?.4:.75)){
+  if(g1<dens*(LQ>.5?.4:.75)*clamp(DN,.3,1.)){
    float hb=.05+.15*g2*dens+.04*g3;
    float y=clamp(p.y/hb,0.,1.);
    vec2 bp=gl-(vec2(g1,g3)-.5)*.02-(vec2(g2,g1)-.5)*.5*hb*y*y;
@@ -151,7 +154,7 @@ void main(){
  vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;
  vec3 ro,fw;float fl;
  if(MODE>.5){float Hc=.45+.8*h1(SID+5.7);ro=vec3(0.,.5*Hc+.14,-(1.+1.55*Hc));fw=normalize(vec3(0.,.02,1.));fl=1.6;}
- else{ro=vec3(T*.12+M.x*.2,.5+M.y*.08,-1.1);fw=normalize(vec3(0.,.12,1.));fl=R.x<R.y?.95:1.3;}
+ else{ro=vec3(CX,.5+M.y*.08,-1.1);fw=normalize(vec3(sin(YW),.12,cos(YW)));fl=R.x<R.y?.95:1.3;}
  vec3 rt=normalize(cross(vec3(0.,1.,0.),fw));vec3 up=cross(fw,rt);
  vec3 rd=normalize(fw*fl+uv.x*rt+uv.y*up);
  float t=.1,d=1.;bool hit=false;
@@ -269,6 +272,9 @@ void main(){
   const S = {
     tier: "none", night: 0, day: 1,
     nt: 0, bias: 0, pulse: 0, scale: 0.6, lq: 0, down: 0, lastSC: -1, lastHero: 0,
+    // EXPERIMENT: page-long forest. dn density, cx camera x, yw camera yaw.
+    dn: 1.15, cx: 0, yw: 0, idle: 0,
+    pan: (new URLSearchParams(location.search).get("pan") || "follow"),
     mx: 0, my: 0, ptr: { on: false, nx: 0, ny: 0 },
     meas: { n: 0, sum: 0 }, raf: 0, last: 0, lastBg: 0,
     heroDirty: true, specDirty: true,
@@ -361,13 +367,39 @@ void main(){
 
     // 2. Hero (only while on screen)
     const hr = S.heroEl ? S.heroEl.getBoundingClientRect() : null;
-    const heroVis = !hr || (hr.bottom > 0 && hr.top < CH);
+    const heroVis = true; void hr;
+
+    // EXPERIMENT: density follows how far down the page you are. Thick at the
+    // top, thinning as you read, then a full jungle again at the very end.
+    const prog = Math.min(1, Math.max(0, SC / Math.max(1, DH - CH)));
+    const thin = 1.15 - 0.95 * (prog < 0.75 ? Math.pow(prog / 0.75, 0.8) : 1);
+    const dnT = Math.max(thin, 1.15 * Math.min(1, Math.max(0, (prog - 0.88) / 0.12)));
+    const prevDn = S.dn;
+    S.dn += (dnT - S.dn) * (calm ? 1 : 1 - Math.pow(0.02, dt / 1000));
+
+    // EXPERIMENT: no automatic sideways drift; the camera answers the cursor.
+    //   follow: cursor position = where you stand (left edge ↔ right edge)
+    //   look:   you stay put and turn your head toward the cursor
+    //   walk:   cursor near an edge walks you that way; centre = stand still
+    // Touch screens have no cursor, so they drift slowly instead.
+    const k = 1 - Math.pow(0.03, dt / 1000);
+    let cxT = S.cx, ywT = 0;
+    if (!S.ptr.on && S.touch) { cxT = S.cx + 0.05 * dt / 1000; }
+    else if (S.pan === "look") { cxT = S.mx * 0.25; ywT = S.mx * 0.5; }
+    else if (S.pan === "walk") {
+      const v = Math.sign(S.mx) * Math.max(0, Math.abs(S.mx) - 0.3) / 0.7;
+      cxT = S.cx + v * 0.9 * dt / 1000; ywT = S.mx * 0.12;
+    } else { cxT = S.mx * 1.8; ywT = S.mx * 0.06; }
+    const prevCx = S.cx, prevYw = S.yw;
+    S.cx += (cxT - S.cx) * (S.pan === "walk" || S.touch ? 1 : k);
+    S.yw += (ywT - S.yw) * k;
+    const moving = Math.abs(S.dn - prevDn) > 1e-4 || Math.abs(S.cx - prevCx) > 1e-4 || Math.abs(S.yw - prevYw) > 1e-4;
     const live = S.tier === "3d" && !calm && heroVis;
     // Cap the live forest at ~60fps. On 120Hz screens it can't hold 120, and a
     // mix of 8ms and 33ms frames reads as stutter; a steady 60 reads as smooth.
     if (!heroVis) S.lastHero = 0;
     const heroDue = !live || ms - S.lastHero > 14;
-    if (S.hero && heroVis && heroDue && (live || S.heroDirty || prevNt !== S.nt || prevB !== S.bias)) {
+    if (S.hero && heroVis && heroDue && (live || moving || S.heroDirty || prevNt !== S.nt || prevB !== S.bias)) {
       const hdt = S.lastHero ? Math.min(100, ms - S.lastHero) : 16;
       S.lastHero = ms;
       S.heroDirty = false;
@@ -382,6 +414,9 @@ void main(){
       gl.uniform1f(U("PU"), S.pulse);
       gl.uniform1f(U("MODE"), 0);
       gl.uniform1f(U("LQ"), S.lq);
+      gl.uniform1f(U("DN"), S.dn);
+      gl.uniform1f(U("CX"), S.cx);
+      gl.uniform1f(U("YW"), S.yw);
       gl.uniform2f(U("SID"), 0, 0);
       gl.uniform4f(U("SP"), 0, 0, 0, 0);
       gl.uniform2f(U("M"), live ? S.mx : 0, live ? S.my : 0);
@@ -425,7 +460,7 @@ void main(){
     }
 
     const settling = Math.abs(nTarget - S.nt) > 0.002 || Math.abs(bTarget - S.bias) > 0.002;
-    if (!calm || settling || easing) kick();
+    if (!calm || settling || easing || moving) kick();
   }
 
   function setTier(tier) {
@@ -464,13 +499,14 @@ void main(){
       }
 
       const hero = o.heroEl;
-      hero.addEventListener("pointermove", (e) => {
-        const r = hero.getBoundingClientRect();
-        const x = e.clientX - r.left, y = e.clientY - r.top;
-        S.ptr = { on: true, nx: (x / r.width) * 2 - 1, ny: 1 - (y / r.height) * 2 };
+      // EXPERIMENT: the forest is behind the whole page, so listen everywhere.
+      S.touch = !matchMedia("(hover: hover)").matches;
+      window.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") return;
+        S.ptr = { on: true, nx: (e.clientX / innerWidth) * 2 - 1, ny: 1 - (e.clientY / innerHeight) * 2 };
         kick();
       });
-      hero.addEventListener("pointerleave", () => { S.ptr.on = false; kick(); });
+      document.documentElement.addEventListener("pointerleave", () => { S.ptr.on = false; kick(); });
       hero.addEventListener("pointerdown", () => { S.pulse = 1; kick(); });
       window.addEventListener("scroll", kick, { passive: true });
       window.addEventListener("resize", () => { S.heroDirty = true; S.specDirty = true; kick(); });

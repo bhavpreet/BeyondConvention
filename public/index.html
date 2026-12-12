@@ -21,7 +21,7 @@
 <body>
 
   <!-- Living background: a WebGL wash that drifts from ancient (warm) to new (lime/violet) as you scroll. -->
-  <div class="bg" aria-hidden="true"><canvas id="bg-canvas"></canvas></div>
+  <div class="bg" aria-hidden="true"><canvas id="bg-canvas"></canvas><canvas class="bg__forest" id="hero-canvas" hidden></canvas></div>
 
   <!-- Header / nav -->
   <header class="nav glass" id="site-nav">
@@ -57,7 +57,6 @@
 
     <!-- Hero -->
     <section class="hero" id="top">
-      <canvas class="hero__art" id="hero-canvas" role="img" hidden></canvas>
       <div class="hero__veil" aria-hidden="true"></div>
       <div class="container hero__inner">
         <p class="kicker" id="hero-kicker"></p>
