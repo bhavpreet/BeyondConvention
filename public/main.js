@@ -413,7 +413,7 @@
     box.className = "tuner glass";
     const rows = [
       ["s", "Less colour", 0, 1, 0],
-      ["w", "Paler", 0, 1, 1],
+      ["w", "Paler", 0, 1, 0],
       ["a", "Solid", 0.2, 1, 1],
     ];
     box.innerHTML =
