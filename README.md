@@ -52,7 +52,8 @@ There are two ways, both safe:
    to fall back to the CSS defaults. Top-level keys override the light theme;
    keys inside a `"night"` object override the night theme.
 
-The site has a **light / night** theme toggle in the nav. Night tokens live in
+The site has a **light / night** theme toggle in the nav; night is the default
+(set on `<html data-theme="night">` in `index.html`). Night tokens live in
 the `:root[data-theme="night"]` block right below `:root`. The visitor's choice
 is remembered in `localStorage`.
 

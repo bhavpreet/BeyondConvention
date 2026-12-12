@@ -355,7 +355,6 @@
     const applyTier = (tier) => {
       canvas.hidden = tier === "none";
       heroEl.classList.toggle("is-live", tier === "3d");
-      text("#hero-hint", tier === "3d" ? c.hero.hintLive : c.hero.hintStill);
     };
     canvas.hidden = false; // must be laid out before WebGL sizes it
     const tier = scene.init({

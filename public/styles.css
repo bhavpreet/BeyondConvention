@@ -5,7 +5,8 @@
    ---------------
    Everything visual is driven by the CSS custom properties in the :root block
    below (the "design tokens"). The site has two themes: light (the :root
-   defaults) and night ([data-theme="night"], toggled from the nav). Change
+   defaults) and night ([data-theme="night"], the default on <html>; toggled
+   from the nav). Change
    colours, fonts, radii or spacing here and the whole site updates. For quick
    palette experiments without touching CSS, override tokens in theme.json.
 
@@ -43,6 +44,7 @@
   --kicker:        #5236C9;   /* eyebrow labels, links */
   --hi:            #3D6600;   /* highlighted stat */
   --head-2:        #5236C9;   /* hero second line */
+  --hero-sub:      var(--ink); /* hero subtitle sits on the 3D art: full ink in light */
   --input:         #FFFFFF;
   --slot:          #ECE7F7;   /* image placeholder */
   --success-bg:    rgba(122, 92, 255, 0.14);
@@ -94,6 +96,7 @@
   --kicker:        #B3A3FF;
   --hi:            #C6F135;
   --head-2:        #C6F135;
+  --hero-sub:      var(--soft);
   --input:         #0B0A10;
   --slot:          #1B1824;
   --error:         #FF8F8F;
@@ -345,9 +348,8 @@ h1, h2, h3, p { margin: 0; }
 }
 .hero__title-2 { color: var(--head-2); }
 .hero__row { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
-.hero__sub { max-width: 520px; font-size: clamp(16px, 1.6vw, 20px); font-weight: 500; color: var(--soft); }
+.hero__sub { max-width: 520px; font-size: clamp(16px, 1.6vw, 20px); font-weight: 500; color: var(--hero-sub); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; pointer-events: auto; }
-.hero__hint { margin-top: 28px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
 
 /* ============================================================================
    Marquee
