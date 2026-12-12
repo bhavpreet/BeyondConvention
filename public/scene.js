@@ -66,25 +66,36 @@ void main(){
   // Uniforms: ER era, PU tap pulse, MODE 0 forest / 1 single specimen,
   // LQ low quality, SID specimen seed, SP specimen shape (cap type, palette,
   // spots, count).
-  const HERO = PRECISION + `uniform vec2 R;uniform float T,NT,ER,PU,MODE,LQ,DN,CX,YW;uniform vec2 M,SID;uniform vec4 SP;
+  const HERO = PRECISION + `uniform vec2 R;uniform float T,NT,ER,PU,MODE,LQ,DN,CX,YW,PG,GD;uniform vec2 M,SID;uniform vec4 SP;
 float h1(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 const float S=1.8;
-vec3 gI;vec3 gL;float gS;
+vec3 gI;vec3 gL;float gS,gF;
 float map(vec3 p){
  float d=1e5;vec2 id,lc;float bnd=1e5;
  if(MODE>.5){id=SID;lc=p.xz;float bv=length(p.xz)-.95;if(bv>.05)return bv;}
  else{id=floor(p.xz/S);if(id.y<0.)return max(-p.z,.03);lc=p.xz-(id+.5)*S;bnd=S*.5-max(abs(lc.x),abs(lc.y));}
+ // EXPERIMENT: PG only grows as you scroll down. Each clump lives through a
+ // cycle of PG: it sprouts from the ground, stands, then fades away, and the
+ // next generation (new seed, so a different mushroom) sprouts in its place.
+ // DN (density) gates which generations appear: when the forest is filling
+ // in (GD=1) they sprout; when it's thinning (GD=0) they fade.
+ vec2 cid=id;float grow=1.,fade=1.;
+ if(MODE<.5){
+  float cyc=PG+h1(id+23.9),gen=floor(cyc),f=fract(cyc);
+  id+=gen*vec2(37.,17.);
+  float gate=clamp((DN-h1(id+41.7))/.12,0.,1.);
+  grow=smoothstep(0.,.14,f)*(GD>.5?gate:1.);
+  fade=(1.-smoothstep(.86,1.,f))*(GD>.5?1.:gate);
+  if(grow*fade<.002)return bnd+.04;
+ }
  float s0=h1(id),s1=h1(id+3.1),s2=h1(id+5.7),s3=h1(id+9.2),s4=h1(id+11.4),s5=h1(id+17.3);
  if(MODE<.5&&s0<.1)return bnd+.04;
- // EXPERIMENT: DN (density) grows/shrinks each clump; cells fill in a fixed random order.
- float gr=MODE>.5?1.:clamp((DN-h1(id+23.9))/.18,0.,1.);
- if(gr<=0.)return bnd+.04;
  float ct=floor(s1*4.);
  float k=floor(s3*5.)+(ER>s5*.9+.05?5.:0.);
  float spot=step(.72,s4);
  if(MODE>.5){ct=SP.x;k=SP.y;spot=SP.z;}
- float Hb=(.45+.8*s2)*gr;
- float Rb=mix(.35,1.,gr)*(ct<.5?.1+.07*s3:ct<1.5?.15+.09*s3:ct<2.5?.13+.08*s3:.16+.11*s3);
+ float Hb=(.45+.8*s2)*grow;
+ float Rb=mix(.35,1.,grow)*(ct<.5?.1+.07*s3:ct<1.5?.15+.09*s3:ct<2.5?.13+.08*s3:.16+.11*s3);
  float wb=.016+.02*s4;
  float bulb=(ct>1.5&&ct<2.5)||s5>.8?.9+1.1*s5:0.;
  float n=1.+floor(s0*2.999);
@@ -119,12 +130,12 @@ float map(vec3 p){
   float th=Rr*(.05+.12*(1.-u));
   float dy=cq.y-pr;
   float cap=max(abs(dy-th*.5)-th*.5,rr-Re)*.38;
-  if(st<d){d=st;gI=vec3(3.,k,yy);gL=q;}
-  if(cap<d){bool under=dy<th*.5;if(ct>1.5&&ct<2.5)under=!under;d=cap;gI=vec3(under?2.:1.,k,u);gL=vec3(an,rr/Rr,dy);gS=spot;}
+  if(st<d){d=st;gI=vec3(3.,k,yy);gL=q;gF=fade;}
+  if(cap<d){bool under=dy<th*.5;if(ct>1.5&&ct<2.5)under=!under;d=cap;gI=vec3(under?2.:1.,k,u);gL=vec3(an,rr/Rr,dy);gS=spot;gF=fade;}
  }
  if(p.y<.3){
   float gs=.045;vec2 gid=floor(p.xz/gs);vec2 gl=p.xz-(gid+.5)*gs;
-  float g1=h1(gid*1.37+id),g2=h1(gid*2.11+4.),g3=h1(gid+9.);
+  float g1=h1(gid*1.37+cid),g2=h1(gid*2.11+4.),g3=h1(gid+9.);
   float near=length(lc-cc)*(MODE>.5?1.5:1.);
   float dens=smoothstep(.62,.12,near+(g2-.5)*.25);
   if(g1<dens*(LQ>.5?.4:.75)*clamp(DN,.3,1.)){
@@ -132,7 +143,7 @@ float map(vec3 p){
    float y=clamp(p.y/hb,0.,1.);
    vec2 bp=gl-(vec2(g1,g3)-.5)*.02-(vec2(g2,g1)-.5)*.5*hb*y*y;
    float bl=max((length(bp)-.0038*(1.-y)-.0007)*.6,max(-p.y,p.y-hb));
-   if(bl<d){d=bl;gI=vec3(4.,g2,y);}
+   if(bl<d){d=bl;gI=vec3(4.,g2,y);gF=1.;}
   }
   d=min(d,gs*.5-max(abs(gl.x),abs(gl.y))+.012);
  }
@@ -167,7 +178,7 @@ void main(){
   t+=d*.85;
  }
  if(!hit){gl_FragColor=vec4(0.);return;}
- vec3 p=ro+rd*t;vec3 I=gI,L=gL;float sp=gS;
+ vec3 p=ro+rd*t;vec3 I=gI,L=gL;float sp=gS,fd=MODE>.5?1.:gF;
  vec2 e=vec2(.0015,-.0015);
  vec3 n=normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));
  vec3 cap,stem,rim,gill;pal(I.y,cap,stem,rim,gill);
@@ -189,7 +200,7 @@ void main(){
  if(m>3.5)nig=base*(.12+.2*dif);
  vec3 col=mix(day,nig,NT);
  col+=(h1(gl_FragCoord.xy+fract(T)*100.)-.5)*.035;
- float a=MODE>.5?1.:1.-smoothstep(LQ>.5?4.:5.,LQ>.5?9.:11.5,t);
+ float a=(MODE>.5?1.:1.-smoothstep(LQ>.5?4.:5.,LQ>.5?9.:11.5,t))*fd;
  gl_FragColor=vec4(col*a,a);
 }`;
 
@@ -273,7 +284,7 @@ void main(){
     tier: "none", night: 0, day: 1,
     nt: 0, bias: 0, pulse: 0, scale: 0.6, lq: 0, down: 0, lastSC: -1, lastHero: 0,
     // EXPERIMENT: page-long forest. dn density, cx camera x, yw camera yaw.
-    dn: 1.15, cx: 0, yw: 0, idle: 0,
+    dn: 1.15, cx: 0, yw: 0, idle: 0, pg: 0, pgT: 0, gd: 0,
     pan: (new URLSearchParams(location.search).get("pan") || "walk"),
     mx: 0, my: 0, ptr: { on: false, nx: 0, ny: 0 },
     meas: { n: 0, sum: 0 }, raf: 0, last: 0, lastBg: 0,
@@ -371,11 +382,23 @@ void main(){
 
     // EXPERIMENT: density follows how far down the page you are. Thick at the
     // top, thinning as you read, then a full jungle again at the very end.
+    // Only scrolling DOWN changes the scene: it advances the mushroom cycle
+    // (old ones fade, new ones sprout) and updates the target density.
+    // Scrolling up changes nothing.
+    const dSC = S.prevSC === undefined ? 0 : SC - S.prevSC;
+    S.prevSC = SC;
     const prog = Math.min(1, Math.max(0, SC / Math.max(1, DH - CH)));
-    const thin = 1.15 - 0.95 * (prog < 0.75 ? Math.pow(prog / 0.75, 0.8) : 1);
-    const dnT = Math.max(thin, 1.15 * Math.min(1, Math.max(0, (prog - 0.88) / 0.12)));
-    const prevDn = S.dn;
-    S.dn += (dnT - S.dn) * (calm ? 1 : 1 - Math.pow(0.02, dt / 1000));
+    if (S.dnT === undefined || dSC > 0) {
+      const thin = 1.15 - 0.95 * (prog < 0.75 ? Math.pow(prog / 0.75, 0.8) : 1);
+      S.dnT = Math.max(thin, 1.15 * Math.min(1, Math.max(0, (prog - 0.88) / 0.12)));
+      if (S.dnT0 === undefined) { S.dnT0 = 1; S.dn = S.dnT; }
+    }
+    if (dSC > 0) S.pgT += dSC / 1400; // one full replace per ~1400px scrolled
+    const prevDn = S.dn, prevPg = S.pg;
+    const kk = calm ? 1 : 1 - Math.pow(0.02, dt / 1000);
+    S.dn += (S.dnT - S.dn) * kk;
+    S.pg += (S.pgT - S.pg) * kk;
+    if (S.dnT > S.dn + 1e-3) S.gd = 1; else if (S.dnT < S.dn - 1e-3) S.gd = 0;
 
     // EXPERIMENT: no automatic sideways drift; the camera answers the cursor.
     //   follow: cursor position = where you stand (left edge ↔ right edge)
@@ -393,7 +416,7 @@ void main(){
     const prevCx = S.cx, prevYw = S.yw;
     S.cx += (cxT - S.cx) * (S.pan === "walk" || S.touch ? 1 : k);
     S.yw += (ywT - S.yw) * k;
-    const moving = Math.abs(S.dn - prevDn) > 1e-4 || Math.abs(S.cx - prevCx) > 1e-4 || Math.abs(S.yw - prevYw) > 1e-4;
+    const moving = Math.abs(S.pg - prevPg) > 1e-4 || Math.abs(S.dn - prevDn) > 1e-4 || Math.abs(S.cx - prevCx) > 1e-4 || Math.abs(S.yw - prevYw) > 1e-4;
     const live = S.tier === "3d" && !calm && heroVis;
     // Cap the live forest at ~60fps. On 120Hz screens it can't hold 120, and a
     // mix of 8ms and 33ms frames reads as stutter; a steady 60 reads as smooth.
@@ -415,6 +438,8 @@ void main(){
       gl.uniform1f(U("MODE"), 0);
       gl.uniform1f(U("LQ"), S.lq);
       gl.uniform1f(U("DN"), S.dn);
+      gl.uniform1f(U("PG"), S.pg);
+      gl.uniform1f(U("GD"), S.gd);
       gl.uniform1f(U("CX"), S.cx);
       gl.uniform1f(U("YW"), S.yw);
       gl.uniform2f(U("SID"), 0, 0);
