@@ -119,8 +119,8 @@
 
 /* Phones / touch: glass is more opaque and unblurred (cheaper, more legible). */
 @media (max-width: 760px), (pointer: coarse) {
-  :root { --glass: rgba(255, 255, 255, 0.8); --header: rgba(250, 248, 243, 0.92); }
-  :root[data-theme="night"] { --glass: rgba(18, 16, 26, 0.84); --header: rgba(11, 10, 16, 0.92); }
+  :root { --glass: rgba(255, 255, 255, 0.8); --header: rgba(250, 248, 243, 0.97); }
+  :root[data-theme="night"] { --glass: rgba(18, 16, 26, 0.84); --header: rgba(11, 10, 16, 0.97); }
 }
 
 /* ============================================================================
@@ -321,6 +321,50 @@ h1, h2, h3, p { margin: 0; }
   font-size: 24px;
 }
 .nav__menu .btn { margin-top: 20px; padding: 16px; font-size: 16px; }
+
+/* Sticky section heading bar: hangs below the nav (absolute, so the page never
+   shifts) and slides in when main.js adds .has-section to the header. */
+.nav__section {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--header);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+.nav.has-section .nav__section { opacity: 1; transform: none; }
+.nav__section-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 10px var(--gutter);
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+}
+.nav__section-kicker { flex: 0 0 auto; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--kicker); }
+.nav__section-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: 17px;
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .nav__section { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav__section { transition: none; transform: none; }
+}
 
 /* ============================================================================
    Hero

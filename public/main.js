@@ -348,6 +348,44 @@
     phone.addEventListener("change", () => set(false));
   }
 
+  // Sticky section headings: while a titled section is on screen but its big
+  // title has scrolled under the nav, show a slim bar with its label + title.
+  function initSectionBar() {
+    const header = $("#site-nav");
+    const bar = $("#section-bar");
+    const menu = $("#nav-menu");
+    const sections = $$("main section[id]")
+      .map((el) => ({ el, title: el.querySelector(".section-title, .involve__title"), kicker: el.querySelector(".kicker") }))
+      .filter((s) => s.title && s.kicker);
+    let current = null;
+    let queued = false;
+
+    const update = () => {
+      queued = false;
+      const navBottom = header.getBoundingClientRect().height;
+      const barH = bar.offsetHeight;
+      let next = null;
+      if (menu.hidden) {
+        for (const s of sections) {
+          const r = s.el.getBoundingClientRect();
+          if (s.title.getBoundingClientRect().bottom < navBottom && r.bottom > navBottom + barH) next = s;
+        }
+      }
+      if (next === current) return;
+      current = next;
+      if (next) {
+        $("#section-bar-kicker").textContent = next.kicker.textContent;
+        $("#section-bar-title").textContent = next.title.textContent.replace(/\s+/g, " ").trim();
+      }
+      header.classList.toggle("has-section", !!next);
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    $("#nav-toggle").addEventListener("click", queue);
+    update();
+  }
+
   function initScene(c) {
     if (!scene) return;
     const heroEl = $("#top");
@@ -476,6 +514,7 @@
 
       initTheme();
       initMenu();
+      initSectionBar();
       initPage(content, programme);
       initWaitlist(content);
     } catch (err) {
