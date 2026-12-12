@@ -66,7 +66,7 @@ void main(){
   // Uniforms: ER era, PU tap pulse, MODE 0 forest / 1 single specimen,
   // LQ low quality, SID specimen seed, SP specimen shape (cap type, palette,
   // spots, count).
-  const HERO = PRECISION + `uniform vec2 R;uniform float T,NT,ER,PU,MODE,LQ,DN,CX,YW,PG,GD,HF,DW,DS,DA;uniform vec2 M,SID;uniform vec4 SP;
+  const HERO = PRECISION + `uniform vec2 R;uniform float T,NT,ER,PU,MODE,LQ,DN,CX,YW,PG,GD,HY,DW,DS,DA;uniform vec2 M,SID;uniform vec4 SP;
 float h1(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 const float S=1.8;
 vec3 gI;vec3 gL;float gS,gF;
@@ -198,9 +198,13 @@ void main(){
  float pul=1.+PU*1.5;
  vec3 nig=base*(.06+.18*dif)+ec*em*pul*(.8+.2*sin(T*1.5+I.y*3.));
  if(m>3.5)nig=base*(.12+.2*dif);
- // EXPERIMENT: day-mode balance below the hero (HF is 1 on the hero, where the
- // original forest stays). DS takes colour out, DW washes toward the page
- // colour, DA is how solid it is. Defaults (0, 0, 1) = the original forest.
+ // EXPERIMENT: day-mode balance below the hero. HY is the hero's bottom edge
+ // in canvas pixels: above it (HF=1) the original forest shows through the
+ // hero's own veil; below it the faded version starts at once (no blend), to
+ // match how faded the forest already is at the bottom of the hero.
+ float HF=MODE>.5?1.:step(HY,gl_FragCoord.y);
+ // DS takes colour out, DW washes toward the page colour, DA is how solid it
+ // is. (0, 0, 1) would be the original forest everywhere.
  if(MODE<.5){float pf=1.-HF;day=mix(day,vec3(dot(day,vec3(.299,.587,.114))),DS*pf);day=mix(day,vec3(.97,.957,.933),DW*pf);}
  vec3 col=mix(day,nig,NT);
  col+=(h1(gl_FragCoord.xy+fract(T)*100.)-.5)*.035;
@@ -289,7 +293,7 @@ void main(){
     nt: 0, bias: 0, pulse: 0, scale: 0.6, lq: 0, down: 0, lastSC: -1, lastHero: 0,
     // EXPERIMENT: page-long forest. dn density, cx camera x, yw camera yaw.
     dn: 1.15, cx: 0, yw: 0, idle: 0, pg: 0, pgT: 0, gd: 0,
-    tune: { w: 0, s: 0, a: 1 },
+    tune: { w: 1, s: 0, a: 1 }, // day balance picked with ?tune
     pan: (new URLSearchParams(location.search).get("pan") || "walk"),
     mx: 0, my: 0, ptr: { on: false, nx: 0, ny: 0 },
     meas: { n: 0, sum: 0 }, raf: 0, last: 0, lastBg: 0,
@@ -451,7 +455,8 @@ void main(){
       gl.uniform1f(U("DW"), S.tune.w);
       gl.uniform1f(U("DS"), S.tune.s);
       gl.uniform1f(U("DA"), S.tune.a);
-      gl.uniform1f(U("HF"), 1 - Math.min(1, Math.max(0, (SC - HH * 0.3) / (HH * 0.6))));
+      const cssH = S.heroCanvas.clientHeight || CH;
+      gl.uniform1f(U("HY"), (cssH - (hr ? hr.bottom : 0)) * (h / cssH));
       gl.uniform1f(U("CX"), S.cx);
       gl.uniform1f(U("YW"), S.yw);
       gl.uniform2f(U("SID"), 0, 0);
