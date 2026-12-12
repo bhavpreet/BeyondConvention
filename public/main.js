@@ -51,7 +51,9 @@
   const scene = window.PsyconScene;
 
   async function loadJSON(path) {
-    const res = await fetch(path, { cache: "no-cache" });
+    // No cache option: the server already says to revalidate every time, and a
+    // plain fetch can reuse the <link rel="preload"> download from index.html.
+    const res = await fetch(path);
     if (!res.ok) throw new Error(`Failed to load ${path}`);
     return res.json();
   }
@@ -490,14 +492,15 @@
 
   async function boot() {
     try {
-      const [content, programme] = await Promise.all([loadJSON("/content.json"), loadJSON("/programme.json")]);
+      // All three at once. theme.json is optional: a missing one means CSS defaults.
+      const [content, programme, theme] = await Promise.all([
+        loadJSON("/content.json"),
+        loadJSON("/programme.json"),
+        loadJSON("/theme.json").catch(() => null),
+      ]);
 
       // Optional theme overrides (design tokens).
-      try {
-        applyTheme(await loadJSON("/theme.json"));
-      } catch {
-        /* no theme.json — use CSS defaults */
-      }
+      if (theme) applyTheme(theme);
 
       renderChrome(content);
       renderHero(content);
