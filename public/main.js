@@ -106,7 +106,9 @@
   }
 
   function renderMarquee(c) {
-    const run = `<span>${c.marquee.map((m) => `${esc(m)} ✺ `).join("")}</span>`;
+    // Every topic and every star is its own flex item, so one gap spaces them all
+    // evenly, including where the loop joins up.
+    const run = c.marquee.map((m) => `<span>${esc(m)}</span><span class="marquee__star">✺</span>`).join("");
     $("#marquee").innerHTML = run + run; // two copies → seamless loop
   }
 

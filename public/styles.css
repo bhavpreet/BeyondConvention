@@ -5,7 +5,7 @@
    ---------------
    Everything visual is driven by the CSS custom properties in the :root block
    below (the "design tokens"). The site has two themes: light (the :root
-   defaults) and night ([data-theme="night"], the default on <html>; toggled
+   defaults, and the default on <html>) and night ([data-theme="night"]; toggled
    from the nav). Change
    colours, fonts, radii or spacing here and the whole site updates. For quick
    palette experiments without touching CSS, override tokens in theme.json.
@@ -412,7 +412,10 @@ body.is-live { cursor: crosshair; }
   text-transform: uppercase;
   white-space: nowrap;
 }
-.marquee__track { display: inline-flex; gap: 40px; padding-right: 40px; animation: marquee 38s linear infinite; }
+/* Gap in em so it scales with the phone font sizes below. padding-right = gap
+   keeps the -50% loop seamless. */
+.marquee__track { display: inline-flex; align-items: center; gap: 0.9em; padding-right: 0.9em; animation: marquee 38s linear infinite; }
+.marquee__star { font-size: 0.85em; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* ============================================================================
@@ -729,7 +732,6 @@ body.is-live { cursor: crosshair; }
   :root { --section-y: 72px; }
   /* Topics band: 20px extended caps overpower a phone; scale it down. */
   .marquee { font-size: 15px; padding: 11px 0; }
-  .marquee__track { gap: 28px; padding-right: 28px; }
   .nav__links, .nav__cta, .theme-toggle__word { display: none; }
   .theme-toggle { width: 44px; padding: 0; justify-content: center; }
   .theme-toggle__icon { width: auto; height: auto; background: none; color: var(--ink); }
@@ -756,7 +758,6 @@ body.is-live { cursor: crosshair; }
      "PSYCON’27") inside 320px screens. */
   .hero__title { font-size: clamp(36px, 12.5vw, 64px); }
   .marquee { font-size: 13px; padding: 9px 0; }
-  .marquee__track { gap: 22px; padding-right: 22px; }
   .footer__logo { font-size: clamp(36px, 12vw, 44px); }
   .logo { font-size: 15px; gap: 8px; }
   .hero__actions { flex-direction: column; align-items: stretch; width: 100%; }
