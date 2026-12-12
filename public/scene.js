@@ -5,13 +5,20 @@
 //      It drifts from a warm "ancient" palette to lime/violet "new" as you
 //      scroll (and as you switch to Day 2), and fades to the page colour past
 //      the hero.
-//   2. The hero: a raymarched forest of mushrooms in the style of a botanical
-//      atlas. Follows the pointer; a tap makes it glow at night.
+//   2. The forest: a raymarched mushroom forest in the style of a botanical
+//      atlas, fixed behind the whole page. It is thick on the hero, thins as
+//      you read, and is a full jungle again at the footer. Scrolling down
+//      fades old clumps and sprouts new ones (scrolling up changes nothing).
+//      The hero and the footer are "alive" (sway, glow, slow self-renewal);
+//      in between it only redraws when something changes. The cursor walks
+//      through it near the screen edges (?pan=follow|look to try others);
+//      on touch it drifts, and a sideways swipe on the hero/footer walks.
+//      By day, past the hero, it sits under an even veil so text reads.
 //   3. Pillar specimens: one mushroom per pillar card, rendered once to an
 //      offscreen context and copied into each card's 2D canvas.
 //
-// Quality adapts: low-power devices get a still hero, and the live hero drops
-// resolution / detail if frames are slow. Reduced-motion users get stills.
+// Quality adapts: low-power devices get a still forest, and the live forest
+// drops resolution / detail if frames are slow. Reduced-motion users get stills.
 //
 // API (used by main.js):  window.PsyconScene.init({...}) → tier
 //                          .setTheme(night) .setDay(n) .setCards(canvases)
@@ -74,7 +81,7 @@ float map(vec3 p){
  float d=1e5;vec2 id,lc;float bnd=1e5;
  if(MODE>.5){id=SID;lc=p.xz;float bv=length(p.xz)-.95;if(bv>.05)return bv;}
  else{id=floor(p.xz/S);if(id.y<0.)return max(-p.z,.03);lc=p.xz-(id+.5)*S;bnd=S*.5-max(abs(lc.x),abs(lc.y));}
- // EXPERIMENT: PG only grows as you scroll down. Each clump lives through a
+ // PG only grows as you scroll down. Each clump lives through a
  // cycle of PG: it sprouts from the ground, stands, then fades away, and the
  // next generation (new seed, so a different mushroom) sprouts in its place.
  // DN (density) gates which generations appear: when the forest is filling
@@ -198,7 +205,7 @@ void main(){
  float pul=1.+PU*1.5;
  vec3 nig=base*(.06+.18*dif)+ec*em*pul*(.8+.2*sin(T*1.5+I.y*3.));
  if(m>3.5)nig=base*(.12+.2*dif);
- // EXPERIMENT: day mode only. Past the hero, the forest sits under one even
+ // day mode only. Past the hero, the forest sits under one even
  // veil that matches the bottom of the hero's own veil (85% page colour), so
  // text reads the same in every section. Toward the footer the veil opens up
  // again and the full jungle shows. HY = hero bottom, FY = footer top, both in
@@ -293,7 +300,7 @@ void main(){
   const S = {
     tier: "none", night: 0, day: 1,
     nt: 0, bias: 0, pulse: 0, scale: 0.6, lq: 0, down: 0, lastSC: -1, lastHero: 0,
-    // EXPERIMENT: page-long forest. dn density, cx camera x, yw camera yaw.
+    // page-long forest. dn density, cx camera x, yw camera yaw.
     dn: 1.15, cx: 0, yw: 0, idle: 0, pg: 0, pgT: 0, gd: 0, st: 12, vx: 0, fv: 0, drag: null,
     pan: (new URLSearchParams(location.search).get("pan") || "walk"),
     mx: 0, my: 0, ptr: { on: false, nx: 0, ny: 0 },
@@ -389,7 +396,7 @@ void main(){
     // 2. Forest (fixed behind the whole page)
     const hr = S.heroEl ? S.heroEl.getBoundingClientRect() : null;
     const heroVis = true;
-    // EXPERIMENT: the forest only animates on its own while the hero is on
+    // the forest only animates on its own while the hero is on
     // screen. Below the hero it is drawn only when something changes (scroll
     // down, cursor walk, sprouting), at lower resolution and at most ~30fps.
     // Phones get the same behaviour as desktop.
@@ -399,7 +406,7 @@ void main(){
     const footOn = fr.top < CH;
     const alive = heroOn || footOn;
 
-    // EXPERIMENT: density follows how far down the page you are. Thick at the
+    // density follows how far down the page you are. Thick at the
     // top, thinning as you read, then a full jungle again at the very end.
     // Only scrolling DOWN changes the scene: it advances the mushroom cycle
     // (old ones fade, new ones sprout) and updates the target density.
@@ -425,7 +432,7 @@ void main(){
     S.pg += (S.pgT - S.pg) * kk;
     if (S.dnT > S.dn + 1e-3) S.gd = 1; else if (S.dnT < S.dn - 1e-3) S.gd = 0;
 
-    // EXPERIMENT: no automatic sideways drift; the camera answers the cursor.
+    // no automatic sideways drift; the camera answers the cursor.
     //   follow: cursor position = where you stand (left edge ↔ right edge)
     //   look:   you stay put and turn your head toward the cursor
     //   walk:   cursor near an edge walks you that way; centre = stand still
@@ -566,7 +573,7 @@ void main(){
       }
 
       const hero = o.heroEl;
-      // EXPERIMENT: the forest is behind the whole page, so listen everywhere.
+      // the forest is behind the whole page, so listen everywhere.
       S.touch = !matchMedia("(hover: hover)").matches;
       window.addEventListener("pointermove", (e) => {
         if (e.pointerType === "touch") return;
@@ -581,7 +588,7 @@ void main(){
           if (e.pointerType === "touch") S.drag = { x: e.clientX, t: performance.now() };
           kick();
         });
-        // EXPERIMENT: on touch, a sideways swipe on the hero (or footer) walks you through the
+        // on touch, a sideways swipe on the hero (or footer) walks you through the
         // forest (drag the world under your finger), with a little glide after
         // you let go. Both allow only vertical panning (touch-action: pan-y),
         // so up/down swipes still scroll the page and cancel the drag.

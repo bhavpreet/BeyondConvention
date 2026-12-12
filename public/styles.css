@@ -668,9 +668,9 @@ body.is-live { cursor: crosshair; }
    Footer
    ========================================================================== */
 .footer { border-top: 1px solid var(--line); }
-/* EXPERIMENT: sideways swipes on the footer walk the forest; vertical still scrolls. */
+/* Sideways swipes on the footer walk the forest; vertical still scrolls. */
 .footer { touch-action: pan-y; }
-/* EXPERIMENT: let the full jungle at the end show through the footer. No top
+/* Let the full jungle at the end show through the footer. No top
    border or blur (both draw a hard edge); the tint fades in from nothing at
    the footer's top to a light wash at the bottom, behind the small text. */
 .footer.glass {

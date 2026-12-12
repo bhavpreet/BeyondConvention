@@ -18,7 +18,7 @@ public/
   index.html        # page shell / template
   styles.css        # design tokens (:root) + all component styles
   main.js           # renders content.json + programme.json into the page
-  scene.js          # WebGL: living background, mushroom-forest hero, pillar specimens
+  scene.js          # WebGL: living background, page-long mushroom forest, pillar specimens
   content.json      # editable copy: hero, about, tickets, venue, FAQ, socials…
   programme.json    # the full 2-day schedule (editable)
   theme.json        # optional design-token overrides (re-theme without CSS)
@@ -57,9 +57,12 @@ The site has a **light / night** theme toggle in the nav; night is the default
 the `:root[data-theme="night"]` block right below `:root`. The visitor's choice
 is remembered in `localStorage`.
 
-The WebGL background and hero (`scene.js`) have their own shader palette. When
-WebGL is unavailable the page falls back to the CSS `--bgfall` gradient, and
-low-power devices / reduced-motion users get a still hero.
+The WebGL background and mushroom forest (`scene.js`) have their own shader
+palette. The forest sits fixed behind the whole page: alive on the hero and at
+the footer, thinning in between, changing (fade out / sprout) as you scroll
+down, and veiled by day past the hero so text reads. When WebGL is unavailable
+the page falls back to the CSS `--bgfall` gradient, and low-power devices /
+reduced-motion users get a still forest.
 
 A few useful tokens:
 

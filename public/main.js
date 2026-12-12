@@ -392,7 +392,7 @@
     const canvas = $("#hero-canvas");
     const applyTier = (tier) => {
       canvas.hidden = tier === "none";
-      document.body.classList.toggle("is-live", tier === "3d"); // EXPERIMENT: forest spans the page
+      document.body.classList.toggle("is-live", tier === "3d"); // the forest spans the page
     };
     canvas.hidden = false; // must be laid out before WebGL sizes it
     const tier = scene.init({

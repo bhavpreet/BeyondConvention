@@ -19,7 +19,7 @@ public/
   index.html        # page shell / template
   styles.css        # design tokens (:root) + component styles + responsive rules
   main.js           # renders content.json + programme.json into the page
-  scene.js          # WebGL: living background, mushroom-forest hero, pillar specimens
+  scene.js          # WebGL: living background, page-long mushroom forest, pillar specimens
   content.json      # editable copy: hero, about, tickets, venue, FAQ, socials
   programme.json    # full 2-day schedule
   theme.json        # optional design-token overrides (re-theme without CSS)
