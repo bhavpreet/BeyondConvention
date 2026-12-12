@@ -256,10 +256,12 @@ void main(){
     } catch { ok = false; }
     if (!ok) return "none";
     if (mode === "3d" || mode === "still") return mode;
+    // Start live unless the device is clearly low-end or asks to save data;
+    // the frame-time check in frame() steps quality down if it struggles.
     const cores = navigator.hardwareConcurrency || 4;
     const mem = navigator.deviceMemory || 4;
     const save = navigator.connection && navigator.connection.saveData;
-    return cores >= 4 && mem >= 4 && !save ? "3d" : "still";
+    return cores > 2 && mem >= 2 && !save ? "3d" : "still";
   }
 
   /* ---------- Scene ---------- */
@@ -379,6 +381,9 @@ void main(){
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
       // Adaptive quality: average frame time over 40 frames, step down if slow.
+      // Many phones cap rAF at 30fps (~33ms, e.g. iOS Low Power Mode), so a
+      // slow-ish average only lowers resolution/detail; the hero only freezes
+      // to a still when it is genuinely struggling (< ~20fps at lowest quality).
       if (live && S.mode === "auto") {
         const M = S.meas;
         M.n++;
@@ -388,7 +393,7 @@ void main(){
           if (avg > 24) {
             if (S.scale > 0.36) S.scale = Math.max(0.35, S.scale * 0.75);
             else if (!S.lq) { S.lq = 1; S.scale = 0.5; }
-            else setTier("still");
+            else if (avg > 50) setTier("still");
             S.meas = { n: 0, sum: 0 };
           } else if (avg < 14 && S.scale < 0.75 && !lite) {
             S.scale = 0.75;
