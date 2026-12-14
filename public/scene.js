@@ -1,4 +1,4 @@
-// PsyCon 2027 — WebGL scene.
+// Beyond Convention 2027 — WebGL scene.
 //
 // Three things are drawn here, all with plain WebGL 1 (no libraries):
 //   1. The living background: a domain-warped fbm wash behind the whole page.

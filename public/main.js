@@ -1,4 +1,4 @@
-// PsyCon 2027 — site renderer.
+// Beyond Convention 2027 — site renderer.
 // Reads content.json + programme.json (+ optional theme.json) and renders the
 // page. The WebGL background / hero / pillar specimens live in scene.js.
 
@@ -523,7 +523,7 @@
       initPage(content, programme);
       initWaitlist(content);
     } catch (err) {
-      console.error("PsyCon site failed to load:", err);
+      console.error("Beyond Convention site failed to load:", err);
     }
     // Lift the loader (index.html) once the page has painted: two frames, built then drawn.
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("is-ready")));

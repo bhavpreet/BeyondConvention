@@ -1,6 +1,6 @@
-# PsyCon Delhi 2027 — Website
+# Beyond Convention Delhi 2027 — Website
 
-Single-page marketing site for **PsyCon Delhi 2027**, modelled on the editorial
+Single-page marketing site for **Beyond Convention Delhi 2027**, modelled on the editorial
 style of [tryp.de](https://tryp.de). Built as a static site on **Cloudflare
 Workers** (deployed with `wrangler`).
 

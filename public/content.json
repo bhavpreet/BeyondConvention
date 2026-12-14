@@ -1,8 +1,8 @@
 {
   "brand": {
-    "short": "PSYCON",
+    "short": "BEYOND CONVENTION",
     "suffix": "’27",
-    "full": "PSYCON DELHI 2027",
+    "full": "BEYOND CONVENTION DELHI 2027",
     "city": "New Delhi, India"
   },
 
@@ -39,9 +39,9 @@
   ],
 
   "about": {
-    "label": "What is PsyCon?",
+    "label": "What is Beyond Convention?",
     "title": "Where modern medicine meets ancient wisdom.",
-    "body": "PsyCon Delhi 2027 brings together modern medicine, neuroscience, psychology, traditional knowledge systems, indigenous wisdom, policy and research, through keynotes, panels, workshops, an exhibition, film screenings, music and networking.",
+    "body": "Beyond Convention Delhi 2027 brings together modern medicine, neuroscience, psychology, traditional knowledge systems, indigenous wisdom, policy and research, through keynotes, panels, workshops, an exhibition, film screenings, music and networking.",
     "pillars": [
       { "icon": "flask", "title": "Psychedelic Science", "body": "Awareness of the latest clinical research, therapeutic potential and evidence." },
       { "icon": "shield", "title": "Harm Reduction & Public Health", "body": "Responsible education, safety and public health frameworks." },
@@ -115,7 +115,7 @@
 
   "getInvolved": {
     "label": "Get involved",
-    "title": "Partner with PsyCon.",
+    "title": "Partner with Beyond Convention.",
     "items": [
       { "title": "Sponsor", "body": "Reach 500–600 attendees across science, wellness and policy." },
       { "title": "Exhibit", "body": "Show your work in the exhibition and wellness marketplace." },
@@ -128,11 +128,11 @@
 
   "faqTitle": "Good questions.",
   "faq": [
-    { "q": "What is PsyCon Delhi 2027?", "a": "An evidence-based, two-day forum on psychedelic science, harm reduction and the future of consciousness in the age of AI, bringing together medicine, neuroscience, psychology, traditional knowledge, policy and research." },
+    { "q": "What is Beyond Convention Delhi 2027?", "a": "An evidence-based, two-day forum on psychedelic science, harm reduction and the future of consciousness in the age of AI, bringing together medicine, neuroscience, psychology, traditional knowledge, policy and research." },
     { "q": "Who is it for?", "a": "Researchers, clinicians, therapists, policymakers, students, contemplative practitioners and anyone curious about the science and culture of consciousness. No prior experience needed." },
     { "q": "When and where is it?", "a": "Bharat Mandapam, Pragati Maidan, New Delhi. Dates for 2027 are being finalised; join the waitlist to hear first." },
     { "q": "Do I need experience with meditation or yoga?", "a": "No. The Experiential Space is open to all levels, and facilitators guide every session." },
-    { "q": "Is there any sale or consumption of controlled substances?", "a": "No. PsyCon is strictly educational and cultural, focused on science, harm reduction and contemplative practice within the law." },
+    { "q": "Is there any sale or consumption of controlled substances?", "a": "No. Beyond Convention is strictly educational and cultural, focused on science, harm reduction and contemplative practice within the law." },
     { "q": "How can I sponsor, exhibit or speak?", "a": "Write to hello@psycon2027.in and the team will share partnership and media decks." }
   ],
 

@@ -4,7 +4,7 @@ Guidance for AI agents (and humans) working in this repository.
 
 ## What this is
 
-Marketing site for **PsyCon Delhi 2027** — an evidence-based forum on
+Marketing site for **Beyond Convention Delhi 2027** — an evidence-based forum on
 psychedelic science, harm reduction and the future of consciousness in the age
 of AI. Modelled on the editorial style of tryp.de.
 
