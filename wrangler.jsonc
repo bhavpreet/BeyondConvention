@@ -1,6 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "psycon2027",
+  // Default target: the Beyond Conference account
+  // (psycon2027.beyond-conference.workers.dev).
+  "account_id": "3562a507de2b44247347cac4923f666f",
   "main": "src/index.js",
   "compatibility_date": "2026-06-16",
 
@@ -15,7 +18,22 @@
   "kv_namespaces": [
     {
       "binding": "WAITLIST",
-      "id": "a2bcbee1396547ec990b72e7d4d6a947"
+      "id": "5c26215ea8534b49bb7cbaf514566253"
     }
-  ]
+  ],
+
+  // The original account (psycon2027.fbk-monkey.workers.dev):
+  // `wrangler deploy --env original`. Same code and assets; its own waitlist KV.
+  "env": {
+    "original": {
+      "name": "psycon2027",
+      "account_id": "8113138164d742f7200c50c94a21d49e",
+      "kv_namespaces": [
+        {
+          "binding": "WAITLIST",
+          "id": "a2bcbee1396547ec990b72e7d4d6a947"
+        }
+      ]
+    }
+  }
 }

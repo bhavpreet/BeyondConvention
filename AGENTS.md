@@ -105,7 +105,8 @@ tokens: they are in its GLSL shaders.
 
 ```sh
 wrangler dev        # local dev on http://localhost:8787
-wrangler deploy     # deploy to *.workers.dev
+wrangler deploy                 # deploy to the Beyond Conference account (default)
+wrangler deploy --env original  # deploy to the original account (psycon2027.fbk-monkey.workers.dev)
 ```
 
 ## Conventions
