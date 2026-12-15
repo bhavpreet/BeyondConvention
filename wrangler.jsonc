@@ -8,7 +8,8 @@
   // The site's own domain (zone in the same account). Wrangler creates the
   // DNS records and certificates for these on deploy.
   "routes": [
-    { "pattern": "thebeyondconvention.com", "custom_domain": true }
+    { "pattern": "thebeyondconvention.com", "custom_domain": true },
+    { "pattern": "www.thebeyondconvention.com", "custom_domain": true }
   ],
   // Keep beconv.beyond-convention.workers.dev working alongside the domain.
   "workers_dev": true,
