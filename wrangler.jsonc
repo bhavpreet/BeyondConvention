@@ -22,7 +22,7 @@
   //   wrangler secret put CMS_REFRESH_KEY
   // Leave NOTION_DATABASE_ID empty to serve public/content.json unchanged.
   "vars": {
-    "NOTION_DATABASE_ID": ""
+    "NOTION_DATABASE_ID": "4374bad3bb7e80e498cad882c559dd19"
   },
 
   // Pull published text from Notion every 10 minutes.
