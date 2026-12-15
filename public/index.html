@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Beyond Convention Delhi 2027 — The Ancient. The New.</title>
-<meta name="description" content="Beyond Convention Delhi 2027 — an evidence-based forum on psychedelic science, harm reduction and the future of consciousness in the age of AI. New Delhi, 2027.">
+<meta name="description" content="Beyond Convention Delhi 2027 — an evidence-based forum on psychedelic science, harm reduction and the future of consciousness in the age of AI. Coming in 2027.">
 <meta property="og:title" content="Beyond Convention Delhi 2027 — The Ancient. The New.">
 <meta property="og:description" content="An evidence-based forum on psychedelic science, harm reduction and the future of consciousness in the age of AI.">
 <meta property="og:type" content="website">
@@ -38,9 +38,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<!-- Start the copy, schedule and colour files with the page, not after main.js runs. -->
+<!-- Start the copy and colour files with the page, not after main.js runs. -->
 <link rel="preload" href="/content.json" as="fetch" crossorigin>
-<link rel="preload" href="/programme.json" as="fetch" crossorigin>
 <link rel="preload" href="/theme.json" as="fetch" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M3 13a10 10 0 0 1 20 0z' fill='%237A5CFF'/%3E%3Ccircle cx='9' cy='9.5' r='1.6' fill='%23F7F4EE'/%3E%3Ccircle cx='15.5' cy='7.5' r='1.2' fill='%23F7F4EE'/%3E%3Cpath d='M11 13h4l1 10h-6z' fill='%23C6F135'/%3E%3C/svg%3E">
 </head>
@@ -61,14 +60,13 @@
   <!-- Living background: a WebGL wash that drifts from ancient (warm) to new (lime/violet) as you scroll. -->
   <div class="bg" aria-hidden="true"><canvas id="bg-canvas"></canvas><canvas class="bg__forest" id="hero-canvas" hidden></canvas></div>
 
-  <!-- Header / nav -->
+  <!-- Header: logo + day/night toggle -->
   <header class="nav glass" id="site-nav">
     <nav class="nav__bar" aria-label="Main">
       <a class="logo" href="#top">
         <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 13a10 10 0 0 1 20 0z" fill="var(--violet)"></path><circle cx="9" cy="9.5" r="1.6" fill="var(--bg-light)"></circle><circle cx="15.5" cy="7.5" r="1.2" fill="var(--bg-light)"></circle><path d="M11 13h4l1 10h-6z" fill="var(--accent)"></path></svg>
         <span class="logo__text"><span id="nav-logo">BEYOND CONVENTION</span><span class="logo__suffix" id="nav-logo-suffix"></span></span>
       </a>
-      <div class="nav__links" id="nav-links"></div>
       <div class="nav__actions">
         <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to day mode">
           <span class="theme-toggle__icon">
@@ -77,138 +75,39 @@
           </span>
           <span class="theme-toggle__word" data-theme-word>Day</span>
         </button>
-        <a class="btn btn--accent nav__cta" id="nav-cta" href="#tickets"></a>
-        <button type="button" class="nav__toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
-          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>
-          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-        </button>
       </div>
     </nav>
-    <div class="nav__menu" id="nav-menu" hidden></div>
-    <!-- Sticky section heading: a slim copy of the current section's title, shown once its big title scrolls away -->
-    <div class="nav__section" id="section-bar" aria-hidden="true">
-      <div class="nav__section-inner"><span class="nav__section-kicker" id="section-bar-kicker"></span><span class="nav__section-title" id="section-bar-title"></span></div>
-    </div>
   </header>
 
   <main>
 
-    <!-- Hero -->
+    <!-- Hero + sign-up -->
     <section class="hero" id="top">
       <div class="hero__veil" aria-hidden="true"></div>
       <div class="container hero__inner">
         <p class="kicker" id="hero-kicker"></p>
         <h1 class="hero__title"><span id="hero-line1"></span><br><span class="hero__title-2" id="hero-line2"></span></h1>
         <div class="hero__row">
-          <p class="hero__sub" id="hero-sub"></p>
-          <div class="hero__actions">
-            <a class="btn btn--accent btn--lg" id="hero-cta" href="#waitlist"></a>
-            <a class="btn btn--glass btn--lg glass" id="hero-secondary" href="#programme"></a>
+        <p class="hero__sub" id="hero-sub"></p>
+        <form class="signup glass" id="signup" novalidate>
+          <p class="signup__title" id="signup-title"></p>
+          <div class="signup__fields" id="signup-fields">
+            <div class="signup__row">
+              <label class="sr-only" for="signup-email" id="signup-label"></label>
+              <input class="signup__input" id="signup-email" type="email" name="email" required autocomplete="email" inputmode="email">
+              <button type="submit" class="btn btn--accent signup__btn" id="signup-cta"></button>
+            </div>
+            <p class="form__msg" id="form-msg" role="status"></p>
+            <p class="signup__note" id="signup-note"></p>
           </div>
+          <p class="signup__done" id="signup-done" role="status" hidden></p>
+        </form>
         </div>
       </div>
     </section>
 
-    <!-- Marquee -->
+    <!-- Topics -->
     <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
-
-    <!-- About + pillars -->
-    <section class="section container" id="about">
-      <div class="split">
-        <div class="split__lead">
-          <p class="kicker" id="about-label"></p>
-          <h2 class="section-title" id="about-title"></h2>
-        </div>
-        <p class="split__body" id="about-body"></p>
-      </div>
-      <div class="pillars" id="pillars"></div>
-    </section>
-
-    <!-- Stats band -->
-    <section class="band glass" aria-label="At a glance">
-      <div class="container stats" id="stats"></div>
-    </section>
-
-    <!-- Programme -->
-    <section class="section container" id="programme">
-      <p class="kicker" id="programme-label"></p>
-      <h2 class="section-title" id="programme-title"></h2>
-      <p class="lede" id="programme-body"></p>
-      <div class="days" id="programme-days"></div>
-      <div class="halls glass" role="group" aria-label="Hall" id="programme-halls"></div>
-      <ol class="sessions glass" id="programme-list"></ol>
-    </section>
-
-    <!-- Speakers -->
-    <section class="band glass" id="speakers">
-      <div class="container section">
-        <div class="split split--end">
-          <div class="split__lead">
-            <p class="kicker" id="speakers-label"></p>
-            <h2 class="section-title" id="speakers-title"></h2>
-          </div>
-          <p class="split__body split__body--sm" id="speakers-note"></p>
-        </div>
-        <div class="speakers" id="speakers-grid"></div>
-      </div>
-    </section>
-
-    <!-- Tickets -->
-    <section class="section container" id="tickets">
-      <p class="kicker" id="tickets-label"></p>
-      <h2 class="section-title" id="tickets-title"></h2>
-      <p class="fine" id="tickets-note"></p>
-      <div class="tiers" id="ticket-tiers"></div>
-    </section>
-
-    <!-- Venue -->
-    <section class="container venue-wrap" id="venue">
-      <div class="venue">
-        <div class="venue__info">
-          <p class="kicker kicker--plain" id="venue-label"></p>
-          <h2 class="venue__title" id="venue-title"></h2>
-          <p class="venue__body" id="venue-body"></p>
-          <p class="venue__date" id="venue-date"></p>
-          <a class="btn btn--dark" id="venue-cta" href="#"></a>
-        </div>
-        <div class="venue__photo" id="venue-photo"></div>
-      </div>
-    </section>
-
-    <!-- Get involved -->
-    <section class="involve" id="get-involved">
-      <div class="container involve__inner">
-        <div class="split split--end">
-          <div class="split__lead">
-            <p class="kicker kicker--plain" id="gi-label"></p>
-            <h2 class="involve__title" id="gi-title"></h2>
-          </div>
-          <a class="btn btn--dark btn--lg" id="gi-cta" href="mailto:hello@psycon2027.in"></a>
-        </div>
-        <div class="involve__grid" id="gi-grid"></div>
-      </div>
-    </section>
-
-    <!-- FAQ + waitlist -->
-    <section class="section container faq-wrap" id="faq">
-      <div class="faq-wrap__main">
-        <p class="kicker">FAQ</p>
-        <h2 class="section-title section-title--sm" id="faq-title"></h2>
-        <div class="faq glass" id="faq-list"></div>
-      </div>
-      <form class="waitlist glass" id="waitlist" novalidate>
-        <h2 class="waitlist__title" id="waitlist-title"></h2>
-        <p class="waitlist__body" id="waitlist-body"></p>
-        <div class="waitlist__fields" id="waitlist-fields">
-          <label class="field">Name<input type="text" name="name" autocomplete="name"></label>
-          <label class="field">Email<input type="email" name="email" required autocomplete="email"></label>
-          <input type="hidden" name="tier" value="">
-          <button type="submit" class="btn btn--accent btn--block" id="waitlist-cta"></button>
-          <p class="form__msg" id="form-msg" role="status"></p>
-        </div>
-        <p class="waitlist__done" id="waitlist-done" hidden></p>
-      </form>
-    </section>
 
   </main>
 

@@ -4,7 +4,7 @@ Guidance for AI agents (and humans) working in this repository.
 
 ## What this is
 
-Marketing site for **Beyond Convention Delhi 2027** — an evidence-based forum on
+Landing page for **Beyond Convention Delhi 2027** — an evidence-based forum on
 psychedelic science, harm reduction and the future of consciousness in the age
 of AI. Modelled on the editorial style of tryp.de.
 
@@ -18,10 +18,9 @@ of AI. Modelled on the editorial style of tryp.de.
 public/
   index.html        # page shell / template
   styles.css        # design tokens (:root) + component styles + responsive rules
-  main.js           # renders content.json + programme.json into the page
-  scene.js          # WebGL: living background, page-long mushroom forest, pillar specimens
-  content.json      # editable copy: hero, about, tickets, venue, FAQ, socials
-  programme.json    # full 2-day schedule
+  main.js           # renders content.json into the page + the email sign-up
+  scene.js          # WebGL: living background and mushroom forest
+  content.json      # editable copy: hero, sign-up form, topics, socials, footer
   theme.json        # optional design-token overrides (re-theme without CSS)
 src/index.js        # Worker: serves assets + POST /api/waitlist (KV)
 wrangler.jsonc      # deployment config (KV namespace, assets binding)
@@ -41,16 +40,16 @@ Concrete rules:
 - **Test at these widths:** 320px, 375px (iPhone SE/13/15), 390px, 414px, 768px,
   and 1024px. On each, confirm `document.documentElement.scrollWidth <=
   document.documentElement.clientWidth`.
-- **Display type must scale down.** Hero, section titles and the venue heading
-  use `clamp()` / responsive `font-size` so big uppercase headings never overflow.
-  Keep an eye on the longest strings ("THE ANCIENT.", "BHARAT MANDAPAM").
-- **Touch targets >= ~44px.** Buttons, nav links (in the mobile menu) and the
-  hamburger toggle must be comfortably tappable.
+- **Display type must scale down.** The hero title and footer logo use
+  `clamp()` / responsive `font-size` so big uppercase headings never overflow.
+  Keep an eye on the longest strings ("THE ANCIENT.", "BEYOND CONVENTION’27").
+- **Touch targets >= ~44px.** The theme toggle, the email field and the sign-up
+  button must be comfortably tappable.
 - **Responsive breakpoints** (defined at the bottom of `styles.css`). Most
   grids are fluid (`auto-fit` / `flex-wrap`), so they reflow on their own:
-  - `760px`  — phone: hamburger nav, pillar cards become an accordion
-    (re-rendered by `main.js`), opaque unblurred glass.
-  - `520px`  — small phone: stacked hero CTAs, smaller display type, tighter padding.
+  - `760px`  — phone: compact nav (icon-only theme toggle), opaque unblurred glass.
+  - `520px`  — small phone: sign-up button drops under the email field,
+    smaller display type, tighter padding.
 - **Viewport meta tag** must remain present in `index.html` (`width=device-width,
   initial-scale=1`).
 
@@ -73,16 +72,15 @@ JSON.stringify({
 
 ## How to edit content (no code required)
 
-All copy, prices, dates and the schedule live in JSON:
+All copy lives in `public/content.json`. The page is a single landing screen:
+no dates, venue, tickets or programme until those are fixed.
 
 | Change                          | File / key                                       |
 | ------------------------------- | ------------------------------------------------ |
-| Ticket prices / tiers / features| `public/content.json` → `tickets`                |
-| Dates, venue, city              | `public/content.json` → `hero`, `venue`          |
-| Hero / about / FAQ / socials    | `public/content.json`                            |
-| 2-day schedule                  | `public/programme.json`                          |
-| Speakers                        | `public/content.json` → `speakers.items` (`{ name, role, photo }`; unfilled `slots` show "To be announced") |
-| Venue photo                     | `public/content.json` → `venue.photo`            |
+| Hero kicker / title / subtitle | `public/content.json` → `hero`                   |
+| Sign-up form wording           | `public/content.json` → `signup`                 |
+| Topics band                    | `public/content.json` → `marquee`                |
+| Socials / footer / contact     | `public/content.json` → `socials`, `footer`      |
 
 ## How to re-theme
 
@@ -93,7 +91,7 @@ Two ways (see README for the token table):
 2. **Quick palette experiments.** Edit `public/theme.json`; values there override
    the CSS defaults at runtime. Delete the file (or any key) to fall back to CSS.
 
-Key tokens: `--bg`, `--ink`, `--kicker`, `--accent`, `--violet`, `--violet-soft`,
+Key tokens: `--bg`, `--ink`, `--kicker`, `--accent`, `--violet`,
 `--font-display`, `--font-body`. Light values live in `:root`, night values in
 `:root[data-theme="night"]` — set both when adding a theme colour. In
 `theme.json`, top-level keys override light and a `"night"` object overrides night.
@@ -114,5 +112,6 @@ wrangler deploy     # deploy to the Beyond Conference account (beconv.beyond-con
   `main.js`; add it to the JSON files instead.
 - Keep the design **token-driven** — no magic colour/font values outside the
   `:root` block (or `theme.json`).
-- The waitlist endpoint is `POST /api/waitlist` (JSON `{ name, email, tier }`);
-  it validates the email and stores into the `WAITLIST` KV namespace.
+- The sign-up endpoint is `POST /api/waitlist` (JSON `{ email }`); it validates
+  the email and stores `{ email, at }` under `wl:<email>` in the `WAITLIST` KV
+  namespace.

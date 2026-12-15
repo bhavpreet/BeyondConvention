@@ -2,28 +2,26 @@
   "brand": {
     "short": "BEYOND CONVENTION",
     "suffix": "’27",
-    "full": "BEYOND CONVENTION DELHI 2027",
-    "city": "New Delhi, India"
+    "full": "BEYOND CONVENTION DELHI 2027"
   },
 
-  "nav": [
-    { "label": "About", "url": "#about" },
-    { "label": "Programme", "url": "#programme" },
-    { "label": "Speakers", "url": "#speakers" },
-    { "label": "Venue", "url": "#venue" }
-  ],
-  "navCta": { "label": "Get tickets", "url": "#tickets" },
-
   "hero": {
-    "kicker": "New Delhi · 2027 · Two days · Two halls",
+    "kicker": "Coming in 2027 · Dates and venue to be announced",
     "titleLine1": "The Ancient.",
     "titleLine2": "The New.",
-    "subtitle": "An evidence-based forum on psychedelic science, harm reduction and the future of consciousness in the age of AI.",
-    "cta": "Join the waitlist",
-    "ctaUrl": "#waitlist",
-    "secondary": "Explore the programme",
-    "secondaryUrl": "#programme",
+    "subtitle": "An evidence-based forum on psychedelic science, harm reduction and the future of consciousness in the age of AI, bringing together medicine, neuroscience, psychology, traditional knowledge, policy and research.",
     "artLabel": "A generative 3D forest of mushrooms in the style of a botanical atlas"
+  },
+
+  "signup": {
+    "title": "Hear first when dates, venue and speakers are announced.",
+    "label": "Email address",
+    "placeholder": "you@example.com",
+    "cta": "Keep me posted",
+    "note": "Occasional updates about the convention only. No spam.",
+    "invalid": "Please enter a valid email address.",
+    "success": "Thank you. You’re on the list, and we’ll be in touch with news.",
+    "error": "Something went wrong. Please email hello@psycon2027.in"
   },
 
   "marquee": [
@@ -37,112 +35,6 @@
     "Film",
     "Music"
   ],
-
-  "about": {
-    "label": "What is Beyond Convention?",
-    "title": "Where modern medicine meets ancient wisdom.",
-    "body": "Beyond Convention Delhi 2027 brings together modern medicine, neuroscience, psychology, traditional knowledge systems, indigenous wisdom, policy and research, through keynotes, panels, workshops, an exhibition, film screenings, music and networking.",
-    "pillars": [
-      { "icon": "flask", "title": "Psychedelic Science", "body": "Awareness of the latest clinical research, therapeutic potential and evidence." },
-      { "icon": "shield", "title": "Harm Reduction & Public Health", "body": "Responsible education, safety and public health frameworks." },
-      { "icon": "lotus", "title": "Consciousness, Yoga & Contemplation", "body": "Yoga, meditation and contemplative practice from living traditions." },
-      { "icon": "chip", "title": "AI & the Future of Wellbeing", "body": "AI in therapy, neurotech, digital mental health and ethics." },
-      { "icon": "scales", "title": "Law, Policy & Ethics", "body": "Regulation, policy reform and the ethical questions ahead." }
-    ]
-  },
-
-  "stats": [
-    { "value": "2", "label": "Days", "tone": "hi" },
-    { "value": "500+", "label": "Attendees", "lead": true },
-    { "value": "2", "label": "Halls" },
-    { "value": "5", "label": "Pillars" },
-    { "value": "11", "label": "Workshops", "tone": "kicker" }
-  ],
-
-  "speakers": {
-    "label": "Speakers",
-    "title": "Voices from science, medicine, policy and living traditions.",
-    "note": "International and Indian keynote speakers and panellists are being confirmed. Follow us for announcements.",
-    "placeholder": "To be announced",
-    "slots": ["International keynote", "Indian keynote", "International panellist", "Indian panellist"],
-    "items": []
-  },
-
-  "tickets": {
-    "label": "Choose your experience",
-    "title": "Two days. Two halls.\nOne conversation.",
-    "note": "Prices are placeholders. Final pricing will be announced soon, so join the waitlist to hear first.",
-    "flag": "Most chosen",
-    "tiers": [
-      {
-        "name": "Day Pass",
-        "price": "₹4,999",
-        "unit": "one day",
-        "highlight": false,
-        "features": ["Access to one full day", "All keynotes, panels & workshops", "Exhibition & wellness marketplace"],
-        "cta": "Join the waitlist"
-      },
-      {
-        "name": "Full Access",
-        "price": "₹8,999",
-        "unit": "both days",
-        "highlight": true,
-        "features": ["Both days of the programme", "All keynotes, panels & workshops", "Cultural performances", "Priority registration"],
-        "cta": "Join the waitlist"
-      },
-      {
-        "name": "Patron",
-        "price": "₹19,999",
-        "unit": "both days · VIP",
-        "highlight": false,
-        "features": ["Everything in Full Access", "Reserved seating", "Speaker mixer & networking", "Wellness lounge access"],
-        "cta": "Join the waitlist"
-      }
-    ]
-  },
-
-  "venue": {
-    "label": "Location",
-    "title": "Bharat Mandapam",
-    "body": "Pragati Maidan, New Delhi. India’s premier international convention and exhibition centre.",
-    "date": "Dates to be announced · 2027",
-    "cta": "Get directions",
-    "ctaUrl": "https://maps.google.com/?q=Bharat+Mandapam,+Pragati+Maidan,+New+Delhi",
-    "photo": "",
-    "photoAlt": "Bharat Mandapam, New Delhi",
-    "photoPlaceholder": "Venue photo"
-  },
-
-  "getInvolved": {
-    "label": "Get involved",
-    "title": "Partner with Beyond Convention.",
-    "items": [
-      { "title": "Sponsor", "body": "Reach 500–600 attendees across science, wellness and policy." },
-      { "title": "Exhibit", "body": "Show your work in the exhibition and wellness marketplace." },
-      { "title": "Media partner", "body": "Amplify the conversation with editorial and broadcast coverage." },
-      { "title": "Speak", "body": "Nominate a speaker or panellist for the programme." }
-    ],
-    "cta": "Get in touch",
-    "ctaUrl": "mailto:hello@psycon2027.in"
-  },
-
-  "faqTitle": "Good questions.",
-  "faq": [
-    { "q": "What is Beyond Convention Delhi 2027?", "a": "An evidence-based, two-day forum on psychedelic science, harm reduction and the future of consciousness in the age of AI, bringing together medicine, neuroscience, psychology, traditional knowledge, policy and research." },
-    { "q": "Who is it for?", "a": "Researchers, clinicians, therapists, policymakers, students, contemplative practitioners and anyone curious about the science and culture of consciousness. No prior experience needed." },
-    { "q": "When and where is it?", "a": "Bharat Mandapam, Pragati Maidan, New Delhi. Dates for 2027 are being finalised; join the waitlist to hear first." },
-    { "q": "Do I need experience with meditation or yoga?", "a": "No. The Experiential Space is open to all levels, and facilitators guide every session." },
-    { "q": "Is there any sale or consumption of controlled substances?", "a": "No. Beyond Convention is strictly educational and cultural, focused on science, harm reduction and contemplative practice within the law." },
-    { "q": "How can I sponsor, exhibit or speak?", "a": "Write to hello@psycon2027.in and the team will share partnership and media decks." }
-  ],
-
-  "waitlist": {
-    "title": "Be first in line.",
-    "body": "Early-bird tickets open soon. Leave your details and we’ll write when they do.",
-    "cta": "Join the waitlist",
-    "success": "You’re on the list. See you in Delhi.",
-    "error": "Something went wrong. Please email hello@psycon2027.in"
-  },
 
   "socials": [
     { "label": "Instagram", "url": "#" },

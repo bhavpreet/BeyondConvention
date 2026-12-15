@@ -1,6 +1,6 @@
 # Beyond Convention Delhi 2027 — Website
 
-Single-page marketing site for **Beyond Convention Delhi 2027**, modelled on the editorial
+Single-page landing site for **Beyond Convention Delhi 2027**, modelled on the editorial
 style of [tryp.de](https://tryp.de). Built as a static site on **Cloudflare
 Workers** (deployed with `wrangler`).
 
@@ -17,10 +17,9 @@ Workers** (deployed with `wrangler`).
 public/
   index.html        # page shell / template
   styles.css        # design tokens (:root) + all component styles
-  main.js           # renders content.json + programme.json into the page
-  scene.js          # WebGL: living background, page-long mushroom forest, pillar specimens
-  content.json      # editable copy: hero, about, tickets, venue, FAQ, socials…
-  programme.json    # the full 2-day schedule (editable)
+  main.js           # renders content.json into the page + the email sign-up
+  scene.js          # WebGL: living background and mushroom forest
+  content.json      # editable copy: hero, sign-up form, topics, socials, footer
   theme.json        # optional design-token overrides (re-theme without CSS)
 src/
   index.js          # Worker: serves assets + /api/waitlist
@@ -29,16 +28,15 @@ wrangler.jsonc      # deployment config (KV namespace, assets binding)
 
 ## How to edit content
 
-All copy, prices, dates and the schedule live in **JSON**, so non-developers can
+All copy lives in **JSON**, so non-developers can
 edit the site without touching code:
 
 | What you want to change        | Where                                            |
 | ------------------------------ | ------------------------------------------------ |
-| Ticket prices / tiers / features | `public/content.json` → `tickets`              |
-| Dates, venue, city             | `public/content.json` → `hero`, `venue`          |
-| Hero / about / FAQ / socials   | `public/content.json`                            |
-| The 2-day schedule             | `public/programme.json`                          |
-| Speakers (add names when ready)| `public/content.json` → `speakers.items`         |
+| Hero kicker / title / subtitle | `public/content.json` → `hero`                   |
+| Sign-up form wording           | `public/content.json` → `signup`                 |
+| Topics band                    | `public/content.json` → `marquee`                |
+| Socials / footer / contact     | `public/content.json` → `socials`, `footer`      |
 
 ## How to re-theme
 
@@ -73,7 +71,6 @@ A few useful tokens:
 | `--kicker`    | `#5236C9` | eyebrow labels, links       |
 | `--accent`    | `#C6F135` | acid-lime primary accent    |
 | `--violet`    | `#7A5CFF` | electric-violet secondary   |
-| `--violet-soft` | `#A894FF` | lilac (venue, Day 2)      |
 | `--font-display` | Archivo | headings / display type   |
 | `--font-body` | Inter     | body text                   |
 
@@ -97,6 +94,7 @@ https://beconv.beyond-convention.workers.dev (see `wrangler.jsonc`).
 
 ## Waitlist backend
 
-`POST /api/waitlist` accepts JSON `{ name, email, tier }`, validates the email,
-and stores a lead in the `WAITLIST` KV namespace. Keys are `wl:<email>` (one
-lead per address).
+The landing page's email sign-up posts JSON `{ email }` to `POST /api/waitlist`.
+The Worker validates the email and stores `{ email, at }` in the `WAITLIST` KV
+namespace under the key `wl:<email>` (one entry per address; signing up again
+refreshes the timestamp).

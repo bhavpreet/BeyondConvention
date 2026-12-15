@@ -2,9 +2,9 @@
 //
 // Responsibilities:
 //   1. Serve the static site from ./public (via the ASSETS binding).
-//   2. Handle POST /api/waitlist -> store a lead in the WAITLIST KV namespace.
+//   2. Handle POST /api/waitlist -> store an email in the WAITLIST KV namespace.
 //
-// The site itself is a plain static site (HTML/CSS/JS + content.json), so this
+// The site itself is a plain static site (a single landing page: HTML/CSS/JS + content.json), so this
 // Worker only adds the one dynamic endpoint. Everything else is served straight
 // from static assets.
 
@@ -45,19 +45,8 @@ async function handleWaitlist(request, env) {
     return json({ ok: false, error: "Please enter a valid email address." }, 400);
   }
 
-  const name = String(data.name || "").trim().slice(0, 120);
-  const tier = String(data.tier || "").trim().slice(0, 60);
-  const key = `wl:${email}`;
-
-  await env.WAITLIST.put(
-    key,
-    JSON.stringify({
-      email,
-      name,
-      tier,
-      at: new Date().toISOString(),
-    })
-  );
+  // One entry per email: signing up again just refreshes the timestamp.
+  await env.WAITLIST.put(`wl:${email}`, JSON.stringify({ email, at: new Date().toISOString() }));
 
   return json({ ok: true });
 }
