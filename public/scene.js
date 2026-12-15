@@ -88,7 +88,9 @@ float map(vec3 p){
  // A clump shrinks as it dissolves, so the patch it hides is never left as a
  // hole that pops back in the moment the clump is gone. DN (density) gates
  // clumps the same way, so thinning and filling in are gentle too.
- vec2 cid=id;float grow=1.,fade=1.;
+ // Grass belongs to the patch of ground (cid), not to the clump, so it stays
+ // put while generations of mushrooms come and go above it.
+ vec2 cid=id;float grow=1.,fade=1.;bool on=true;
  if(MODE<.5){
   float cyc=PG+h1(id+23.9),gen=floor(cyc),f=fract(cyc);
   id+=gen*vec2(37.,17.);
@@ -96,10 +98,10 @@ float map(vec3 p){
   float wilt=(1.-smoothstep(.75,1.,f))*gate;          // 1 = alive, 0 = dissolved
   grow=smoothstep(0.,.25,f)*pow(max(wilt,1e-4),.4);   // size: sprout, then shrink late
   fade=smoothstep(0.,.1,f)*wilt;                       // opacity: fade in, then dissolve
-  if(grow*fade<.002)return bnd+.04;
+  if(grow*fade<.002)on=false;
  }
  float s0=h1(id),s1=h1(id+3.1),s2=h1(id+5.7),s3=h1(id+9.2),s4=h1(id+11.4),s5=h1(id+17.3);
- if(MODE<.5&&s0<.1)return bnd+.04;
+ if(MODE<.5&&s0<.1)on=false;
  float ct=floor(s1*4.);
  float k=floor(s3*5.)+(ER>s5*.9+.05?5.:0.);
  float spot=step(.72,s4);
@@ -111,6 +113,7 @@ float map(vec3 p){
  float n=1.+floor(s0*2.999);
  if(MODE>.5)n=1.+floor(SP.w*2.999);
  if(LQ>.99)n=min(n,2.);
+ if(!on)n=0.;
  vec2 cc=MODE>.5?vec2(0.):(vec2(s2,s4)-.5)*.3;
  for(int i=0;i<3;i++){
   float fi=float(i);if(fi>=n)break;
@@ -144,10 +147,11 @@ float map(vec3 p){
   if(st<d){d=st;gI=vec3(3.,k,yy);gL=q;gF=fade;}
   if(cap<d){bool under=dy<th*.5;if(ct>1.5&&ct<2.5)under=!under;d=cap;gI=vec3(under?2.:1.,k,u);gL=vec3(an,rr/Rr,dy);gS=spot;gF=fade;}
  }
- if(p.y<.3){
+ if(p.y<.3&&(MODE>.5||h1(cid+.5)>=.1)){
   float gs=.045;vec2 gid=floor(p.xz/gs);vec2 gl=p.xz-(gid+.5)*gs;
   float g1=h1(gid*1.37+cid),g2=h1(gid*2.11+4.),g3=h1(gid+9.);
-  float near=length(lc-cc)*(MODE>.5?1.5:1.);
+  vec2 gc=MODE>.5?vec2(0.):(vec2(h1(cid+5.7),h1(cid+11.4))-.5)*.3;
+  float near=length(lc-gc)*(MODE>.5?1.5:1.);
   float dens=smoothstep(.62,.12,near+(g2-.5)*.25);
   if(g1<dens*mix(.75,.4,LQ)*clamp(DN,.3,1.)){
    float hb=.05+.15*g2*dens+.04*g3;
