@@ -4,6 +4,14 @@
   // The Beyond Conference account (beconv.beyond-convention.workers.dev).
   "account_id": "3562a507de2b44247347cac4923f666f",
   "main": "src/index.js",
+
+  // The site's own domain (zone in the same account). Wrangler creates the
+  // DNS records and certificates for these on deploy.
+  "routes": [
+    { "pattern": "thebeyondconvention.com", "custom_domain": true }
+  ],
+  // Keep beconv.beyond-convention.workers.dev working alongside the domain.
+  "workers_dev": true,
   "compatibility_date": "2026-06-16",
 
   // Static assets are served from ./public. Any request that doesn't match a
