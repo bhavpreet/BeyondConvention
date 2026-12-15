@@ -1,6 +1,6 @@
-# PsyCon Delhi 2027 — Website
+# Beyond Convention Delhi 2027 — Website
 
-Single-page marketing site for **PsyCon Delhi 2027**, modelled on the editorial
+Single-page marketing site for **Beyond Convention Delhi 2027**, modelled on the editorial
 style of [tryp.de](https://tryp.de). Built as a static site on **Cloudflare
 Workers** (deployed with `wrangler`).
 
@@ -18,6 +18,7 @@ public/
   index.html        # page shell / template
   styles.css        # design tokens (:root) + all component styles
   main.js           # renders content.json + programme.json into the page
+  scene.js          # WebGL: living background, page-long mushroom forest, pillar specimens
   content.json      # editable copy: hero, about, tickets, venue, FAQ, socials…
   programme.json    # the full 2-day schedule (editable)
   theme.json        # optional design-token overrides (re-theme without CSS)
@@ -48,17 +49,31 @@ There are two ways, both safe:
    radii and spacing. Rename-free: just change a value and the whole site updates.
 2. **Quick palette experiments (no CSS).** Edit `public/theme.json`. Values
    there override the CSS defaults at runtime. Delete `theme.json` (or any key)
-   to fall back to the CSS defaults.
+   to fall back to the CSS defaults. Top-level keys override the light theme;
+   keys inside a `"night"` object override the night theme.
+
+The site has a **light / night** theme toggle in the nav; day (light) is the default
+(set on `<html data-theme="light">` in `index.html`). Night tokens live in
+the `:root[data-theme="night"]` block right below `:root`. The visitor's choice
+is remembered in `localStorage`.
+
+The WebGL background and mushroom forest (`scene.js`) have their own shader
+palette. The forest sits fixed behind the whole page: alive on the hero and at
+the footer, thinning in between, changing (fade out / sprout) as you scroll
+down, and veiled by day past the hero so text reads. When WebGL is unavailable
+the page falls back to the CSS `--bgfall` gradient, and low-power devices /
+reduced-motion users get a still forest.
 
 A few useful tokens:
 
 | Token         | Default   | Purpose                     |
 | ------------- | --------- | --------------------------- |
-| `--bg`        | `#F5F3EB` | page background (cream)     |
-| `--ink`       | `#08070C` | primary text (near-black)   |
+| `--bg`        | `#F7F4EE` | page background (light; night is `#0B0A10`) |
+| `--ink`       | `#16131F` | primary text                |
+| `--kicker`    | `#5236C9` | eyebrow labels, links       |
 | `--accent`    | `#C6F135` | acid-lime primary accent    |
-| `--accent-2`  | `#7A5CFF` | electric-violet secondary   |
-| `--dark`      | `#08070C` | inverse section background  |
+| `--violet`    | `#7A5CFF` | electric-violet secondary   |
+| `--violet-soft` | `#A894FF` | lilac (venue, Day 2)      |
 | `--font-display` | Archivo | headings / display type   |
 | `--font-body` | Inter     | body text                   |
 
@@ -77,7 +92,10 @@ locally, writing to your local KV).
 wrangler deploy
 ```
 
-This publishes to your `*.workers.dev` subdomain.
+This publishes to the Beyond Conference Cloudflare account (its `*.workers.dev`
+subdomain). `wrangler deploy --env original` publishes the same site to the
+original account instead; each account has its own waitlist KV namespace
+(see `wrangler.jsonc`).
 
 ## Waitlist backend
 

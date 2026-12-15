@@ -1,4 +1,4 @@
-// PsyCon 2027 — Cloudflare Worker
+// Beyond Convention 2027 — Cloudflare Worker
 //
 // Responsibilities:
 //   1. Serve the static site from ./public (via the ASSETS binding).

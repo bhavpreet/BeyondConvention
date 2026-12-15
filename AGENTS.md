@@ -4,13 +4,13 @@ Guidance for AI agents (and humans) working in this repository.
 
 ## What this is
 
-Marketing site for **PsyCon Delhi 2027** — an evidence-based forum on
+Marketing site for **Beyond Convention Delhi 2027** — an evidence-based forum on
 psychedelic science, harm reduction and the future of consciousness in the age
 of AI. Modelled on the editorial style of tryp.de.
 
 - **Stack:** plain HTML/CSS/JS static site + a thin Cloudflare Worker.
 - **Host:** Cloudflare Workers, deployed with `wrangler`.
-- **Repo:** https://github.com/bhavpreet/psycon2027
+- **Repo:** https://github.com/bhavpreet/BeyondConvention
 
 ## Project layout
 
@@ -19,6 +19,7 @@ public/
   index.html        # page shell / template
   styles.css        # design tokens (:root) + component styles + responsive rules
   main.js           # renders content.json + programme.json into the page
+  scene.js          # WebGL: living background, page-long mushroom forest, pillar specimens
   content.json      # editable copy: hero, about, tickets, venue, FAQ, socials
   programme.json    # full 2-day schedule
   theme.json        # optional design-token overrides (re-theme without CSS)
@@ -45,10 +46,11 @@ Concrete rules:
   Keep an eye on the longest strings ("THE ANCIENT.", "BHARAT MANDAPAM").
 - **Touch targets >= ~44px.** Buttons, nav links (in the mobile menu) and the
   hamburger toggle must be comfortably tappable.
-- **Responsive breakpoints** (defined at the bottom of `styles.css`):
-  - `1020px` — tablet: grids collapse to fewer columns.
-  - `760px`  — phone: hamburger nav, single-column layouts, stacked hero CTA.
-  - `520px`  — small phone: single-column pillars/get-involved, tighter padding.
+- **Responsive breakpoints** (defined at the bottom of `styles.css`). Most
+  grids are fluid (`auto-fit` / `flex-wrap`), so they reflow on their own:
+  - `760px`  — phone: hamburger nav, pillar cards become an accordion
+    (re-rendered by `main.js`), opaque unblurred glass.
+  - `520px`  — small phone: stacked hero CTAs, smaller display type, tighter padding.
 - **Viewport meta tag** must remain present in `index.html` (`width=device-width,
   initial-scale=1`).
 
@@ -79,7 +81,8 @@ All copy, prices, dates and the schedule live in JSON:
 | Dates, venue, city              | `public/content.json` → `hero`, `venue`          |
 | Hero / about / FAQ / socials    | `public/content.json`                            |
 | 2-day schedule                  | `public/programme.json`                          |
-| Speakers                        | `public/content.json` → `speakers.items`         |
+| Speakers                        | `public/content.json` → `speakers.items` (`{ name, role, photo }`; unfilled `slots` show "To be announced") |
+| Venue photo                     | `public/content.json` → `venue.photo`            |
 
 ## How to re-theme
 
@@ -90,14 +93,20 @@ Two ways (see README for the token table):
 2. **Quick palette experiments.** Edit `public/theme.json`; values there override
    the CSS defaults at runtime. Delete the file (or any key) to fall back to CSS.
 
-Key tokens: `--bg`, `--ink`, `--accent`, `--accent-2`, `--dark`, `--font-display`,
-`--font-body`.
+Key tokens: `--bg`, `--ink`, `--kicker`, `--accent`, `--violet`, `--violet-soft`,
+`--font-display`, `--font-body`. Light values live in `:root`, night values in
+`:root[data-theme="night"]` — set both when adding a theme colour. In
+`theme.json`, top-level keys override light and a `"night"` object overrides night.
+
+The WebGL scene (`public/scene.js`) is the one place colours live outside the
+tokens: they are in its GLSL shaders.
 
 ## Commands
 
 ```sh
 wrangler dev        # local dev on http://localhost:8787
-wrangler deploy     # deploy to *.workers.dev
+wrangler deploy                 # deploy to the Beyond Conference account (default)
+wrangler deploy --env original  # deploy to the original account (psycon2027.fbk-monkey.workers.dev)
 ```
 
 ## Conventions
