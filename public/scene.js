@@ -125,7 +125,7 @@ float map(vec3 p){
   float H=Hb*sc,Rr=Rb*(.7+.3*sc),w=wb*(.8+.2*sc);
   vec3 q=vec3(lc.x-off.x,p.y,lc.y-off.y);
   float yy=clamp(q.y/H,0.,1.);
-  vec2 bd=(vec2(r2,r1)-.5)*.28*H+vec2(sin(T*.8+r1*6.28)*.025+M.x*.03,0.);
+  vec2 bd=(vec2(r2,r1)-.5)*.28*H+vec2(sin(T*.8+r1*6.28)*.025+M.x*.015,0.);
   float wig=.035*H*(1.-step(1.5,ct)*step(ct,2.5));
   vec2 cy=bd*yy*yy+vec2(sin(yy*3.14+r3*6.),cos(yy*2.+r1*5.))*wig*yy;
   vec2 sxz=q.xz-cy;
@@ -181,7 +181,7 @@ void main(){
  vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;
  vec3 ro,fw;float fl;
  if(MODE>.5){float Hc=.45+.8*h1(SID+5.7);ro=vec3(0.,.5*Hc+.14,-(1.+1.55*Hc));fw=normalize(vec3(0.,.02,1.));fl=1.6;}
- else{ro=vec3(CX,.5+M.y*.08,-1.1);fw=normalize(vec3(sin(YW),.12,cos(YW)));fl=R.x<R.y?.95:1.3;}
+ else{ro=vec3(CX,.5+M.y*.03,-1.1);fw=normalize(vec3(sin(YW),.12,cos(YW)));fl=R.x<R.y?.95:1.3;}
  vec3 rt=normalize(cross(vec3(0.,1.,0.),fw));vec3 up=cross(fw,rt);
  vec3 rd=normalize(fw*fl+uv.x*rt+uv.y*up);
  float t=.1,d=1.;bool hit=false;
@@ -382,7 +382,9 @@ void main(){
     S.bias += (bTarget - S.bias) * (calm ? 1 : 0.05);
     S.pulse *= 0.95;
 
-    const ease = calm ? 1 : 1 - Math.pow(0.04, dt / 1000);
+    // The scene follows the cursor slowly (~1.5s to catch up), so moving the
+    // mouse never jolts the view.
+    const ease = calm ? 1 : 1 - Math.pow(0.5, dt / 1000);
     const tx = S.ptr.on ? S.ptr.nx : 0, ty = S.ptr.on ? S.ptr.ny : 0;
     S.mx += (tx - S.mx) * ease;
     S.my += (ty - S.my) * ease;
@@ -477,13 +479,13 @@ void main(){
     }
     else if (S.pan === "look") { cxT = CX0 + S.mx * 0.25; ywT = S.mx * 0.5; }
     else if (S.pan === "walk") {
-      // Gentle stroll: nothing in the middle 70% of the screen, then a speed
-      // that builds softly toward the edge (squared), capped at a slow 0.3/s,
-      // and eased in and out so it never lurches.
+      // Subtle stroll: nothing in the middle 70% of the screen, then a speed
+      // that builds softly toward the edge (squared), capped at a slow 0.1/s,
+      // and eased in and out over about a second so it never lurches.
       const e = Math.max(0, Math.abs(S.mx) - 0.35) / 0.65;
-      const vT = Math.sign(S.mx) * e * e * 0.3;
-      S.vx += (vT - S.vx) * (1 - Math.pow(0.15, dt / 1000));
-      cxT = S.cx + S.vx * dt / 1000; ywT = S.mx * 0.08;
+      const vT = Math.sign(S.mx) * e * e * 0.1;
+      S.vx += (vT - S.vx) * (1 - Math.pow(0.4, dt / 1000));
+      cxT = S.cx + S.vx * dt / 1000; ywT = S.mx * 0.03;
     } else { cxT = CX0 + S.mx * 1.8; ywT = S.mx * 0.06; }
     const prevCx = S.cx, prevYw = S.yw;
     S.cx += (cxT - S.cx) * (S.pan === "walk" || S.touch ? 1 : k);
