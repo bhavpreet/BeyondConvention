@@ -77,7 +77,7 @@ links in Notion are not carried over.
 One-time setup:
 
 1. In Notion, create an internal integration (Settings → Connections →
-   Develop or manage integrations) with *Read content* and *Insert content*,
+   Develop or manage integrations) with *Read content*, *Update content* and *Insert content*,
    and copy its secret.
 2. Create a page for the website text, and share it with the integration
    (page menu `•••` → Connections → add the integration).

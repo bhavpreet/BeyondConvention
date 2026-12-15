@@ -5,7 +5,8 @@
 //   have shared with your integration, filled with every text in content.json:
 //     NOTION_TOKEN=secret_xxx node scripts/notion-setup.mjs <page link or id>
 //
-//   Later — adds rows for keys that content.json has but the table doesn't
+//   Existing table (yours, or after new keys are added) — sets up its columns
+//   if needed and adds rows for keys that content.json has but the table doesn't
 //   (e.g. after the full site comes back). Existing rows are never touched:
 //     NOTION_TOKEN=secret_xxx node scripts/notion-setup.mjs --database <table link or id>
 //
@@ -81,6 +82,26 @@ const existing = new Set();
 
 if (dbFlag >= 0) {
   databaseId = notionId(target);
+
+  // A table made by hand: name its title column "Key" and add any missing
+  // columns. (Needs the integration's "Update content" capability.)
+  const db = await notion("GET", `/databases/${databaseId}`);
+  const props = db.properties || {};
+  const titleName = Object.keys(props).find((n) => props[n].type === "title");
+  const want = { Text: "rich_text", Published: "checkbox", Notes: "rich_text" };
+  const patch = {};
+  if (titleName && titleName !== "Key") patch[titleName] = { name: "Key" };
+  for (const [name, type] of Object.entries(want)) {
+    if (!props[name]) patch[name] = { [type]: {} };
+    else if (props[name].type !== type) {
+      throw new Error(`Column "${name}" should be of type ${type}, but is ${props[name].type}. Rename or delete it and run again.`);
+    }
+  }
+  if (Object.keys(patch).length) {
+    await notion("PATCH", `/databases/${databaseId}`, { properties: patch });
+    console.log(`Set up columns: ${Object.keys(patch).map((n) => (n === titleName ? `${n} → Key` : n)).join(", ")}`);
+  }
+
   let cursor;
   do {
     const page = await notion("POST", `/databases/${databaseId}/query`, {
