@@ -10,7 +10,7 @@ of AI. Modelled on the editorial style of tryp.de.
 
 - **Stack:** plain HTML/CSS/JS static site + a thin Cloudflare Worker.
 - **Host:** Cloudflare Workers, deployed with `wrangler`.
-- **Repo:** https://github.com/bhavpreet/psycon2027
+- **Repo:** https://github.com/bhavpreet/BeyondConvention
 
 ## Project layout
 
