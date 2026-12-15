@@ -37,7 +37,7 @@
   --input:         #FFFFFF;
   --success-bg:    rgba(122, 92, 255, 0.14);
   --error:         #B3372C;
-  --veil: linear-gradient(180deg, rgba(247,244,238,0.35) 0%, rgba(247,244,238,0) 35%, rgba(247,244,238,0.1) 60%, rgba(247,244,238,0.85) 100%);
+  --veil: linear-gradient(180deg, rgba(247,244,238,0.35) 0%, rgba(247,244,238,0) 35%, rgba(247,244,238,0.1) 60%, rgba(247,244,238,0.5) 100%);
   --bgfall: linear-gradient(170deg, #FCE3CF, #E6E0FA 45%, #F7F4EE 80%);
 
   /* --- Typography tokens -------------------------------------------------- */
@@ -54,10 +54,12 @@
   --blur:        blur(18px) saturate(1.2);
   /* Readability layer over the forest: sharp at the top, blurred and washed
      toward the bottom where the copy sits. */
-  --soften-blur: 10px;
-  --soften-from: 30%;         /* where the blur/wash starts (from the top) */
-  --soften-to:   80%;         /* where it reaches full strength */
-  --soften-wash: rgba(247, 244, 238, 0.5);
+  --soften-blur: 5px;
+  --soften-from: 35%;         /* where the blur/wash starts (from the top) */
+  --soften-to:   95%;         /* where it reaches full strength */
+  --soften-wash: rgba(247, 244, 238, 0.22);
+  /* Soft page-colour glow behind the copy, so it reads without hiding the forest. */
+  --text-halo: 0 0 14px rgba(247, 244, 238, 0.9), 0 0 3px rgba(247, 244, 238, 0.9);
 
   color-scheme: light;
 }
@@ -78,8 +80,9 @@
   --hero-sub:      var(--soft);
   --input:         #0B0A10;
   --error:         #FF8F8F;
-  --soften-wash: rgba(11, 10, 16, 0.5);
-  --veil: linear-gradient(180deg, rgba(11,10,16,0.32) 0%, rgba(11,10,16,0) 35%, rgba(11,10,16,0.08) 60%, rgba(11,10,16,0.6) 100%);
+  --soften-wash: rgba(11, 10, 16, 0.28);
+  --text-halo: 0 0 14px rgba(11, 10, 16, 0.9), 0 0 3px rgba(11, 10, 16, 0.9);
+  --veil: linear-gradient(180deg, rgba(11,10,16,0.32) 0%, rgba(11,10,16,0) 35%, rgba(11,10,16,0.08) 60%, rgba(11,10,16,0.45) 100%);
   --bgfall: linear-gradient(170deg, #1A1030, #0B0A10 60%);
 
   color-scheme: dark;
@@ -269,10 +272,11 @@ h1, h2, h3, p { margin: 0; }
   text-transform: uppercase;
 }
 .hero__title-2 { color: var(--head-2); }
+.hero .kicker { text-shadow: var(--text-halo); }
 /* Subtitle and sign-up sit side by side on wide screens (so the form is above
    the fold on a laptop) and stack on narrower ones. */
 .hero__row { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 56px; }
-.hero__sub { flex: 1 1 380px; max-width: 560px; font-size: clamp(16px, 1.6vw, 20px); font-weight: 500; color: var(--hero-sub); }
+.hero__sub { flex: 1 1 380px; max-width: 560px; font-size: clamp(16px, 1.6vw, 20px); font-weight: 500; color: var(--hero-sub); text-shadow: var(--text-halo); }
 .hero__sub p + p { margin-top: 0.8em; }
 
 /* ============================================================================
@@ -324,7 +328,7 @@ h1, h2, h3, p { margin: 0; }
    ========================================================================== */
 @media (max-width: 760px) {
   /* The copy sits higher on a phone screen, so the readability layer starts higher. */
-  :root { --soften-from: 15%; --soften-to: 50%; }
+  :root { --soften-from: 25%; --soften-to: 75%; }
   .theme-toggle__word { display: none; }
   .theme-toggle { width: 44px; padding: 0; justify-content: center; }
   .theme-toggle__icon { width: auto; height: auto; background: none; color: var(--ink); }
