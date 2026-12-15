@@ -379,7 +379,6 @@ h1, h2, h3, p { margin: 0; }
   touch-action: pan-y;
 }
 .bg__forest[hidden] { display: none; }
-body.is-live { cursor: crosshair; }
 .hero__veil { position: absolute; inset: 0; background: var(--veil); pointer-events: none; }
 .hero__inner { position: relative; z-index: 2; padding-top: 140px; padding-bottom: 56px; pointer-events: none; }
 .hero__title {
