@@ -306,11 +306,16 @@ void main(){
 
   /* ---------- Scene ---------- */
 
+  // Start the forest's life-cycle clock at a random point, so every visit opens
+  // on different mushrooms at different stages of life. Kept small (< 10) so
+  // the shader's fract() stays precise on phones with medium-precision floats.
+  const PG0 = Math.random() * 10;
+
   const S = {
     tier: "none", night: 0, day: 1,
     nt: 0, bias: 0, pulse: 0, scale: 0.6, lq: 0, lqT: 0, down: 0, lastSC: -1, lastHero: 0,
     // page-long forest. dn density, cx camera x, yw camera yaw.
-    dn: 1.15, cx: 0, yw: 0, idle: 0, pg: 0, pgT: 0, gd: 0, st: 12, vx: 0, fv: 0, drag: null,
+    dn: 1.15, cx: 0, yw: 0, idle: 0, pg: PG0, pgT: PG0, gd: 0, st: 12, vx: 0, fv: 0, drag: null,
     pan: (new URLSearchParams(location.search).get("pan") || "walk"),
     mx: 0, my: 0, ptr: { on: false, nx: 0, ny: 0 },
     meas: { n: 0, sum: 0 }, raf: 0, last: 0, lastBg: 0,
