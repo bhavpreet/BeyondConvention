@@ -37,7 +37,7 @@
   --input:         #FFFFFF;
   --success-bg:    rgba(122, 92, 255, 0.14);
   --error:         #B3372C;
-  --veil: linear-gradient(180deg, rgba(247,244,238,0.35) 0%, rgba(247,244,238,0) 35%, rgba(247,244,238,0.08) 60%, rgba(247,244,238,0.4) 100%);
+  --veil: linear-gradient(180deg, rgba(247,244,238,0.35) 0%, rgba(247,244,238,0) 35%, rgba(247,244,238,0.06) 60%, rgba(247,244,238,0.34) 100%);
   --bgfall: linear-gradient(170deg, #FCE3CF, #E6E0FA 45%, #F7F4EE 80%);
 
   /* --- Typography tokens -------------------------------------------------- */
@@ -54,10 +54,10 @@
   --blur:        blur(18px) saturate(1.2);
   /* Readability layer over the forest: sharp at the top, blurred and washed
      toward the bottom where the copy sits. */
-  --soften-blur: 4px;
+  --soften-blur: 3.5px;
   --soften-from: 35%;         /* where the blur/wash starts (from the top) */
   --soften-to:   95%;         /* where it reaches full strength */
-  --soften-wash: rgba(247, 244, 238, 0.17);
+  --soften-wash: rgba(247, 244, 238, 0.14);
   /* Soft page-colour glow behind the copy, so it reads without hiding the forest. */
   --text-halo: 0 0 16px rgba(247, 244, 238, 0.95), 0 0 4px rgba(247, 244, 238, 0.95);
 
@@ -80,9 +80,9 @@
   --hero-sub:      var(--soft);
   --input:         #0B0A10;
   --error:         #FF8F8F;
-  --soften-wash: rgba(11, 10, 16, 0.22);
+  --soften-wash: rgba(11, 10, 16, 0.19);
   --text-halo: 0 0 16px rgba(11, 10, 16, 0.95), 0 0 4px rgba(11, 10, 16, 0.95);
-  --veil: linear-gradient(180deg, rgba(11,10,16,0.32) 0%, rgba(11,10,16,0) 35%, rgba(11,10,16,0.06) 60%, rgba(11,10,16,0.38) 100%);
+  --veil: linear-gradient(180deg, rgba(11,10,16,0.32) 0%, rgba(11,10,16,0) 35%, rgba(11,10,16,0.05) 60%, rgba(11,10,16,0.33) 100%);
   --bgfall: linear-gradient(170deg, #1A1030, #0B0A10 60%);
 
   color-scheme: dark;

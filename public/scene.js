@@ -81,18 +81,21 @@ float map(vec3 p){
  float d=1e5;vec2 id,lc;float bnd=1e5;
  if(MODE>.5){id=SID;lc=p.xz;float bv=length(p.xz)-.95;if(bv>.05)return bv;}
  else{id=floor(p.xz/S);if(id.y<0.)return max(-p.z,.03);lc=p.xz-(id+.5)*S;bnd=S*.5-max(abs(lc.x),abs(lc.y));}
- // PG only grows as you scroll down. Each clump lives through a
- // cycle of PG: it sprouts from the ground, stands, then fades away, and the
- // next generation (new seed, so a different mushroom) sprouts in its place.
- // DN (density) gates which generations appear: when the forest is filling
- // in (GD=1) they sprout; when it's thinning (GD=0) they fade.
+ // PG only grows (scrolling down, and slowly on its own on the hero). Each
+ // clump lives through one cycle of PG: it sprouts from the ground while
+ // fading in, stands, then dissolves, and the next generation (new seed, so a
+ // different mushroom) sprouts in its place.
+ // A clump shrinks as it dissolves, so the patch it hides is never left as a
+ // hole that pops back in the moment the clump is gone. DN (density) gates
+ // clumps the same way, so thinning and filling in are gentle too.
  vec2 cid=id;float grow=1.,fade=1.;
  if(MODE<.5){
   float cyc=PG+h1(id+23.9),gen=floor(cyc),f=fract(cyc);
   id+=gen*vec2(37.,17.);
   float gate=clamp((DN-h1(id+41.7))/.12,0.,1.);
-  grow=smoothstep(0.,.25,f)*(GD>.5?gate:1.);
-  fade=(1.-smoothstep(.8,1.,f))*(GD>.5?1.:gate);
+  float wilt=(1.-smoothstep(.75,1.,f))*gate;          // 1 = alive, 0 = dissolved
+  grow=smoothstep(0.,.25,f)*pow(max(wilt,1e-4),.4);   // size: sprout, then shrink late
+  fade=smoothstep(0.,.1,f)*wilt;                       // opacity: fade in, then dissolve
   if(grow*fade<.002)return bnd+.04;
  }
  float s0=h1(id),s1=h1(id+3.1),s2=h1(id+5.7),s3=h1(id+9.2),s4=h1(id+11.4),s5=h1(id+17.3);
@@ -107,13 +110,14 @@ float map(vec3 p){
  float bulb=(ct>1.5&&ct<2.5)||s5>.8?.9+1.1*s5:0.;
  float n=1.+floor(s0*2.999);
  if(MODE>.5)n=1.+floor(SP.w*2.999);
- if(LQ>.5)n=min(n,2.);
+ if(LQ>.99)n=min(n,2.);
  vec2 cc=MODE>.5?vec2(0.):(vec2(s2,s4)-.5)*.3;
  for(int i=0;i<3;i++){
   float fi=float(i);if(fi>=n)break;
   float r1=h1(id+fi*7.7+1.3),r2=h1(id+fi*3.3+8.1),r3=h1(id+fi*5.1+2.2);
   vec2 off=cc+(fi>.5?(vec2(r1,r2)-.5)*vec2(.42,.26)+vec2(fi==1.?.14:-.14,0.):vec2(0.));
   float sc=fi>.5?.55+.35*r3:1.;
+  if(fi>1.5)sc*=1.-LQ;
   float H=Hb*sc,Rr=Rb*(.7+.3*sc),w=wb*(.8+.2*sc);
   vec3 q=vec3(lc.x-off.x,p.y,lc.y-off.y);
   float yy=clamp(q.y/H,0.,1.);
@@ -145,7 +149,7 @@ float map(vec3 p){
   float g1=h1(gid*1.37+cid),g2=h1(gid*2.11+4.),g3=h1(gid+9.);
   float near=length(lc-cc)*(MODE>.5?1.5:1.);
   float dens=smoothstep(.62,.12,near+(g2-.5)*.25);
-  if(g1<dens*(LQ>.5?.4:.75)*clamp(DN,.3,1.)){
+  if(g1<dens*mix(.75,.4,LQ)*clamp(DN,.3,1.)){
    float hb=.05+.15*g2*dens+.04*g3;
    float y=clamp(p.y/hb,0.,1.);
    vec2 bp=gl-(vec2(g1,g3)-.5)*.02-(vec2(g2,g1)-.5)*.5*hb*y*y;
@@ -176,7 +180,7 @@ void main(){
  vec3 rt=normalize(cross(vec3(0.,1.,0.),fw));vec3 up=cross(fw,rt);
  vec3 rd=normalize(fw*fl+uv.x*rt+uv.y*up);
  float t=.1,d=1.;bool hit=false;
- float ms=LQ>.5?90.:120.;float tm=LQ>.5?9.5:13.;
+ float ms=mix(120.,90.,LQ);float tm=mix(13.,9.5,LQ);
  for(int i=0;i<120;i++){
   if(float(i)>ms)break;
   vec3 p=ro+rd*t;d=map(p);
@@ -217,7 +221,7 @@ void main(){
  }
  vec3 col=mix(day,nig,NT);
  col+=(h1(gl_FragCoord.xy+fract(T)*100.)-.5)*.035;
- float a=(MODE>.5?1.:(1.-smoothstep(LQ>.5?4.:5.,LQ>.5?9.:11.5,t)))*fd;
+ float a=(MODE>.5?1.:(1.-smoothstep(mix(5.,4.,LQ),mix(11.5,9.,LQ),t)))*fd;
  gl_FragColor=vec4(col*a,a);
 }`;
 
@@ -299,7 +303,7 @@ void main(){
 
   const S = {
     tier: "none", night: 0, day: 1,
-    nt: 0, bias: 0, pulse: 0, scale: 0.6, lq: 0, down: 0, lastSC: -1, lastHero: 0,
+    nt: 0, bias: 0, pulse: 0, scale: 0.6, lq: 0, lqT: 0, down: 0, lastSC: -1, lastHero: 0,
     // page-long forest. dn density, cx camera x, yw camera yaw.
     dn: 1.15, cx: 0, yw: 0, idle: 0, pg: 0, pgT: 0, gd: 0, st: 12, vx: 0, fv: 0, drag: null,
     pan: (new URLSearchParams(location.search).get("pan") || "walk"),
@@ -418,7 +422,10 @@ void main(){
     const SCc = Math.max(0, SC);
     const dSC = S.prevSC === undefined ? 0 : SCc - S.prevSC;
     S.prevSC = SCc;
-    const prog = Math.min(1, Math.max(0, SCc / Math.max(1, DH - CH)));
+    // A page that barely scrolls (the landing page) keeps its full forest: a few
+    // pixels of scroll must not read as "halfway down" and thin it out.
+    const room = DH - CH;
+    const prog = room < CH * 0.5 ? 0 : Math.min(1, Math.max(0, SCc / room));
     if (S.dnT === undefined || dSC > 0) {
       const thin = 1.15 - 0.95 * (prog < 0.75 ? Math.pow(prog / 0.75, 0.8) : 1);
       S.dnT = Math.max(thin, 1.15 * Math.min(1, Math.max(0, (prog - 0.88) / 0.12)));
@@ -433,6 +440,10 @@ void main(){
     S.dn += (S.dnT - S.dn) * kk;
     S.pg += (S.pgT - S.pg) * kk;
     if (S.dnT > S.dn + 1e-3) S.gd = 1; else if (S.dnT < S.dn - 1e-3) S.gd = 0;
+    // Low-quality mode eases in over a few seconds instead of switching in one frame.
+    const prevLq = S.lq;
+    S.lq += (S.lqT - S.lq) * (1 - Math.pow(0.3, dt / 1000));
+    if (Math.abs(S.lqT - S.lq) < 1e-3) S.lq = S.lqT;
 
     // no automatic sideways drift; the camera answers the cursor.
     //   follow: cursor position = where you stand (left edge ↔ right edge)
@@ -459,7 +470,7 @@ void main(){
     const prevCx = S.cx, prevYw = S.yw;
     S.cx += (cxT - S.cx) * (S.pan === "walk" || S.touch ? 1 : k);
     S.yw += (ywT - S.yw) * k;
-    const moving = Math.abs(S.pg - prevPg) > 1e-4 || Math.abs(S.dn - prevDn) > 1e-4 || Math.abs(S.cx - prevCx) > 1e-4 || Math.abs(S.yw - prevYw) > 1e-4;
+    const moving = Math.abs(S.pg - prevPg) > 1e-4 || Math.abs(S.dn - prevDn) > 1e-4 || S.lq !== prevLq || Math.abs(S.cx - prevCx) > 1e-4 || Math.abs(S.yw - prevYw) > 1e-4;
     const live = S.tier === "3d" && !calm && alive;
     if (live) S.st += dt / 1000; // sway/glow time only runs on the hero
     // The hero/footer veil edges move with scroll, so redraw while one is on screen.
@@ -516,7 +527,7 @@ void main(){
           if (avg > 18) {
             S.down = 1;
             if (S.scale > 0.36) S.scale = Math.max(0.35, S.scale * 0.75);
-            else if (!S.lq) { S.lq = 1; S.scale = 0.5; }
+            else if (!S.lqT) { S.lqT = 1; S.scale = 0.5; }
             else if (avg > 50) setTier("still");
             S.meas = { n: 0, sum: 0 };
           } else if (avg < 14 && S.scale < 0.75 && !lite && !S.down) {
