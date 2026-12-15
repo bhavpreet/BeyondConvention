@@ -52,7 +52,12 @@
   --container:   1320px;
   --gutter:      20px;
   --blur:        blur(18px) saturate(1.2);
-  --bg-blur:     3px;        /* soft focus on the forest background (0 = sharp) */
+  /* Readability layer over the forest: sharp at the top, blurred and washed
+     toward the bottom where the copy sits. */
+  --soften-blur: 10px;
+  --soften-from: 30%;         /* where the blur/wash starts (from the top) */
+  --soften-to:   80%;         /* where it reaches full strength */
+  --soften-wash: rgba(247, 244, 238, 0.5);
 
   color-scheme: light;
 }
@@ -73,6 +78,7 @@
   --hero-sub:      var(--soft);
   --input:         #0B0A10;
   --error:         #FF8F8F;
+  --soften-wash: rgba(11, 10, 16, 0.5);
   --veil: linear-gradient(180deg, rgba(11,10,16,0.32) 0%, rgba(11,10,16,0) 35%, rgba(11,10,16,0.08) 60%, rgba(11,10,16,0.6) 100%);
   --bgfall: linear-gradient(170deg, #1A1030, #0B0A10 60%);
 
@@ -167,10 +173,20 @@ h1, h2, h3, p { margin: 0; }
 /* ============================================================================
    Living background
    ========================================================================== */
-/* Blurred a little so the text reads first. The negative inset pushes the
-   blur's soft edge off screen. */
-.bg { position: fixed; inset: calc(var(--bg-blur) * -4); z-index: 0; background: var(--bgfall); pointer-events: none; filter: blur(var(--bg-blur)); }
+.bg { position: fixed; inset: 0; z-index: 0; background: var(--bgfall); pointer-events: none; }
 .bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* Graded blur + wash: one mask fades both in from --soften-from to --soften-to. */
+.soften {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--soften-wash);
+  -webkit-backdrop-filter: blur(var(--soften-blur));
+  backdrop-filter: blur(var(--soften-blur));
+  -webkit-mask-image: linear-gradient(180deg, transparent var(--soften-from), #000 var(--soften-to));
+  mask-image: linear-gradient(180deg, transparent var(--soften-from), #000 var(--soften-to));
+}
 
 /* ============================================================================
    Header / nav
@@ -307,6 +323,8 @@ h1, h2, h3, p { margin: 0; }
      • Touch targets >= ~44px.
    ========================================================================== */
 @media (max-width: 760px) {
+  /* The copy sits higher on a phone screen, so the readability layer starts higher. */
+  :root { --soften-from: 15%; --soften-to: 50%; }
   .theme-toggle__word { display: none; }
   .theme-toggle { width: 44px; padding: 0; justify-content: center; }
   .theme-toggle__icon { width: auto; height: auto; background: none; color: var(--ink); }
