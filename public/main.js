@@ -62,7 +62,6 @@
     text("#signup-label", s.label);
     $("#signup-email").placeholder = s.placeholder;
     text("#signup-cta", s.cta);
-    text("#signup-note", s.note);
     text("#signup-done", s.success);
   }
 
