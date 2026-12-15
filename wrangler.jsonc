@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "psycon2027",
   // Default target: the Beyond Conference account
-  // (psycon2027.beconf.workers.dev).
+  // (psycon2027.beyond-convention.workers.dev).
   "account_id": "3562a507de2b44247347cac4923f666f",
   "main": "src/index.js",
   "compatibility_date": "2026-06-16",
