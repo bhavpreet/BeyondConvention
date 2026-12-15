@@ -7,11 +7,27 @@
   "compatibility_date": "2026-06-16",
 
   // Static assets are served from ./public. Any request that doesn't match a
-  // file falls through to the Worker (src/index.js), which handles /api/waitlist.
+  // file falls through to the Worker (src/index.js), which handles /api/*.
+  // /content.json and /api/* always go to the Worker first (content.json so it
+  // can apply Notion text; /api/* so a browser visit isn't answered with index.html).
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/content.json", "/api/*"]
+  },
+
+  // Notion CMS (src/cms.js). The token and refresh key are secrets:
+  //   wrangler secret put NOTION_TOKEN
+  //   wrangler secret put CMS_REFRESH_KEY
+  // Leave NOTION_DATABASE_ID empty to serve public/content.json unchanged.
+  "vars": {
+    "NOTION_DATABASE_ID": ""
+  },
+
+  // Pull published text from Notion every 10 minutes.
+  "triggers": {
+    "crons": ["*/10 * * * *"]
   },
 
   "kv_namespaces": [

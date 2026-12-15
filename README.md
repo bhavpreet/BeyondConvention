@@ -23,7 +23,10 @@ public/
   theme.json        # optional design-token overrides (re-theme without CSS)
 src/
   index.js          # Worker: serves assets + /api/waitlist
-wrangler.jsonc      # deployment config (KV namespace, assets binding)
+  cms.js            # Notion CMS: sync published text, serve /content.json
+scripts/
+  notion-setup.mjs  # creates/tops up the Notion table from content.json
+wrangler.jsonc      # deployment config (KV, assets, Notion vars, cron)
 ```
 
 ## Pre-launch landing page
@@ -49,6 +52,45 @@ edit the site without touching code:
 | ------------------------------ | ------------------------------------------------ |
 | Hero kicker / title / subtitle | `public/content.json` → `hero`                   |
 | Sign-up form wording           | `public/content.json` → `signup`                 |
+
+## Editing text in Notion
+
+The site's text can also be edited in a Notion table, without a deploy. Each
+row is one piece of text:
+
+| Column      | What it is                                                     |
+| ----------- | -------------------------------------------------------------- |
+| `Key`       | Where the text goes, as a path into `content.json`, e.g. `hero.kicker` |
+| `Text`      | The text. For lists (e.g. `hero.subtitle`), separate paragraphs with a blank line |
+| `Published` | Only ticked rows go live                                       |
+| `Notes`     | Free notes for editors; the site ignores this                  |
+
+How it works (`src/cms.js`): every 10 minutes a cron trigger reads the ticked
+rows and saves them in the `WAITLIST` KV namespace (key `cms:overrides`).
+`/content.json` is then served as `public/content.json` with that text applied.
+A row that is unticked, empty or deleted falls back to the text in the repo,
+and if Notion can't be reached the last good copy keeps serving. To publish
+straight away instead of waiting, open
+`/api/cms/refresh?key=<CMS_REFRESH_KEY>`. Plain text only: bold, italics and
+links in Notion are not carried over.
+
+One-time setup:
+
+1. In Notion, create an internal integration (Settings → Connections →
+   Develop or manage integrations) with *Read content* and *Insert content*,
+   and copy its secret.
+2. Create a page for the website text, and share it with the integration
+   (page menu `•••` → Connections → add the integration).
+3. Create the table, filled with the current text:
+   `NOTION_TOKEN=<secret> node scripts/notion-setup.mjs <link to that page>`
+   It prints the table's id. Put it in `wrangler.jsonc` → `vars.NOTION_DATABASE_ID`.
+4. Give the Worker the secrets (never commit them):
+   `wrangler secret put NOTION_TOKEN` and `wrangler secret put CMS_REFRESH_KEY`
+   (any long random string), then `wrangler deploy`.
+
+When new text is added to `content.json` (e.g. when the full site comes back),
+add the missing rows without touching existing ones:
+`NOTION_TOKEN=<secret> node scripts/notion-setup.mjs --database <table link or id>`
 
 ## How to re-theme
 
