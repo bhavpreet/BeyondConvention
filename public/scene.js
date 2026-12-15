@@ -90,15 +90,16 @@ float map(vec3 p){
  // clumps the same way, so thinning and filling in are gentle too.
  // Grass belongs to the patch of ground (cid), not to the clump, so it stays
  // put while generations of mushrooms come and go above it.
- vec2 cid=id;float grow=1.,fade=1.;bool on=true;
+ vec2 cid=id;float grow=1.,fade=1.,shr=1.;bool on=true;
  if(MODE<.5){
   float cyc=PG+h1(id+23.9),gen=floor(cyc),f=fract(cyc);
   id+=gen*vec2(37.,17.);
   float gate=clamp((DN-h1(id+41.7))/.12,0.,1.);
   float wilt=(1.-smoothstep(.75,1.,f))*gate;          // 1 = alive, 0 = dissolved
-  grow=smoothstep(0.,.25,f)*pow(max(wilt,1e-4),.4);   // size: sprout, then shrink late
+  grow=smoothstep(0.,.25,f);                           // sprout: height, cap opens up
+  shr=pow(max(wilt,1e-4),.4);                          // dissolve: everything shrinks to nothing
   fade=smoothstep(0.,.1,f)*wilt;                       // opacity: fade in, then dissolve
-  if(grow*fade<.002)on=false;
+  if(grow*shr*fade<.002)on=false;
  }
  float s0=h1(id),s1=h1(id+3.1),s2=h1(id+5.7),s3=h1(id+9.2),s4=h1(id+11.4),s5=h1(id+17.3);
  if(MODE<.5&&s0<.1)on=false;
@@ -106,9 +107,9 @@ float map(vec3 p){
  float k=floor(s3*5.)+(ER>s5*.9+.05?5.:0.);
  float spot=step(.72,s4);
  if(MODE>.5){ct=SP.x;k=SP.y;spot=SP.z;}
- float Hb=(.45+.8*s2)*grow;
- float Rb=mix(.35,1.,grow)*(ct<.5?.1+.07*s3:ct<1.5?.15+.09*s3:ct<2.5?.13+.08*s3:.16+.11*s3);
- float wb=.016+.02*s4;
+ float Hb=(.45+.8*s2)*grow*shr;
+ float Rb=mix(.35,1.,grow)*shr*(ct<.5?.1+.07*s3:ct<1.5?.15+.09*s3:ct<2.5?.13+.08*s3:.16+.11*s3);
+ float wb=(.016+.02*s4)*shr;
  float bulb=(ct>1.5&&ct<2.5)||s5>.8?.9+1.1*s5:0.;
  float n=1.+floor(s0*2.999);
  if(MODE>.5)n=1.+floor(SP.w*2.999);
