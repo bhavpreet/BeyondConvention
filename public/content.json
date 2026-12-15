@@ -17,7 +17,7 @@
   },
 
   "signup": {
-    "title": "Hear first when dates, venue and speakers are announced.",
+    "title": "Hear first when dates, venue, speakers and tickets are announced.",
     "label": "Email address",
     "placeholder": "you@example.com",
     "cta": "Keep me posted",
