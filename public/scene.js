@@ -10,9 +10,9 @@
 //      you read, and is a full jungle again at the footer. Scrolling down
 //      fades old clumps and sprouts new ones (scrolling up changes nothing).
 //      The hero and the footer are "alive" (sway, glow, slow self-renewal);
-//      in between it only redraws when something changes. The cursor walks
-//      through it near the screen edges (?pan=follow|look to try others);
-//      on touch it drifts, and a sideways swipe on the hero/footer walks.
+//      in between it only redraws when something changes. It drifts
+//      sideways very slowly on its own (?pan=follow|look to try cursor-driven
+//      cameras), and a sideways swipe on the hero/footer walks on touch.
 //      By day, past the hero, it sits under an even veil so text reads.
 //   3. Pillar specimens: one mushroom per pillar card, rendered once to an
 //      offscreen context and copied into each card's 2D canvas.
@@ -448,24 +448,26 @@ void main(){
     // no automatic sideways drift; the camera answers the cursor.
     //   follow: cursor position = where you stand (left edge ↔ right edge)
     //   look:   you stay put and turn your head toward the cursor
-    //   walk:   cursor near an edge walks you that way; centre = stand still
-    // Touch screens have no cursor, so they drift slowly instead.
+    //   walk:   (default) a very slow ambient drift; the cursor only turns
+    //           the view a touch
+    // Touch screens drift the same way, plus the glide from a swipe.
     const k = 1 - Math.pow(0.03, dt / 1000);
     let cxT = S.cx, ywT = 0;
     if (!S.ptr.on && S.touch) {
-      // Slow drift on the hero, plus the glide left over from a swipe.
+      // A very slow ambient drift (it must never pull the eye from the copy),
+      // plus the glide left over from a swipe.
       if (!S.drag) S.fv *= Math.pow(0.08, dt / 1000);
-      cxT = S.cx + (alive && !S.drag ? (0.05 + S.fv) * dt / 1000 : 0);
+      cxT = S.cx + (alive && !S.drag ? (0.012 + S.fv) * dt / 1000 : 0);
     }
     else if (S.pan === "look") { cxT = S.mx * 0.25; ywT = S.mx * 0.5; }
     else if (S.pan === "walk") {
-      // Gentle stroll: nothing in the middle 70% of the screen, then a speed
-      // that builds softly toward the edge (squared), capped at a slow 0.3/s,
-      // and eased in and out so it never lurches.
-      const e = Math.max(0, Math.abs(S.mx) - 0.35) / 0.65;
-      const vT = Math.sign(S.mx) * e * e * 0.3;
+      // The same very slow ambient drift as on touch screens, eased in and
+      // out. The cursor no longer walks the forest (the copy and the sign-up
+      // form reach the screen edges, so any edge zone caught people using
+      // them); it only turns the view a touch.
+      const vT = alive ? 0.012 : 0;
       S.vx += (vT - S.vx) * (1 - Math.pow(0.15, dt / 1000));
-      cxT = S.cx + S.vx * dt / 1000; ywT = S.mx * 0.08;
+      cxT = S.cx + S.vx * dt / 1000; ywT = S.mx * 0.04;
     } else { cxT = S.mx * 1.8; ywT = S.mx * 0.06; }
     const prevCx = S.cx, prevYw = S.yw;
     S.cx += (cxT - S.cx) * (S.pan === "walk" || S.touch ? 1 : k);
