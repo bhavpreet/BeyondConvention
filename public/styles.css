@@ -54,7 +54,7 @@
   --blur:        blur(18px) saturate(1.2);
   /* Readability layer over the forest: sharp at the top, blurred and washed
      toward the bottom where the copy sits. */
-  --soften-blur: 3.5px;
+  --soften-blur: 5px;
   --soften-from: 35%;         /* where the blur/wash starts (from the top) */
   --soften-to:   95%;         /* where it reaches full strength */
   --soften-wash: rgba(247, 244, 238, 0.14);
