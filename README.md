@@ -92,10 +92,8 @@ locally, writing to your local KV).
 wrangler deploy
 ```
 
-This publishes to the Beyond Conference Cloudflare account (its `*.workers.dev`
-subdomain). `wrangler deploy --env original` publishes the same site to the
-original account instead; each account has its own waitlist KV namespace
-(see `wrangler.jsonc`).
+This publishes to the Beyond Conference Cloudflare account at
+https://beconv.beyond-convention.workers.dev (see `wrangler.jsonc`).
 
 ## Waitlist backend
 
