@@ -310,12 +310,19 @@ void main(){
   // on different mushrooms at different stages of life. Kept small (< 10) so
   // the shader's fract() stays precise on phones with medium-precision floats.
   const PG0 = Math.random() * 10;
+  // ...and from a random spot along the forest, so the grass and the lie of
+  // the land differ too.
+  const CX0 = (Math.random() - 0.5) * 40;
+  // Forest density at its fullest (hero / top of the page). 1.15 = every
+  // clump present; ~0.92 leaves roughly one in six patches without a mushroom
+  // (and thins the grass a little), so the forest breathes.
+  const FULL = 0.92;
 
   const S = {
     tier: "none", night: 0, day: 1,
     nt: 0, bias: 0, pulse: 0, scale: 0.6, lq: 0, lqT: 0, down: 0, lastSC: -1, lastHero: 0,
     // page-long forest. dn density, cx camera x, yw camera yaw.
-    dn: 1.15, cx: 0, yw: 0, idle: 0, pg: PG0, pgT: PG0, gd: 0, st: 12, vx: 0, fv: 0, drag: null,
+    dn: FULL, cx: CX0, yw: 0, idle: 0, pg: PG0, pgT: PG0, gd: 0, st: 12, vx: 0, fv: 0, drag: null,
     pan: (new URLSearchParams(location.search).get("pan") || "walk"),
     mx: 0, my: 0, ptr: { on: false, nx: 0, ny: 0 },
     meas: { n: 0, sum: 0 }, raf: 0, last: 0, lastBg: 0,
@@ -437,8 +444,8 @@ void main(){
     const room = DH - CH;
     const prog = room < CH * 0.5 ? 0 : Math.min(1, Math.max(0, SCc / room));
     if (S.dnT === undefined || dSC > 0) {
-      const thin = 1.15 - 0.95 * (prog < 0.75 ? Math.pow(prog / 0.75, 0.8) : 1);
-      S.dnT = Math.max(thin, 1.15 * Math.min(1, Math.max(0, (prog - 0.88) / 0.12)));
+      const thin = FULL - (FULL - 0.2) * (prog < 0.75 ? Math.pow(prog / 0.75, 0.8) : 1);
+      S.dnT = Math.max(thin, FULL * Math.min(1, Math.max(0, (prog - 0.88) / 0.12)));
       if (S.dnT0 === undefined) { S.dnT0 = 1; S.dn = S.dnT; }
     }
     if (dSC > 0) S.pgT += dSC / 3200; // one full replace per ~3200px scrolled
@@ -468,7 +475,7 @@ void main(){
       if (!S.drag) S.fv *= Math.pow(0.08, dt / 1000);
       cxT = S.cx + (alive && !S.drag ? (0.012 + S.fv) * dt / 1000 : 0);
     }
-    else if (S.pan === "look") { cxT = S.mx * 0.25; ywT = S.mx * 0.5; }
+    else if (S.pan === "look") { cxT = CX0 + S.mx * 0.25; ywT = S.mx * 0.5; }
     else if (S.pan === "walk") {
       // Gentle stroll: nothing in the middle 70% of the screen, then a speed
       // that builds softly toward the edge (squared), capped at a slow 0.3/s,
@@ -477,7 +484,7 @@ void main(){
       const vT = Math.sign(S.mx) * e * e * 0.3;
       S.vx += (vT - S.vx) * (1 - Math.pow(0.15, dt / 1000));
       cxT = S.cx + S.vx * dt / 1000; ywT = S.mx * 0.08;
-    } else { cxT = S.mx * 1.8; ywT = S.mx * 0.06; }
+    } else { cxT = CX0 + S.mx * 1.8; ywT = S.mx * 0.06; }
     const prevCx = S.cx, prevYw = S.yw;
     S.cx += (cxT - S.cx) * (S.pan === "walk" || S.touch ? 1 : k);
     S.yw += (ywT - S.yw) * k;
