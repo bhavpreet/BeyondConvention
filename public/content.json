@@ -21,7 +21,7 @@
     "label": "Email address",
     "placeholder": "you@example.com",
     "cta": "Keep me posted",
-    "note": "Occasional updates about the convention only. No spam.",
+    "note": "You’ll join our newsletter: occasional updates about the convention only. No spam.",
     "invalid": "Please enter a valid email address.",
     "success": "Thank you. You’re on the list, and we’ll be in touch with news.",
     "error": "Something went wrong. Please email hello@psycon2027.in"
