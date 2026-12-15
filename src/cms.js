@@ -59,16 +59,23 @@ async function notionPublishedRows(env) {
 }
 
 // Fetch Notion and store the overrides. Throws (and stores nothing) on failure,
-// so a bad sync never replaces the last good copy.
+// so a bad sync never replaces the last good copy. Writes only when the text
+// changed: KV's free plan allows 1,000 writes a day, shared with sign-ups.
 export async function syncFromNotion(env) {
   const rows = await notionPublishedRows(env);
   const overrides = {};
-  for (const { key, text } of rows) overrides[key] = text;
-  await env.WAITLIST.put(
-    KV_KEY,
-    JSON.stringify({ at: new Date().toISOString(), overrides })
-  );
-  return { rows: rows.length, keys: Object.keys(overrides) };
+  for (const { key, text } of [...rows].sort((a, b) => a.key.localeCompare(b.key))) {
+    overrides[key] = text;
+  }
+  const stored = await env.WAITLIST.get(KV_KEY, "json").catch(() => null);
+  const changed = !stored || JSON.stringify(stored.overrides) !== JSON.stringify(overrides);
+  if (changed) {
+    await env.WAITLIST.put(
+      KV_KEY,
+      JSON.stringify({ at: new Date().toISOString(), overrides })
+    );
+  }
+  return { rows: rows.length, changed, keys: Object.keys(overrides) };
 }
 
 // --- Applying overrides ----------------------------------------------------
@@ -98,20 +105,33 @@ export function applyOverrides(content, overrides) {
 }
 
 // GET /content.json: the bundled file plus the latest published Notion text.
+// If KV can't be read (e.g. the free plan's daily read limit), or anything
+// else goes wrong, serve the repo's content.json rather than an error.
 export async function serveContent(request, env) {
-  const stored = await env.WAITLIST.get(KV_KEY, "json");
+  let stored = null;
+  try {
+    stored = await env.WAITLIST.get(KV_KEY, "json");
+  } catch (err) {
+    console.error("cms: KV read failed, serving repo text:", err);
+  }
   if (!stored || !stored.overrides || !Object.keys(stored.overrides).length) {
     return env.ASSETS.fetch(request);
   }
   const base = await env.ASSETS.fetch(new URL("/content.json", request.url));
   if (!base.ok) return base;
-  const content = applyOverrides(await base.json(), stored.overrides);
+  let content;
+  try {
+    content = applyOverrides(await base.clone().json(), stored.overrides);
+  } catch (err) {
+    console.error("cms: applying Notion text failed, serving repo text:", err);
+    return base;
+  }
   return new Response(JSON.stringify(content), {
     headers: {
       "content-type": "application/json; charset=utf-8",
       // Short cache so Notion edits show up within a minute of a sync.
       "cache-control": "public, max-age=60",
-      "x-content-synced-at": stored.at || "",
+      "x-content-updated-at": stored.at || "",
     },
   });
 }
