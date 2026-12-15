@@ -22,29 +22,5 @@
     "invalid": "Please enter a valid email address.",
     "success": "Thank you. You’re on the list, and we’ll be in touch with news.",
     "error": "Something went wrong. Please email hello@psycon2027.in"
-  },
-
-  "marquee": [
-    "Psychedelic science",
-    "Harm reduction",
-    "Consciousness & yoga",
-    "AI & wellbeing",
-    "Law, policy & ethics",
-    "Keynotes",
-    "Workshops",
-    "Film",
-    "Music"
-  ],
-
-  "socials": [
-    { "label": "Instagram", "url": "#" },
-    { "label": "X / Twitter", "url": "#" },
-    { "label": "LinkedIn", "url": "#" },
-    { "label": "YouTube", "url": "#" }
-  ],
-
-  "footer": {
-    "line": "An evidence-based forum on psychedelic science, harm reduction and the future of consciousness. Strictly educational and cultural.",
-    "contact": "hello@psycon2027.in"
   }
 }

@@ -401,8 +401,10 @@ void main(){
     // down, cursor walk, sprouting), at lower resolution and at most ~30fps.
     // Phones get the same behaviour as desktop.
     const heroOn = !hr || hr.bottom > 0;
-    // The bottom of the page (footer on screen) is alive like the hero.
-    const fr = (S.footEl || (S.footEl = document.querySelector("footer"))).getBoundingClientRect();
+    // The bottom of the page (footer on screen) is alive like the hero. The
+    // landing page has no footer: treat it as far below the screen.
+    const foot = S.footEl || (S.footEl = document.querySelector("footer"));
+    const fr = foot ? foot.getBoundingClientRect() : { top: 1e5 };
     const footOn = fr.top < CH;
     const alive = heroOn || footOn;
 

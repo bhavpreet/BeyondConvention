@@ -20,7 +20,7 @@ public/
   styles.css        # design tokens (:root) + component styles + responsive rules
   main.js           # renders content.json into the page + the email sign-up
   scene.js          # WebGL: living background and mushroom forest
-  content.json      # editable copy: hero, sign-up form, topics, socials, footer
+  content.json      # editable copy: hero + sign-up form
   theme.json        # optional design-token overrides (re-theme without CSS)
 src/index.js        # Worker: serves assets + POST /api/waitlist (KV)
 wrangler.jsonc      # deployment config (KV namespace, assets binding)
@@ -40,7 +40,7 @@ Concrete rules:
 - **Test at these widths:** 320px, 375px (iPhone SE/13/15), 390px, 414px, 768px,
   and 1024px. On each, confirm `document.documentElement.scrollWidth <=
   document.documentElement.clientWidth`.
-- **Display type must scale down.** The hero title and footer logo use
+- **Display type must scale down.** The hero title and nav logo use
   `clamp()` / responsive `font-size` so big uppercase headings never overflow.
   Keep an eye on the longest strings ("THE ANCIENT.", "BEYOND CONVENTION’27").
 - **Touch targets >= ~44px.** The theme toggle, the email field and the sign-up
@@ -70,6 +70,20 @@ JSON.stringify({
 });
 ```
 
+## Pre-launch landing page
+
+Until dates and venue are fixed, the site is a single landing screen (hero +
+email sign-up). The full website (programme, speakers, tickets, venue, FAQ,
+footer) is kept at the git tag `full-site`. To bring it back for launch, start
+a branch from `main` and restore it, then make the launch changes:
+
+```sh
+git checkout full-site -- public src README.md AGENTS.md
+```
+
+Sign-ups collected by the landing page stay in the same `WAITLIST` KV namespace,
+so they carry over.
+
 ## How to edit content (no code required)
 
 All copy lives in `public/content.json`. The page is a single landing screen:
@@ -79,8 +93,6 @@ no dates, venue, tickets or programme until those are fixed.
 | ------------------------------- | ------------------------------------------------ |
 | Hero kicker / title / subtitle | `public/content.json` → `hero`                   |
 | Sign-up form wording           | `public/content.json` → `signup`                 |
-| Topics band                    | `public/content.json` → `marquee`                |
-| Socials / footer / contact     | `public/content.json` → `socials`, `footer`      |
 
 ## How to re-theme
 

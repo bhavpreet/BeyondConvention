@@ -19,12 +19,26 @@ public/
   styles.css        # design tokens (:root) + all component styles
   main.js           # renders content.json into the page + the email sign-up
   scene.js          # WebGL: living background and mushroom forest
-  content.json      # editable copy: hero, sign-up form, topics, socials, footer
+  content.json      # editable copy: hero + sign-up form
   theme.json        # optional design-token overrides (re-theme without CSS)
 src/
   index.js          # Worker: serves assets + /api/waitlist
 wrangler.jsonc      # deployment config (KV namespace, assets binding)
 ```
+
+## Pre-launch landing page
+
+Until dates and venue are fixed, the site is a single landing screen (hero +
+email sign-up). The full website (programme, speakers, tickets, venue, FAQ,
+footer) is kept at the git tag `full-site`. To bring it back for launch, start
+a branch from `main` and restore it, then make the launch changes:
+
+```sh
+git checkout full-site -- public src README.md AGENTS.md
+```
+
+Sign-ups collected by the landing page stay in the same `WAITLIST` KV namespace,
+so they carry over.
 
 ## How to edit content
 
@@ -35,8 +49,6 @@ edit the site without touching code:
 | ------------------------------ | ------------------------------------------------ |
 | Hero kicker / title / subtitle | `public/content.json` → `hero`                   |
 | Sign-up form wording           | `public/content.json` → `signup`                 |
-| Topics band                    | `public/content.json` → `marquee`                |
-| Socials / footer / contact     | `public/content.json` → `socials`, `footer`      |
 
 ## How to re-theme
 

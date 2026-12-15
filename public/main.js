@@ -47,8 +47,8 @@
 
   function renderPage(c) {
     document.title = `${c.brand.full} — ${c.hero.titleLine1} ${c.hero.titleLine2}`;
-    ["#nav-logo", "#footer-logo"].forEach((s) => text(s, c.brand.short));
-    ["#nav-logo-suffix", "#footer-logo-suffix"].forEach((s) => text(s, c.brand.suffix));
+    text("#nav-logo", c.brand.short);
+    text("#nav-logo-suffix", c.brand.suffix);
 
     text("#hero-kicker", c.hero.kicker);
     text("#hero-line1", c.hero.titleLine1);
@@ -63,19 +63,6 @@
     text("#signup-cta", s.cta);
     text("#signup-note", s.note);
     text("#signup-done", s.success);
-
-    // Every topic and every star is its own flex item, so one gap spaces them all
-    // evenly, including where the loop joins up.
-    const run = c.marquee.map((m) => `<span>${esc(m)}</span><span class="marquee__star">✺</span>`).join("");
-    $("#marquee").innerHTML = run + run; // two copies → seamless loop
-
-    text("#footer-line", c.footer.line);
-    const contact = $("#footer-contact");
-    contact.textContent = c.footer.contact;
-    contact.href = `mailto:${c.footer.contact}`;
-    $("#footer-socials").innerHTML = c.socials
-      .map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`)
-      .join("");
   }
 
   /* ---------- Interactions ---------- */
@@ -109,7 +96,6 @@
       bgCanvas: $("#bg-canvas"),
       heroCanvas: canvas,
       heroEl,
-      dotEl: $("#era-dot"),
       night: document.documentElement.dataset.theme === "night",
       onTier: applyTier,
     });
