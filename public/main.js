@@ -53,7 +53,8 @@
     text("#hero-kicker", c.hero.kicker);
     text("#hero-line1", c.hero.titleLine1);
     text("#hero-line2", c.hero.titleLine2);
-    text("#hero-sub", c.hero.subtitle);
+    // subtitle: a string, or a list of strings for several paragraphs.
+    $("#hero-sub").innerHTML = [].concat(c.hero.subtitle).map((t) => `<p>${esc(t)}</p>`).join("");
     $("#hero-canvas").setAttribute("aria-label", c.hero.artLabel);
 
     const s = c.signup;

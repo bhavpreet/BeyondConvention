@@ -254,6 +254,7 @@ h1, h2, h3, p { margin: 0; }
    the fold on a laptop) and stack on narrower ones. */
 .hero__row { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 56px; }
 .hero__sub { flex: 1 1 380px; max-width: 560px; font-size: clamp(16px, 1.6vw, 20px); font-weight: 500; color: var(--hero-sub); }
+.hero__sub p + p { margin-top: 0.8em; }
 
 /* ============================================================================
    Sign-up (email capture, posts to /api/waitlist)

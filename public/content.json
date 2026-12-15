@@ -9,7 +9,10 @@
     "kicker": "Coming in 2027 · Dates and venue to be announced",
     "titleLine1": "The Ancient.",
     "titleLine2": "The New.",
-    "subtitle": "An evidence-based forum on psychedelic science, harm reduction and the future of consciousness in the age of AI, bringing together medicine, neuroscience, psychology, traditional knowledge, policy and research.",
+    "subtitle": [
+      "An evidence-based forum on psychedelic science, harm reduction and the past and future of consciousness.",
+      "The vision is to bring together the worlds of modern medicine, neuroscience, psychology, traditional knowledge systems, indigenous wisdom, policy and research."
+    ],
     "artLabel": "A generative 3D forest of mushrooms in the style of a botanical atlas"
   },
 
