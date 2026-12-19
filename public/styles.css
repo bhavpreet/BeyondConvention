@@ -314,6 +314,8 @@ h1, h2, h3, p { margin: 0; }
 .consent { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 4px 0; font-size: 14px; line-height: 1.45; color: var(--soft); cursor: pointer; }
 .consent__box { flex: 0 0 auto; width: 22px; height: 22px; margin: 0; accent-color: var(--violet); cursor: pointer; }
 .consent a, .page a { color: var(--kicker); text-decoration: underline; text-underline-offset: 2px; }
+/* Turnstile bot check: fills the form width ("compact" under 300px, see turnstile.js). */
+.turnstile { width: 100%; min-width: 0; }
 .form__msg { font-size: 14px; color: var(--error); }
 .form__msg:empty { display: none; }
 .signup__done { padding: 16px 18px; border-radius: 14px; background: var(--success-bg); color: var(--kicker); font-weight: 700; }
@@ -363,6 +365,8 @@ h1, h2, h3, p { margin: 0; }
   .logo { font-size: 12px; gap: 8px; min-width: 0; }
   .signup { padding: 18px; }
   .signup__btn { flex: 1 1 100%; }
+  /* Borrow some of the card's padding so 375px phones fit the 300px widget. */
+  .turnstile { width: calc(100% + 16px); margin: 0 -8px; }
   .page { padding-top: 36px; }
   .page__card { padding: 18px; }
   .page__btn { align-self: stretch; }

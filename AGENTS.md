@@ -21,6 +21,7 @@ public/
   main.js           # renders content.json into the page + the email sign-up
   scene.js          # WebGL: living background and mushroom forest
   page.js           # renders the privacy and "delete my data" pages
+  turnstile.js      # Cloudflare Turnstile bot check on both forms (public site key)
   privacy.html      # privacy notice (/privacy)
   privacy/delete.html  # unsubscribe / delete my data (/privacy/delete)
   content.json      # editable copy: hero, sign-up, privacy pages, emails

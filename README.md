@@ -20,6 +20,7 @@ public/
   main.js           # renders content.json into the page + the email sign-up
   scene.js          # WebGL: living background and mushroom forest
   page.js           # renders the privacy and "delete my data" pages
+  turnstile.js      # Cloudflare Turnstile bot check on both forms (public site key)
   privacy.html      # privacy notice (/privacy)
   privacy/delete.html  # unsubscribe / delete my data (/privacy/delete)
   content.json      # editable copy: hero, sign-up, privacy pages, emails
@@ -173,6 +174,11 @@ to Resend, so moving provider means rewriting only that file).
   pressing the button deletes the address. The privacy notice is at `/privacy`.
   Both pages' text is in `content.json` (`privacy`, `forget`), as are the
   emails the Worker writes (`emails`).
+- **Bot check:** both forms carry a Cloudflare Turnstile widget
+  (`public/turnstile.js`, which holds the public site key; localhost uses
+  Cloudflare's test key). The Worker checks the token with Cloudflare before
+  a sign-up or a delete link is accepted (`TURNSTILE_SECRET_KEY`; without it
+  the check is skipped).
 - **Retries:** if Resend fails or the free plan's 100 emails a day are used up,
   the sign-up is kept and the 10-minute cron tries again.
 - **Size alert:** once the list reaches `ALERT_AT` (900) subscribers, the cron
@@ -193,7 +199,10 @@ One-time setup:
    `wrangler secret put RESEND_API_KEY`, `wrangler secret put RESEND_WEBHOOK_SECRET`,
    and `wrangler secret put LINK_SECRET` (any long random string; changing it
    breaks unsubscribe links already sent).
-4. Create and publish the welcome template, put its id in
+4. In Cloudflare → Turnstile, add a widget (Managed) for the site's
+   hostnames; put its site key in `public/turnstile.js` and
+   `wrangler secret put TURNSTILE_SECRET_KEY`.
+5. Create and publish the welcome template, put its id in
    `vars.RESEND_WELCOME_TEMPLATE`, and `wrangler deploy`.
 
 Sign-ups made before the Resend keys are set are kept and picked up by the cron

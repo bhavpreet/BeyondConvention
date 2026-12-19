@@ -110,6 +110,7 @@
     const btn = $("#signup-cta");
     const email = $("#signup-email");
     const consent = $("#signup-consent");
+    const bot = window.BCTurnstile ? window.BCTurnstile.mount($("#signup-turnstile"), "signup") : null;
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       msg.textContent = "";
@@ -128,7 +129,7 @@
         const res = await fetch("/api/waitlist", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ email: email.value, consent: consent.checked }),
+          body: JSON.stringify({ email: email.value, consent: consent.checked, turnstile: bot ? bot.token() : "" }),
         });
         const body = await res.json().catch(() => ({}));
         if (res.ok && body.ok) {
@@ -141,6 +142,7 @@
         msg.textContent = c.signup.error;
       } finally {
         btn.disabled = false;
+        if (bot) bot.reset(); // a token works once
       }
     });
   }

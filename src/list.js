@@ -74,9 +74,31 @@ async function readToken(env, token) {
 const unsubscribeUrl = async (env, email) => `${site(env)}/privacy/delete?t=${await makeToken(env, email)}`;
 const oneClickUrl = async (env, email) => `${site(env)}/api/forget?t=${await makeToken(env, email)}`;
 
+// --- Bot check (Cloudflare Turnstile) -----------------------------------------
+// The browser sends the widget's one-time token; we check it with Cloudflare.
+// Without TURNSTILE_SECRET_KEY the check is skipped (e.g. before setup).
+async function humanCheck(request, env, token, action) {
+  if (!env.TURNSTILE_SECRET_KEY) return true;
+  if (!token || typeof token !== "string" || token.length > 2048) return false;
+  const form = new FormData();
+  form.append("secret", env.TURNSTILE_SECRET_KEY);
+  form.append("response", token);
+  const ip = request.headers.get("cf-connecting-ip");
+  if (ip) form.append("remoteip", ip);
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+    const out = await res.json();
+    // The action ties a token to the form it was made for.
+    return out.success === true && (!out.action || out.action === action);
+  } catch (err) {
+    console.error("turnstile: siteverify failed:", err);
+    return false;
+  }
+}
+
 // --- Sign-up -----------------------------------------------------------------
 
-// POST /api/waitlist  { email, consent: true }
+// POST /api/waitlist  { email, consent: true, turnstile }
 export async function handleSignup(request, env, ctx) {
   const data = await readBody(request);
   if (!data) return json({ ok: false, error: "Invalid request body." }, 400);
@@ -88,6 +110,9 @@ export async function handleSignup(request, env, ctx) {
   const content = await getContent(env);
   if (data.consent !== true) {
     return json({ ok: false, error: content.signup.consentRequired }, 400);
+  }
+  if (!(await humanCheck(request, env, data.turnstile, "signup"))) {
+    return json({ ok: false, error: content.signup.botCheck }, 403);
   }
 
   const key = `wl:${email}`;
@@ -152,7 +177,7 @@ export async function handleForget(request, env) {
   return json({ ok: true });
 }
 
-// POST /api/delete-request  { email }
+// POST /api/delete-request  { email, turnstile }
 // Emails a 24-hour link that deletes the address. Answers the same whether or
 // not the address is on the list, so nobody can test who signed up.
 export async function handleDeleteRequest(request, env) {
@@ -160,6 +185,9 @@ export async function handleDeleteRequest(request, env) {
   const email = String(data?.email || "").trim().toLowerCase();
   if (!EMAIL_RE.test(email) || email.length > 254) {
     return json({ ok: false, error: "Please enter a valid email address." }, 400);
+  }
+  if (!(await humanCheck(request, env, data.turnstile, "delete"))) {
+    return json({ ok: false, error: (await getContent(env)).signup.botCheck }, 403);
   }
   const known = await env.WAITLIST.get(`wl:${email}`);
   // At most one link per address every 10 minutes, so this can't flood an inbox.

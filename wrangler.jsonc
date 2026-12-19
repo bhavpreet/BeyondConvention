@@ -35,6 +35,8 @@
   //   wrangler secret put RESEND_API_KEY          Resend API key (full access)
   //   wrangler secret put RESEND_WEBHOOK_SECRET   signing secret of the Resend webhook
   //   wrangler secret put LINK_SECRET             any long random string (signs unsubscribe/delete links)
+  //   wrangler secret put TURNSTILE_SECRET_KEY    Turnstile widget secret (bot check on the forms;
+  //                                               its public site key is in public/turnstile.js)
   // RESEND_WELCOME_TEMPLATE: id or alias of the published welcome template in
   // Resend; leave empty to add people to the list without a welcome email.
   "vars": {

@@ -51,6 +51,7 @@
         <input class="signup__input" id="f-email" type="email" name="email" required autocomplete="email" inputmode="email">
         <button type="submit" class="btn btn--accent signup__btn" id="f-cta"></button>
       </div>
+      <div class="turnstile" id="f-turnstile"></div>
     </form>
 
     <p class="form__msg" id="f-msg" role="status"></p>
@@ -58,6 +59,8 @@
     <p class="page__links"><a href="/privacy" id="f-privacy">Privacy notice</a> · <a href="/" id="f-back"></a></p>
   </main>
 
+  <script src="/turnstile.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
   <script src="/page.js" defer></script>
 </body>
 </html>

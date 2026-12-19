@@ -26,7 +26,8 @@
     "error": "Something went wrong. Please try again, or write to team@thebeyondconvention.com",
     "consent": "I’m 18 or older and agree to receive emails from Beyond Convention about the event. Unsubscribing at any time deletes my email from your records.",
     "privacyLink": "Privacy notice",
-    "consentRequired": "Please tick the box to agree to receive our emails."
+    "consentRequired": "Please tick the box to agree to receive our emails.",
+    "botCheck": "Please complete the security check and try again."
   },
 
   "privacy": {

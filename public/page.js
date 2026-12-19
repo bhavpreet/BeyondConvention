@@ -106,6 +106,7 @@
       showRequest();
     }
 
+    const bot = window.BCTurnstile ? window.BCTurnstile.mount($("#f-turnstile"), "delete") : null;
     $("#f-request").addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = $("#f-email");
@@ -118,7 +119,7 @@
       const btn = $("#f-cta");
       btn.disabled = true;
       try {
-        const r = await post("/api/delete-request", { email: email.value });
+        const r = await post("/api/delete-request", { email: email.value, turnstile: bot ? bot.token() : "" });
         if (r.ok && r.body.ok) {
           $("#f-request").hidden = true;
           done(f.sent);
@@ -129,6 +130,7 @@
         msg.textContent = f.error;
       } finally {
         btn.disabled = false;
+        if (bot) bot.reset(); // a token works once
       }
     });
   }
