@@ -99,6 +99,10 @@
               <input class="signup__input" id="signup-email" type="email" name="email" required autocomplete="email" inputmode="email">
               <button type="submit" class="btn btn--accent signup__btn" id="signup-cta"></button>
             </div>
+            <label class="consent" for="signup-consent">
+              <input class="consent__box" id="signup-consent" type="checkbox" name="consent" required>
+              <span><span id="signup-consent-text"></span> <a href="/privacy" id="signup-privacy"></a></span>
+            </label>
             <p class="form__msg" id="form-msg" role="status"></p>
           </div>
           <p class="signup__done" id="signup-done" role="status" hidden></p>

@@ -62,6 +62,8 @@
     text("#signup-label", s.label);
     $("#signup-email").placeholder = s.placeholder;
     text("#signup-cta", s.cta);
+    text("#signup-consent-text", s.consent);
+    text("#signup-privacy", s.privacyLink);
     text("#signup-done", s.success);
   }
 
@@ -107,6 +109,7 @@
     const msg = $("#form-msg");
     const btn = $("#signup-cta");
     const email = $("#signup-email");
+    const consent = $("#signup-consent");
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       msg.textContent = "";
@@ -115,12 +118,17 @@
         email.focus();
         return;
       }
+      if (!consent.checked) {
+        msg.textContent = c.signup.consentRequired;
+        consent.focus();
+        return;
+      }
       btn.disabled = true;
       try {
         const res = await fetch("/api/waitlist", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ email: email.value }),
+          body: JSON.stringify({ email: email.value, consent: consent.checked }),
         });
         const body = await res.json().catch(() => ({}));
         if (res.ok && body.ok) {

@@ -7,8 +7,8 @@ Workers** (deployed with `wrangler`).
 ## Stack
 
 - **Static site** — plain HTML/CSS/JS, no build step.
-- **Cloudflare Workers** — serves static assets from `public/` plus one dynamic
-  endpoint (`POST /api/waitlist`) backed by KV.
+- **Cloudflare Workers** — serves static assets from `public/` plus the mailing
+  list endpoints (KV + Resend) and the Notion text sync.
 - **Design tokens** — every colour, font and shape is a CSS custom property.
 
 ## Project layout
@@ -19,14 +19,19 @@ public/
   styles.css        # design tokens (:root) + all component styles
   main.js           # renders content.json into the page + the email sign-up
   scene.js          # WebGL: living background and mushroom forest
-  content.json      # editable copy: hero + sign-up form
+  page.js           # renders the privacy and "delete my data" pages
+  privacy.html      # privacy notice (/privacy)
+  privacy/delete.html  # unsubscribe / delete my data (/privacy/delete)
+  content.json      # editable copy: hero, sign-up, privacy pages, emails
   theme.json        # optional design-token overrides (re-theme without CSS)
 src/
-  index.js          # Worker: serves assets + /api/waitlist
+  index.js          # Worker: routes requests, runs the cron
+  list.js           # mailing list: sign-up, unsubscribe, delete my data
+  mail.js           # every call to Resend (email provider)
   cms.js            # Notion CMS: sync published text, serve /content.json
 scripts/
   notion-setup.mjs  # creates/tops up the Notion table from content.json
-wrangler.jsonc      # deployment config (KV, assets, Notion vars, cron)
+wrangler.jsonc      # deployment config (KV, assets, Notion + mail vars, cron)
 ```
 
 ## Pre-launch landing page
@@ -146,9 +151,51 @@ wrangler deploy
 This publishes to the Beyond Conference Cloudflare account at
 https://beconv.beyond-convention.workers.dev (see `wrangler.jsonc`).
 
-## Waitlist backend
+## Mailing list (Resend)
 
-The landing page's email sign-up posts JSON `{ email }` to `POST /api/waitlist`.
-The Worker validates the email and stores `{ email, at }` in the `WAITLIST` KV
-namespace under the key `wl:<email>` (one entry per address; signing up again
-refreshes the timestamp).
+Sign-ups go to a mailing list in [Resend](https://resend.com), which also sends
+the emails. Code: `src/list.js` (the list logic) and `src/mail.js` (every call
+to Resend, so moving provider means rewriting only that file).
+
+- **Sign-up:** the form posts `{ email, consent: true }` to `POST /api/waitlist`.
+  The consent box (unticked by default) is required. The Worker stores
+  `{ email, at, consent: { text, at } }` under `wl:<email>` in the `WAITLIST`
+  KV namespace (the exact consent wording is our proof of consent), then adds
+  the person to Resend and sends the welcome email.
+- **Welcome email:** a Resend template the team edits in the Resend dashboard
+  (drafts are safe; only the published version is sent). Its id or alias goes
+  in `wrangler.jsonc` → `vars.RESEND_WELCOME_TEMPLATE`. The template must link
+  to `{{{UNSUBSCRIBE_URL}}}`, the person's own unsubscribe link.
+- **Unsubscribe deletes.** Whichever way someone unsubscribes (the link in the
+  welcome email, one-click in their mail app, or Resend's own page from a
+  newsletter, reported by webhook), they are deleted from Resend and from KV.
+- **Delete my data:** `/privacy/delete` emails a 24-hour link; opening it and
+  pressing the button deletes the address. The privacy notice is at `/privacy`.
+  Both pages' text is in `content.json` (`privacy`, `forget`), as are the
+  emails the Worker writes (`emails`).
+- **Retries:** if Resend fails or the free plan's 100 emails a day are used up,
+  the sign-up is kept and the 10-minute cron tries again.
+- **Size alert:** once the list reaches `ALERT_AT` (900) subscribers, the cron
+  emails `ALERT_EMAIL` once (the free plan covers 1,000 newsletter contacts).
+
+Endpoints: `POST /api/waitlist`, `POST /api/delete-request` `{ email }`,
+`POST /api/forget` `{ t }` (or `?t=` for one-click), `POST /api/resend/webhook`.
+
+One-time setup:
+
+1. In Resend, add and verify the domain `thebeyondconvention.com` (add the DNS
+   records it shows in Cloudflare, not proxied), and create an API key with
+   full access.
+2. Create a webhook to `https://thebeyondconvention.com/api/resend/webhook`
+   with the `contact.updated` and `contact.deleted` events, and copy its
+   signing secret.
+3. Give the Worker the secrets (never commit them):
+   `wrangler secret put RESEND_API_KEY`, `wrangler secret put RESEND_WEBHOOK_SECRET`,
+   and `wrangler secret put LINK_SECRET` (any long random string; changing it
+   breaks unsubscribe links already sent).
+4. Create and publish the welcome template, put its id in
+   `vars.RESEND_WELCOME_TEMPLATE`, and `wrangler deploy`.
+
+Sign-ups made before the Resend keys are set are kept and picked up by the cron
+once they are. Entries from before the consent box (no consent recorded) are
+left alone and are not added to Resend.

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy notice — Beyond Convention</title>
+<meta name="robots" content="index, follow">
+<script>
+  try { var t = localStorage.getItem("psycon-theme"); if (t === "night" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M3 13a10 10 0 0 1 20 0z' fill='%237A5CFF'/%3E%3Ccircle cx='9' cy='9.5' r='1.6' fill='%23F7F4EE'/%3E%3Ccircle cx='15.5' cy='7.5' r='1.2' fill='%23F7F4EE'/%3E%3Cpath d='M11 13h4l1 10h-6z' fill='%23C6F135'/%3E%3C/svg%3E">
+</head>
+<body class="page-body" data-page="privacy">
+
+  <header class="nav glass">
+    <nav class="nav__bar" aria-label="Main">
+      <a class="logo" href="/">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 13a10 10 0 0 1 20 0z" fill="var(--violet)"></path><circle cx="9" cy="9.5" r="1.6" fill="var(--bg-light)"></circle><circle cx="15.5" cy="7.5" r="1.2" fill="var(--bg-light)"></circle><path d="M11 13h4l1 10h-6z" fill="var(--accent)"></path></svg>
+        <span class="logo__text"><span data-brand>BEYOND CONVENTION</span><span class="logo__suffix" data-brand-suffix></span></span>
+      </a>
+      <div class="nav__actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to night mode">
+          <span class="theme-toggle__icon">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          </span>
+          <span class="theme-toggle__word" data-theme-word>Night</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container page">
+    <h1 class="page__title" id="p-title"></h1>
+    <p class="page__meta" id="p-updated"></p>
+    <p class="page__lead" id="p-intro"></p>
+    <div id="p-sections"></div>
+    <p class="page__links"><a href="/privacy/delete" id="p-delete"></a> · <a href="/" id="p-back"></a></p>
+  </main>
+
+  <script src="/page.js" defer></script>
+</body>
+</html>

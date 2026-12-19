@@ -23,6 +23,84 @@
     "cta": "Keep me posted",
     "invalid": "Please enter a valid email address.",
     "success": "Thank you. You’re on the list, and we’ll be in touch with news.",
-    "error": "Something went wrong. Please email hello@psycon2027.in"
+    "error": "Something went wrong. Please try again, or write to team@thebeyondconvention.com",
+    "consent": "I’m 18 or older and agree to receive emails from Beyond Convention about the event. Unsubscribing at any time deletes my email from your records.",
+    "privacyLink": "Privacy notice",
+    "consentRequired": "Please tick the box to agree to receive our emails."
+  },
+
+  "privacy": {
+    "title": "Privacy notice",
+    "updated": "Last updated: December 2026",
+    "intro": "Beyond Convention (“we”) runs this website and the Beyond Convention mailing list. This notice explains what personal data we collect, why, and how you can withdraw your consent or have your data deleted, as required by India’s Digital Personal Data Protection Act, 2023.",
+    "sections": [
+      {
+        "heading": "What we collect",
+        "body": [
+          "When you join the mailing list we collect your email address, the date and time you signed up, and the wording of the consent you gave. We collect nothing else, and this website sets no tracking or advertising cookies."
+        ]
+      },
+      {
+        "heading": "Why we use it",
+        "body": [
+          "We use your email address only to send you news about Beyond Convention: dates, venue, speakers, tickets and our newsletter. We will not sell it or share it for anyone else’s marketing."
+        ]
+      },
+      {
+        "heading": "Who processes it for us",
+        "body": [
+          "Cloudflare hosts this website and stores the mailing list. Resend sends our emails. Both act on our instructions only, and may process data outside India."
+        ]
+      },
+      {
+        "heading": "How long we keep it",
+        "body": [
+          "We keep your email address until you unsubscribe or ask us to delete it. Unsubscribing deletes your email address from our records and from Resend, usually within minutes."
+        ]
+      },
+      {
+        "heading": "Your rights",
+        "body": [
+          "You can withdraw your consent at any time with the unsubscribe link in any of our emails. You can also ask us to delete your data on the delete page linked below, or ask to see or correct the data we hold by writing to us.",
+          "If you are not satisfied with our answer, you can complain to the Data Protection Board of India."
+        ]
+      },
+      {
+        "heading": "Children",
+        "body": [
+          "The mailing list is for adults only. Please do not sign up if you are under 18."
+        ]
+      },
+      {
+        "heading": "Contact",
+        "body": [
+          "For any question or complaint about your data, write to team@thebeyondconvention.com. We aim to reply within 7 days."
+        ]
+      }
+    ],
+    "deleteLink": "Delete my data",
+    "back": "Back to the home page"
+  },
+
+  "forget": {
+    "title": "Delete my data",
+    "intro": "Enter the email address you signed up with. We’ll send it a link; opening the link deletes your email address from our mailing list and our records.",
+    "label": "Email address",
+    "placeholder": "you@example.com",
+    "cta": "Email me the link",
+    "sent": "If that address is on our list, a link is on its way. It works for 24 hours. Check your spam folder if it doesn’t arrive.",
+    "confirmTitle": "Unsubscribe and delete your data",
+    "confirmText": "This removes your email address from the Beyond Convention mailing list and deletes it from our records. You won’t get any more emails from us.",
+    "confirmCta": "Unsubscribe and delete",
+    "done": "Done. Your email address has been deleted and you won’t hear from us again. You’re welcome back any time.",
+    "invalidLink": "This link has expired or isn’t valid. You can ask for a new one below.",
+    "error": "Something went wrong. Please try again, or write to team@thebeyondconvention.com"
+  },
+
+  "emails": {
+    "deleteSubject": "Your link to delete your Beyond Convention data",
+    "deleteBody": "Someone (hopefully you) asked to delete this email address from the Beyond Convention mailing list.\n\nTo delete it, open this link within {hours} hours:\n{link}\n\nIf you didn’t ask for this, ignore this email and nothing will change.\n\nBeyond Convention",
+    "alertSubject": "Mailing list: {count} subscribers",
+    "alertBody": "The Beyond Convention mailing list now has {count} subscribers.\n\nResend’s free plan covers newsletters to 1,000 contacts. Before the list passes that, decide whether to move to a paid plan ($40/month for up to 5,000 contacts) or to another provider.\n\nThis is the only reminder the website will send at this size."
   }
 }

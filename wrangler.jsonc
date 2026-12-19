@@ -30,11 +30,25 @@
   //   wrangler secret put NOTION_TOKEN
   //   wrangler secret put CMS_REFRESH_KEY
   // Leave NOTION_DATABASE_ID empty to serve public/content.json unchanged.
+  //
+  // Mailing list (src/list.js, src/mail.js). Secrets:
+  //   wrangler secret put RESEND_API_KEY          Resend API key (full access)
+  //   wrangler secret put RESEND_WEBHOOK_SECRET   signing secret of the Resend webhook
+  //   wrangler secret put LINK_SECRET             any long random string (signs unsubscribe/delete links)
+  // RESEND_WELCOME_TEMPLATE: id or alias of the published welcome template in
+  // Resend; leave empty to add people to the list without a welcome email.
   "vars": {
-    "NOTION_DATABASE_ID": "4374bad3bb7e80e498cad882c559dd19"
+    "NOTION_DATABASE_ID": "4374bad3bb7e80e498cad882c559dd19",
+    "SITE_URL": "https://thebeyondconvention.com",
+    "MAIL_FROM": "Beyond Convention <no-reply@thebeyondconvention.com>",
+    "RESEND_WELCOME_TEMPLATE": "",
+    // Email this address once the list reaches ALERT_AT subscribers (Resend's
+    // free plan covers 1,000 newsletter contacts).
+    "ALERT_EMAIL": "team@thebeyondconvention.com",
+    "ALERT_AT": "900"
   },
 
-  // Pull published text from Notion every 10 minutes.
+  // Every 10 minutes: pull published text from Notion, retry pending sign-ups.
   "triggers": {
     "crons": ["*/10 * * * *"]
   },

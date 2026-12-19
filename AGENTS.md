@@ -20,12 +20,17 @@ public/
   styles.css        # design tokens (:root) + component styles + responsive rules
   main.js           # renders content.json into the page + the email sign-up
   scene.js          # WebGL: living background and mushroom forest
-  content.json      # editable copy: hero + sign-up form
+  page.js           # renders the privacy and "delete my data" pages
+  privacy.html      # privacy notice (/privacy)
+  privacy/delete.html  # unsubscribe / delete my data (/privacy/delete)
+  content.json      # editable copy: hero, sign-up, privacy pages, emails
   theme.json        # optional design-token overrides (re-theme without CSS)
-src/index.js        # Worker: serves assets + POST /api/waitlist (KV)
+src/index.js        # Worker: routes requests, runs the cron
+src/list.js         # mailing list: sign-up with consent, unsubscribe, delete my data
+src/mail.js         # every call to Resend (email provider)
 src/cms.js          # Notion CMS: cron sync of published text, serves /content.json
 scripts/notion-setup.mjs  # creates/tops up the Notion table from content.json
-wrangler.jsonc      # deployment config (KV, assets, Notion vars, cron)
+wrangler.jsonc      # deployment config (KV, assets, Notion + mail vars, cron)
 ```
 
 ## ⚠️ Mobile-friendliness is a HARD requirement
@@ -45,8 +50,8 @@ Concrete rules:
 - **Display type must scale down.** The hero title and nav logo use
   `clamp()` / responsive `font-size` so big uppercase headings never overflow.
   Keep an eye on the longest strings ("THE ANCIENT.", "BEYOND CONVENTION’27").
-- **Touch targets >= ~44px.** The theme toggle, the email field and the sign-up
-  button must be comfortably tappable.
+- **Touch targets >= ~44px.** The theme toggle, the email field, the consent
+  checkbox (its whole label) and the buttons must be comfortably tappable.
 - **Responsive breakpoints** (defined at the bottom of `styles.css`). Most
   grids are fluid (`auto-fit` / `flex-wrap`), so they reflow on their own:
   - `760px`  — phone: compact nav (icon-only theme toggle), opaque unblurred glass.
@@ -135,6 +140,12 @@ When new text is added to `content.json` (e.g. when the full site comes back),
 add the missing rows without touching existing ones:
 `NOTION_TOKEN=<secret> node scripts/notion-setup.mjs --database <table link or id>`
 
+## Mailing list
+
+Sign-ups go to Resend with a required consent box; a welcome email is sent at
+once; unsubscribing (any route) or `/privacy/delete` deletes the person from
+Resend and KV. Details and setup: README → "Mailing list (Resend)".
+
 ## How to re-theme
 
 Two ways (see README for the token table):
@@ -167,6 +178,9 @@ wrangler deploy     # deploy to the Beyond Conference account (beconv.beyond-con
   `scripts/notion-setup.mjs --database …` to give editors rows for them.
 - Keep the design **token-driven** — no magic colour/font values outside the
   `:root` block (or `theme.json`).
-- The sign-up endpoint is `POST /api/waitlist` (JSON `{ email }`); it validates
-  the email and stores `{ email, at }` under `wl:<email>` in the `WAITLIST` KV
-  namespace.
+- The sign-up endpoint is `POST /api/waitlist` (JSON `{ email, consent: true }`).
+  See README → "Mailing list (Resend)" for the whole flow and its setup.
+- **DPDP (India's data protection law):** collect only the email and the
+  consent record; unsubscribing must delete the person everywhere (Resend and
+  KV); never email anyone without a recorded consent. Keep every Resend call in
+  `src/mail.js`.

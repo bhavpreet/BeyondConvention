@@ -136,6 +136,20 @@ export async function serveContent(request, env) {
   });
 }
 
+// The site's text as the page sees it (repo content.json + Notion overrides),
+// for emails the Worker writes. Falls back to the repo text on any KV error.
+export async function getContent(env) {
+  const base = await env.ASSETS.fetch(new Request("https://assets.local/content.json"));
+  const content = await base.json();
+  try {
+    const stored = await env.WAITLIST.get(KV_KEY, "json");
+    if (stored && stored.overrides) return applyOverrides(content, stored.overrides);
+  } catch (err) {
+    console.error("cms: KV read failed, using repo text:", err);
+  }
+  return content;
+}
+
 // GET /api/cms/refresh?key=<CMS_REFRESH_KEY>: sync now instead of waiting
 // for the next cron run.
 export async function handleRefresh(request, env) {
