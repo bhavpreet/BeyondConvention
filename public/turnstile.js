@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  const SITE_KEY = "TURNSTILE_SITE_KEY_HERE";
+  const SITE_KEY = "0x4AAAAAAG3SYsLOzjsP8zmD";
   const TEST_KEY = "1x00000000000000000000AA";
   const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   const sitekey = local ? TEST_KEY : SITE_KEY;
