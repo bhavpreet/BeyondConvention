@@ -130,8 +130,9 @@ Brand rules that the styles follow (the guide has the full list):
 - **Imagery:** never mushrooms, plants, pills or "trippy" visuals; no gradients
   or neon. Graphic elements come from the eye: the bindu, lids, ripples and the
   point sequence (used in the loader).
-- **Footer:** the full brand disclaimer, word for word, on every page
-  (`content.json` → `footer.disclaimer`).
+- **Footer:** the short website disclaimer from the guide's website sample
+  (p.29) on every page (`content.json` → `footer.disclaimer`); the full
+  disclaimer (p.36) is the last section of the privacy notice.
 - **Sign-up:** 18+ confirmation and email consent are separate, unticked boxes.
 
 A few useful tokens:

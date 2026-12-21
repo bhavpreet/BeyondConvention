@@ -167,8 +167,8 @@ and `--font-body` (Inter). Theme values live in `:root` and
 Brand rules to keep (from the guide): no mushrooms, plants, pills or trippy
 visuals anywhere (the old WebGL mushroom forest was removed for this reason);
 no gradients or neon; Indigo only for the bindu plus one small highlight; Red
-only for legal warnings; the logo never on a Lilac ground; the full disclaimer
-in every page footer.
+only for legal warnings; the logo never on a Lilac ground; a disclaimer in
+every page footer (short version; the full one is on /privacy).
 
 ## Commands
 

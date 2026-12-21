@@ -78,6 +78,12 @@
         "body": [
           "For any question or complaint about your data, write to team@thebeyondconvention.com. We aim to reply within 7 days."
         ]
+      },
+      {
+        "heading": "Disclaimer",
+        "body": [
+          "Beyond Convention Delhi 2027 is an educational, scientific and policy forum, conducted in compliance with Indian law. We do not produce, possess, supply, sell, distribute, promote or encourage the use of any narcotic drug or psychotropic substance prohibited under the Narcotic Drugs and Psychotropic Substances Act, 1985, and we do not help anyone obtain such a substance, in India or abroad. Any reference to psilocybin or another controlled substance is made solely for education, research and policy discussion, and is not an endorsement of its use. Nothing shared at or by Beyond Convention, including by speakers, facilitators, sponsors or contributors, is medical, therapeutic or legal advice, and their views are their own. Prohibited substances are strictly not allowed at the event or at any Beyond Convention activity. Anyone in breach will be removed and, where required, reported to the authorities."
+        ]
       }
     ],
     "deleteLink": "Delete my data",
@@ -107,7 +113,7 @@
   },
 
   "footer": {
-    "disclaimer": "Beyond Convention Delhi 2027 is an educational, scientific and policy forum, conducted in compliance with Indian law. We do not produce, possess, supply, sell, distribute, promote or encourage the use of any narcotic drug or psychotropic substance prohibited under the Narcotic Drugs and Psychotropic Substances Act, 1985, and we do not help anyone obtain such a substance, in India or abroad. Any reference to psilocybin or another controlled substance is made solely for education, research and policy discussion, and is not an endorsement of its use. Nothing shared at or by Beyond Convention, including by speakers, facilitators, sponsors or contributors, is medical, therapeutic or legal advice, and their views are their own. Prohibited substances are strictly not allowed at the event or at any Beyond Convention activity. Anyone in breach will be removed and, where required, reported to the authorities.",
+    "disclaimer": "Education only. Beyond does not encourage the use of psychedelics. Nothing here is medical or legal advice.",
     "privacy": "Privacy notice",
     "delete": "Delete my data"
   }
