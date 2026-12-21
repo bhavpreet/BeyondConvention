@@ -126,11 +126,10 @@ Brand rules that the styles follow (the guide has the full list):
 - **Red is for legal warnings only**, so form errors are Ink.
 - **Logo:** the third eye (Ink lids, Lilac eye, Indigo bindu); the wordmark is
   BEYOND with the eye as its O. Never on a Lilac ground, never recoloured,
-  tilted, outlined or animated into a wink. On the Lilac hero block it sits on
-  a White disc. Favicon: the eye on Pastel Green.
+  tilted, outlined or animated into a wink. Favicon: the eye on Pastel Green.
 - **Imagery:** never mushrooms, plants, pills or "trippy" visuals; no gradients
   or neon. Graphic elements come from the eye: the bindu, lids, ripples and the
-  point sequence (used in the loader and the hero block).
+  point sequence (used in the loader).
 - **Footer:** the full brand disclaimer, word for word, on every page
   (`content.json` → `footer.disclaimer`).
 - **Sign-up:** 18+ confirmation and email consent are separate, unticked boxes.

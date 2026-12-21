@@ -56,7 +56,7 @@ Concrete rules:
   checkbox (its whole label) and the buttons must be comfortably tappable.
 - **Responsive breakpoints** (defined at the bottom of `styles.css`). Most
   grids are fluid (`auto-fit` / `flex-wrap`), so they reflow on their own:
-  - `860px`  — the hero stacks: copy, the eye block, then the sign-up.
+  - `860px`  — the hero stacks: copy, then the sign-up.
   - `760px`  — phone: compact nav (icon-only theme toggle).
   - `520px`  — small phone: sign-up button drops under the email field,
     smaller display type, tighter padding.

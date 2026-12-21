@@ -205,15 +205,15 @@ h1, h2, h3, p { margin: 0; }
 .btn:disabled { opacity: 0.6; transform: none; cursor: default; }
 
 /* ============================================================================
-   Hero: copy + sign-up on the left, the eye on a Lilac block on the right
+   Hero: copy on the left, the sign-up callout on the right
    ========================================================================== */
 .hero { padding: 28px 0 56px; }
 .hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  grid-template-areas: "copy art" "signup art";
-  gap: 28px 40px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-areas: "copy signup";
+  gap: 28px 48px;
+  align-items: end;
 }
 .hero__copy { grid-area: copy; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding-top: 18px; }
 .hero__title {
@@ -230,29 +230,6 @@ h1, h2, h3, p { margin: 0; }
 .hero__sub { max-width: 600px; font-size: clamp(16px, 1.5vw, 19px); color: var(--text); }
 .hero__sub p + p { margin-top: 0.8em; }
 
-.hero__art {
-  grid-area: art;
-  align-self: stretch;
-  min-height: 420px;
-  border-radius: var(--radius-lg);
-  background: var(--lilac);
-  display: grid;
-  place-items: center;
-  padding: 40px;
-  position: relative;
-  overflow: hidden;
-}
-/* The logo never sits straight on Lilac (its Lilac eye would disappear), so on
-   the Lilac block it sits on a White disc, the approved "on White" colourway,
-   in both themes. */
-.hero__disc { width: min(82%, 380px); aspect-ratio: 1; border-radius: 50%; background: var(--white); display: grid; place-items: center; }
-.hero__art .eye { width: 64%; height: auto; }
-.hero__art .eye__lid { fill: var(--ink); }
-/* Point sequence (brand graphic element): a quiet row of points in the corner. */
-.points { position: absolute; left: 28px; bottom: 26px; display: flex; gap: 10px; }
-.points i { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
-.points i:nth-child(2) { opacity: 0.55; }
-.points i:nth-child(3) { opacity: 0.25; }
 
 /* ============================================================================
    Sign-up (email capture, posts to /api/waitlist) — a Pastel Green callout
@@ -349,13 +326,9 @@ h1, h2, h3, p { margin: 0; }
    ========================================================================== */
 @media (max-width: 860px) {
   .hero { padding-top: 12px; }
-  .hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "art" "signup"; gap: 22px; }
+  .hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "signup"; gap: 26px; }
   .hero__copy { padding-top: 8px; }
   .hero__title { font-size: clamp(30px, 10.4vw, 80px); }
-  .hero__art { min-height: 0; padding: 28px 24px; }
-  .hero__disc { width: min(60%, 260px); }
-  .points { left: 20px; bottom: 18px; }
-  .points i { width: 10px; height: 10px; }
 }
 
 @media (max-width: 760px) {

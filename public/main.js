@@ -52,7 +52,6 @@
     text("#hero-line2", c.hero.titleLine2);
     // subtitle: a string, or a list of strings for several paragraphs.
     $("#hero-sub").innerHTML = [].concat(c.hero.subtitle).map((t) => `<p>${esc(t)}</p>`).join("");
-    $("#hero-art").setAttribute("aria-label", c.hero.artLabel);
 
     const s = c.signup;
     text("#signup-title", s.title);
