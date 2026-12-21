@@ -8,6 +8,7 @@
 <meta property="og:title" content="Beyond Convention Delhi 2027 — The Ancient. The New.">
 <meta property="og:description" content="An evidence-based forum on psychedelic science, harm reduction and the past and future of consciousness.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#FFFFFF">
 <script>
   // Day is the default; apply a saved light/night choice before first paint (no flash).
   try { var t = localStorage.getItem("psycon-theme"); if (t === "night" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
@@ -15,90 +16,90 @@
 <!-- Loader: inline so it paints with the very first bytes, before styles.css. main.js adds
      .is-ready once the page is built; a timeout clears it anyway if something fails. -->
 <style>
-  .loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #0B0A10; transition: opacity .6s ease, visibility 0s linear .6s; }
-  :root:not([data-theme="night"]) .loader { background: #F7F4EE; }
+  .loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #FFFFFF; transition: opacity .5s ease, visibility 0s linear .5s; }
+  [data-theme="night"] .loader { background: #1C1824; }
   .is-ready .loader { opacity: 0; visibility: hidden; }
   .loader__mark { display: grid; justify-items: center; gap: 18px; }
-  .loader svg { width: 72px; height: 72px; overflow: visible; }
-  .loader__cap { transform-origin: 13px 13px; animation: loader-breathe 2.4s ease-in-out infinite; filter: drop-shadow(0 0 0 rgba(122,92,255,0)); }
-  .loader__stem { transform-origin: 13px 23px; animation: loader-sprout .9s cubic-bezier(.2,.8,.2,1) both; }
-  .loader__spot { animation: loader-twinkle 2.4s ease-in-out infinite; }
-  .loader__spot:nth-of-type(2) { animation-delay: .6s; }
-  .loader__spores { display: flex; gap: 7px; }
-  .loader__spores i { width: 5px; height: 5px; border-radius: 50%; background: #C6F135; opacity: .25; animation: loader-spore 1.2s ease-in-out infinite; }
-  :root:not([data-theme="night"]) .loader__spores i { background: #7A5CFF; }
-  .loader__spores i:nth-child(2) { animation-delay: .2s; } .loader__spores i:nth-child(3) { animation-delay: .4s; }
-  @keyframes loader-sprout { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-  @keyframes loader-breathe { 0%,100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 2px rgba(122,92,255,.25)); } 50% { transform: translateY(-1px) scale(1.06); filter: drop-shadow(0 0 7px rgba(122,92,255,.75)); } }
-  @keyframes loader-twinkle { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
-  @keyframes loader-spore { 0%,100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
+  .loader svg { width: 88px; height: auto; }
+  .loader .eye__lid { fill: #1C1824; } [data-theme="night"] .loader .eye__lid { fill: #FFFFFF; }
+  .loader .eye__white { fill: #F0D4FB; } .loader .eye__bindu { fill: #4353E0; }
+  .loader__points { display: flex; gap: 8px; }
+  .loader__points i { width: 7px; height: 7px; border-radius: 50%; background: #1C1824; opacity: .2; animation: loader-point 1.2s ease-in-out infinite; }
+  [data-theme="night"] .loader__points i { background: #FFFFFF; }
+  .loader__points i:nth-child(2) { animation-delay: .2s; } .loader__points i:nth-child(3) { animation-delay: .4s; }
+  .loader__points i:nth-child(4) { background: #4353E0 !important; animation-delay: .6s; }
+  @keyframes loader-point { 0%,100% { opacity: .2; } 50% { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .loader *, .loader { animation: none !important; transition: none !important; } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <!-- Start the copy and colour files with the page, not after main.js runs. -->
 <link rel="preload" href="/content.json" as="fetch" crossorigin>
 <link rel="preload" href="/theme.json" as="fetch" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M3 13a10 10 0 0 1 20 0z' fill='%237A5CFF'/%3E%3Ccircle cx='9' cy='9.5' r='1.6' fill='%23F7F4EE'/%3E%3Ccircle cx='15.5' cy='7.5' r='1.2' fill='%23F7F4EE'/%3E%3Cpath d='M11 13h4l1 10h-6z' fill='%23C6F135'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D4F5C8'/%3E%3Cpath d='M5 32C17 18 47 18 59 32C47 46 17 46 5 32Z' fill='%231C1824'/%3E%3Cpath d='M14 32C23 24 41 24 50 32C41 40 23 40 14 32Z' fill='%23F0D4FB'/%3E%3Ccircle cx='32' cy='32' r='6.5' fill='%234353E0'/%3E%3C/svg%3E">
 </head>
 <body>
 
-  <!-- Loader (see the inline <style> in <head>) -->
+  <!-- Loader (see the inline <style> in <head>): the eye and the point sequence. -->
   <div class="loader" id="loader" role="status" aria-label="Loading Beyond Convention Delhi 2027">
     <div class="loader__mark">
-      <svg viewBox="0 0 26 26" aria-hidden="true">
-        <path class="loader__stem" d="M11 13h4l1 10h-6z" fill="#C6F135"></path>
-        <g class="loader__cap"><path d="M3 13a10 10 0 0 1 20 0z" fill="#7A5CFF"></path><circle class="loader__spot" cx="9" cy="9.5" r="1.6" fill="#F7F4EE"></circle><circle class="loader__spot" cx="15.5" cy="7.5" r="1.2" fill="#F7F4EE"></circle></g>
-      </svg>
-      <div class="loader__spores" aria-hidden="true"><i></i><i></i><i></i></div>
+      <svg class="eye" viewBox="0 0 100 50" aria-hidden="true"><path class="eye__lid" d="M2 25C22 1 78 1 98 25C78 49 22 49 2 25Z"/><path class="eye__white" d="M17 25C33 11 67 11 83 25C67 39 33 39 17 25Z"/><circle class="eye__bindu" cx="50" cy="25" r="9"/></svg>
+      <div class="loader__points" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
   </div>
   <script>setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 8000);</script>
 
-  <!-- Living background: a WebGL wash that drifts from ancient (warm) to new (lime/violet) as you scroll. -->
-  <div class="bg" aria-hidden="true"><canvas id="bg-canvas"></canvas><canvas class="bg__forest" id="hero-canvas" hidden></canvas></div>
-  <!-- Readability: blur + page-colour wash that fade in toward the bottom, behind the copy. -->
-  <div class="soften" aria-hidden="true"></div>
-
-  <!-- Header: logo + day/night toggle -->
-  <header class="nav glass" id="site-nav">
-    <nav class="nav__bar" aria-label="Main">
-      <a class="logo" href="#top">
-        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 13a10 10 0 0 1 20 0z" fill="var(--violet)"></path><circle cx="9" cy="9.5" r="1.6" fill="var(--bg-light)"></circle><circle cx="15.5" cy="7.5" r="1.2" fill="var(--bg-light)"></circle><path d="M11 13h4l1 10h-6z" fill="var(--accent)"></path></svg>
-        <span class="logo__text"><span id="nav-logo">BEYOND CONVENTION</span><span class="logo__suffix" id="nav-logo-suffix"></span></span>
-      </a>
-      <div class="nav__actions">
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to day mode">
-          <span class="theme-toggle__icon">
-            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
-            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
-          </span>
-          <span class="theme-toggle__word" data-theme-word>Day</span>
-        </button>
-      </div>
-    </nav>
+  <header class="nav">
+    <div class="container">
+      <nav class="nav__bar" aria-label="Main">
+        <a class="wordmark" href="/" aria-label="Beyond, home"><span aria-hidden="true">BEY</span><svg class="eye" viewBox="0 0 100 50" aria-hidden="true"><path class="eye__lid" d="M2 25C22 1 78 1 98 25C78 49 22 49 2 25Z"/><path class="eye__white" d="M17 25C33 11 67 11 83 25C67 39 33 39 17 25Z"/><circle class="eye__bindu" cx="50" cy="25" r="9"/></svg><span aria-hidden="true">ND</span></a>
+        <div class="nav__actions">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to night mode">
+            <span class="theme-toggle__icon">
+              <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+              <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+            </span>
+            <span class="theme-toggle__word" data-theme-word>Night</span>
+          </button>
+        </div>
+      </nav>
+    </div>
   </header>
 
   <main>
 
     <!-- Hero + sign-up -->
     <section class="hero" id="top">
-      <div class="hero__veil" aria-hidden="true"></div>
-      <div class="container hero__inner">
-        <p class="kicker" id="hero-kicker"></p>
-        <h1 class="hero__title"><span id="hero-line1"></span><br><span class="hero__title-2" id="hero-line2"></span></h1>
-        <div class="hero__row">
-        <div class="hero__sub" id="hero-sub"></div>
-        <form class="signup glass" id="signup" novalidate>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="tag" id="hero-kicker"></p>
+          <h1 class="hero__title"><span id="hero-line1"></span><br><span id="hero-line2"></span></h1>
+          <div class="hero__bar" aria-hidden="true"></div>
+          <div class="hero__sub" id="hero-sub"></div>
+        </div>
+
+        <!-- The third eye on a Lilac block (brand: Lilac for hero blocks). -->
+        <div class="hero__art" id="hero-art" role="img">
+          <div class="hero__disc"><svg class="eye" viewBox="0 0 100 50" aria-hidden="true"><path class="eye__lid" d="M2 25C22 1 78 1 98 25C78 49 22 49 2 25Z"/><path class="eye__white" d="M17 25C33 11 67 11 83 25C67 39 33 39 17 25Z"/><circle class="eye__bindu" cx="50" cy="25" r="9"/></svg></div>
+          <div class="points" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+
+        <form class="signup" id="signup" novalidate>
           <p class="signup__title" id="signup-title"></p>
           <div class="signup__fields" id="signup-fields">
             <div class="signup__row">
               <label class="sr-only" for="signup-email" id="signup-label"></label>
               <input class="signup__input" id="signup-email" type="email" name="email" required autocomplete="email" inputmode="email">
-              <button type="submit" class="btn btn--accent signup__btn" id="signup-cta"></button>
+              <button type="submit" class="btn signup__btn" id="signup-cta"></button>
             </div>
+            <!-- Two separate, unticked boxes (brand guide: ask for 18+ confirmation;
+                 keep consent boxes separate and unticked). -->
+            <label class="consent" for="signup-adult">
+              <input class="consent__box" id="signup-adult" type="checkbox" name="adult" required>
+              <span id="signup-adult-text"></span>
+            </label>
             <label class="consent" for="signup-consent">
               <input class="consent__box" id="signup-consent" type="checkbox" name="consent" required>
               <span><span id="signup-consent-text"></span> <a href="/privacy" id="signup-privacy"></a></span>
@@ -108,15 +109,23 @@
           </div>
           <p class="signup__done" id="signup-done" role="status" hidden></p>
         </form>
-        </div>
       </div>
     </section>
 
   </main>
 
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__card">
+        <a class="wordmark" href="/" aria-label="Beyond, home"><span aria-hidden="true">BEY</span><svg class="eye" viewBox="0 0 100 50" aria-hidden="true"><path class="eye__lid" d="M2 25C22 1 78 1 98 25C78 49 22 49 2 25Z"/><path class="eye__white" d="M17 25C33 11 67 11 83 25C67 39 33 39 17 25Z"/><circle class="eye__bindu" cx="50" cy="25" r="9"/></svg><span aria-hidden="true">ND</span></a>
+        <p class="footer__disclaimer" data-footer-disclaimer></p>
+        <p class="footer__links"><a href="/privacy" data-footer-privacy></a> · <a href="/privacy/delete" data-footer-delete></a></p>
+      </div>
+    </div>
+  </footer>
+
   <script src="/turnstile.js"></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
-  <script src="/scene.js" defer></script>
   <script src="/main.js" defer></script>
 </body>
 </html>

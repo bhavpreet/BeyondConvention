@@ -13,7 +13,7 @@
       "An evidence-based forum on psychedelic science, harm reduction and the past and future of consciousness.",
       "The vision is to bring together the worlds of modern medicine, neuroscience, psychology, traditional knowledge systems, indigenous wisdom, policy and research."
     ],
-    "artLabel": "A generative 3D forest of mushrooms in the style of a botanical atlas"
+    "artLabel": "The Beyond logo: the third eye, open"
   },
 
   "signup": {
@@ -24,8 +24,10 @@
     "invalid": "Please enter a valid email address.",
     "success": "Thank you. You’re on the list, and we’ll be in touch with news.",
     "error": "Something went wrong. Please try again, or write to team@thebeyondconvention.com",
-    "consent": "I’m 18 or older and agree to receive emails from Beyond Convention about the event. Unsubscribing at any time deletes my email from your records.",
+    "adult": "I’m 18 or older.",
+    "consent": "I agree to receive emails from Beyond Convention about the event. Unsubscribing at any time deletes my email from your records.",
     "privacyLink": "Privacy notice",
+    "adultRequired": "Please confirm you’re 18 or older.",
     "consentRequired": "Please tick the box to agree to receive our emails.",
     "botCheck": "Please complete the security check and try again."
   },
@@ -103,5 +105,11 @@
     "deleteBody": "Someone (hopefully you) asked to delete this email address from the Beyond Convention mailing list.\n\nTo delete it, open this link within {hours} hours:\n{link}\n\nIf you didn’t ask for this, ignore this email and nothing will change.\n\nBeyond Convention",
     "alertSubject": "Mailing list: {count} subscribers",
     "alertBody": "The Beyond Convention mailing list now has {count} subscribers.\n\nResend’s free plan covers newsletters to 1,000 contacts. Before the list passes that, decide whether to move to a paid plan ($40/month for up to 5,000 contacts) or to another provider.\n\nThis is the only reminder the website will send at this size."
+  },
+
+  "footer": {
+    "disclaimer": "Beyond Convention Delhi 2027 is an educational, scientific and policy forum, conducted in compliance with Indian law. We do not produce, possess, supply, sell, distribute, promote or encourage the use of any narcotic drug or psychotropic substance prohibited under the Narcotic Drugs and Psychotropic Substances Act, 1985, and we do not help anyone obtain such a substance, in India or abroad. Any reference to psilocybin or another controlled substance is made solely for education, research and policy discussion, and is not an endorsement of its use. Nothing shared at or by Beyond Convention, including by speakers, facilitators, sponsors or contributors, is medical, therapeutic or legal advice, and their views are their own. Prohibited substances are strictly not allowed at the event or at any Beyond Convention activity. Anyone in breach will be removed and, where required, reported to the authorities.",
+    "privacy": "Privacy notice",
+    "delete": "Delete my data"
   }
 }

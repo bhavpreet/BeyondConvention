@@ -6,7 +6,8 @@ Guidance for AI agents (and humans) working in this repository.
 
 Landing page for **Beyond Convention Delhi 2027** — an evidence-based forum on
 psychedelic science, harm reduction and the future of consciousness in the age
-of AI. Modelled on the editorial style of tryp.de.
+of AI. Styled to the Beyond Brand Guidelines (v0.3): see README → "How to re-theme"
+for the brand rules the styles follow.
 
 - **Stack:** plain HTML/CSS/JS static site + a thin Cloudflare Worker.
 - **Host:** Cloudflare Workers, deployed with `wrangler`.
@@ -19,7 +20,6 @@ public/
   index.html        # page shell / template
   styles.css        # design tokens (:root) + component styles + responsive rules
   main.js           # renders content.json into the page + the email sign-up
-  scene.js          # WebGL: living background and mushroom forest
   page.js           # renders the privacy and "delete my data" pages
   turnstile.js      # Cloudflare Turnstile bot check on both forms (public site key)
   privacy.html      # privacy notice (/privacy)
@@ -50,12 +50,14 @@ Concrete rules:
   document.documentElement.clientWidth`.
 - **Display type must scale down.** The hero title and nav logo use
   `clamp()` / responsive `font-size` so big uppercase headings never overflow.
-  Keep an eye on the longest strings ("THE ANCIENT.", "BEYOND CONVENTION’27").
+  Keep an eye on the longest strings ("THE ANCIENT." in Gasoek One, the
+  BEYOND wordmark in the nav).
 - **Touch targets >= ~44px.** The theme toggle, the email field, the consent
   checkbox (its whole label) and the buttons must be comfortably tappable.
 - **Responsive breakpoints** (defined at the bottom of `styles.css`). Most
   grids are fluid (`auto-fit` / `flex-wrap`), so they reflow on their own:
-  - `760px`  — phone: compact nav (icon-only theme toggle), opaque unblurred glass.
+  - `860px`  — the hero stacks: copy, the eye block, then the sign-up.
+  - `760px`  — phone: compact nav (icon-only theme toggle).
   - `520px`  — small phone: sign-up button drops under the email field,
     smaller display type, tighter padding.
 - **Viewport meta tag** must remain present in `index.html` (`width=device-width,
@@ -143,7 +145,7 @@ add the missing rows without touching existing ones:
 
 ## Mailing list
 
-Sign-ups go to Resend with a required consent box; a welcome email is sent at
+Sign-ups go to Resend with two required boxes (18+ and email consent); a welcome email is sent at
 once; unsubscribing (any route) or `/privacy/delete` deletes the person from
 Resend and KV. Details and setup: README → "Mailing list (Resend)".
 
@@ -156,13 +158,17 @@ Two ways (see README for the token table):
 2. **Quick palette experiments.** Edit `public/theme.json`; values there override
    the CSS defaults at runtime. Delete the file (or any key) to fall back to CSS.
 
-Key tokens: `--bg`, `--ink`, `--kicker`, `--accent`, `--violet`,
-`--font-display`, `--font-body`. Light values live in `:root`, night values in
-`:root[data-theme="night"]` — set both when adding a theme colour. In
-`theme.json`, top-level keys override light and a `"night"` object overrides night.
+Key tokens: brand `--white`, `--lilac`, `--green`, `--butter`, `--ink`,
+`--indigo`; theme `--bg`, `--surface`, `--text`, `--muted`, `--nav-bg`,
+`--btn-bg`, `--logo-ink`; fonts `--font-display` (Gasoek One, headings only)
+and `--font-body` (Inter). Theme values live in `:root` and
+`:root[data-theme="night"]`; brand pastels are the same in both.
 
-The WebGL scene (`public/scene.js`) is the one place colours live outside the
-tokens: they are in its GLSL shaders.
+Brand rules to keep (from the guide): no mushrooms, plants, pills or trippy
+visuals anywhere (the old WebGL mushroom forest was removed for this reason);
+no gradients or neon; Indigo only for the bindu plus one small highlight; Red
+only for legal warnings; the logo never on a Lilac ground; the full disclaimer
+in every page footer.
 
 ## Commands
 
@@ -179,7 +185,7 @@ wrangler deploy     # deploy to the Beyond Conference account (beconv.beyond-con
   `scripts/notion-setup.mjs --database …` to give editors rows for them.
 - Keep the design **token-driven** — no magic colour/font values outside the
   `:root` block (or `theme.json`).
-- The sign-up endpoint is `POST /api/waitlist` (JSON `{ email, consent: true }`).
+- The sign-up endpoint is `POST /api/waitlist` (JSON `{ email, adult: true, consent: true }`).
   See README → "Mailing list (Resend)" for the whole flow and its setup.
 - **DPDP (India's data protection law):** collect only the email and the
   consent record; unsubscribing must delete the person everywhere (Resend and

@@ -139,8 +139,9 @@
     initTheme();
     try {
       const c = await (await fetch("/content.json")).json();
-      text("[data-brand]", c.brand.short);
-      text("[data-brand-suffix]", c.brand.suffix);
+      text("[data-footer-disclaimer]", c.footer.disclaimer);
+      text("[data-footer-privacy]", c.footer.privacy);
+      text("[data-footer-delete]", c.footer.delete);
       const page = document.body.dataset.page;
       if (page === "privacy") renderPrivacy(c);
       if (page === "forget") renderForget(c);

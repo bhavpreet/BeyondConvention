@@ -1,8 +1,9 @@
 # Beyond Convention Delhi 2027 — Website
 
-Single-page landing site for **Beyond Convention Delhi 2027**, modelled on the editorial
-style of [tryp.de](https://tryp.de). Built as a static site on **Cloudflare
-Workers** (deployed with `wrangler`).
+Single-page landing site for **Beyond Convention Delhi 2027**, styled to the
+**Beyond Brand Guidelines (v0.3, December 2026)**: soft pastels, Ink, one indigo
+point, Gasoek One headings and Inter text, and the third-eye logo. Built as a
+static site on **Cloudflare Workers** (deployed with `wrangler`).
 
 ## Stack
 
@@ -18,7 +19,6 @@ public/
   index.html        # page shell / template
   styles.css        # design tokens (:root) + all component styles
   main.js           # renders content.json into the page + the email sign-up
-  scene.js          # WebGL: living background and mushroom forest
   page.js           # renders the privacy and "delete my data" pages
   turnstile.js      # Cloudflare Turnstile bot check on both forms (public site key)
   privacy.html      # privacy notice (/privacy)
@@ -115,24 +115,38 @@ The site has a **light / night** theme toggle in the nav; day (light) is the def
 the `:root[data-theme="night"]` block right below `:root`. The visitor's choice
 is remembered in `localStorage`.
 
-The WebGL background and mushroom forest (`scene.js`) have their own shader
-palette. The forest sits fixed behind the whole page: alive on the hero and at
-the footer, thinning in between, changing (fade out / sprout) as you scroll
-down, and veiled by day past the hero so text reads. When WebGL is unavailable
-the page falls back to the CSS `--bgfall` gradient, and low-power devices /
-reduced-motion users get a still forest.
+Brand rules that the styles follow (the guide has the full list):
+
+- **Colour use:** mostly White, Lilac and Pastel Green; Ink carries the words;
+  Butter and Ajna Indigo are small and rare. Indigo is the logo's bindu plus at
+  most one small highlight per layout (the bar under the heading).
+- **Night mode** swaps only the base colours (page Ink `#1C1824`, cards
+  `#2A2533`, text `#F4F1F6`, muted `#A9A2B3`, buttons Lilac). Pastels stay,
+  always with Ink text.
+- **Red is for legal warnings only**, so form errors are Ink.
+- **Logo:** the third eye (Ink lids, Lilac eye, Indigo bindu); the wordmark is
+  BEYOND with the eye as its O. Never on a Lilac ground, never recoloured,
+  tilted, outlined or animated into a wink. On the Lilac hero block it sits on
+  a White disc. Favicon: the eye on Pastel Green.
+- **Imagery:** never mushrooms, plants, pills or "trippy" visuals; no gradients
+  or neon. Graphic elements come from the eye: the bindu, lids, ripples and the
+  point sequence (used in the loader and the hero block).
+- **Footer:** the full brand disclaimer, word for word, on every page
+  (`content.json` → `footer.disclaimer`).
+- **Sign-up:** 18+ confirmation and email consent are separate, unticked boxes.
 
 A few useful tokens:
 
-| Token         | Default   | Purpose                     |
-| ------------- | --------- | --------------------------- |
-| `--bg`        | `#F7F4EE` | page background (light; night is `#0B0A10`) |
-| `--ink`       | `#16131F` | primary text                |
-| `--kicker`    | `#5236C9` | eyebrow labels, links       |
-| `--accent`    | `#C6F135` | acid-lime primary accent    |
-| `--violet`    | `#7A5CFF` | electric-violet secondary   |
-| `--font-display` | Archivo | headings / display type   |
-| `--font-body` | Inter     | body text                   |
+| Token            | Value      | Purpose                                  |
+| ---------------- | ---------- | ---------------------------------------- |
+| `--lilac`        | `#F0D4FB`  | panels and hero blocks                   |
+| `--green`        | `#D4F5C8`  | text boxes, callouts, menu bar (light)   |
+| `--butter`       | `#FFF1A8`  | tags and highlights                      |
+| `--ink`          | `#1C1824`  | text and the eye                         |
+| `--indigo`       | `#4353E0`  | the bindu (+ one highlight)              |
+| `--bg` / `--surface` / `--text` / `--muted` | | theme colours (light and night) |
+| `--font-display` | Gasoek One | page headings, caps only                 |
+| `--font-body`    | Inter      | everything else                          |
 
 ## Run locally
 
@@ -158,8 +172,9 @@ Sign-ups go to a mailing list in [Resend](https://resend.com), which also sends
 the emails. Code: `src/list.js` (the list logic) and `src/mail.js` (every call
 to Resend, so moving provider means rewriting only that file).
 
-- **Sign-up:** the form posts `{ email, consent: true }` to `POST /api/waitlist`.
-  The consent box (unticked by default) is required. The Worker stores
+- **Sign-up:** the form posts `{ email, adult: true, consent: true }` to
+  `POST /api/waitlist`. Both boxes (18+ and email consent, separate and
+  unticked by default) are required. The Worker stores
   `{ email, at, consent: { text, at } }` under `wl:<email>` in the `WAITLIST`
   KV namespace (the exact consent wording is our proof of consent), then adds
   the person to Resend and sends the welcome email.

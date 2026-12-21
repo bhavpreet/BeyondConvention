@@ -1,47 +1,50 @@
 /* ============================================================================
-   BEYOND CONVENTION 2027 — Design system
+   BEYOND — Design system (Beyond Brand Guidelines v0.3, December 2026)
    ----------------------------------------------------------------------------
    HOW TO RE-THEME
    ---------------
    Everything visual is driven by the CSS custom properties in the :root block
-   below (the "design tokens"). The site has two themes: light (the :root
-   defaults, and the default on <html>) and night ([data-theme="night"]; toggled
-   from the nav). Change
-   colours, fonts, radii or spacing here and the whole site updates. For quick
-   palette experiments without touching CSS, override tokens in theme.json.
+   below (the "design tokens"). The site has two themes: light (the default)
+   and night ([data-theme="night"], toggled from the nav). Per the brand guide,
+   only the base colours change in night mode; the pastels stay as they are,
+   always with Ink text on them. For quick experiments without touching CSS,
+   override tokens in theme.json.
 
-   The WebGL background/hero (scene.js) carries its own shader palette; the
-   CSS fallbacks (--bgfall, --veil) are used when WebGL is unavailable.
+   Brand rules that shape this file (see the guide for the full list):
+     • Use ratio: mostly White, Lilac and Pastel Green; Ink carries the words;
+       Butter and Ajna Indigo are small and rare.
+     • Ajna Indigo is for the bindu in the logo plus at most one small
+       highlight per layout (here: the bar under the hero heading).
+     • Red is for legal warnings only, so form errors are Ink, not red.
+     • Gasoek One (caps) for page headings only; Inter for everything else.
+     • Flat and soft: no gradients, no neon, nothing "trippy".
    ========================================================================== */
 
 :root {
-  /* --- Brand colours (same in both themes) -------------------------------- */
-  --accent:        #C6F135;   /* acid lime — primary accent */
-  --on-accent:     #0B0A10;   /* text on lime / lilac */
-  --violet:        #7A5CFF;   /* electric violet */
-  --bg-light:      #F7F4EE;   /* used inside the logo mark */
+  /* --- Brand palette (same in both themes) ------------------------------- */
+  --white:   #FFFFFF;
+  --lilac:   #F0D4FB;   /* calm and insight: panels and hero blocks */
+  --green:   #D4F5C8;   /* care: text boxes and callouts */
+  --butter:  #FFF1A8;   /* warmth: tags and highlights */
+  --ink:     #1C1824;   /* text and the eye */
+  --indigo:  #4353E0;   /* Ajna Indigo: the bindu only (+ one highlight) */
+  --on-pastel: var(--ink);   /* pastels always carry Ink text */
 
-  /* --- Theme colours: light ----------------------------------------------- */
-  --bg:            #F7F4EE;
-  --ink:           #16131F;
-  --soft:          rgba(22, 19, 31, 0.76);
-  --faint:         rgba(22, 19, 31, 0.62);
-  --line:          rgba(22, 19, 31, 0.12);
-  --line-2:        rgba(22, 19, 31, 0.26);
-  --glass:         rgba(255, 255, 255, 0.52);
-  --glass-strong:  rgba(255, 255, 255, 0.78);
-  --header:        rgba(250, 248, 243, 0.62);
-  --kicker:        #5236C9;   /* eyebrow labels, links */
-  --head-2:        #5236C9;   /* hero second line */
-  --hero-sub:      var(--ink); /* hero subtitle sits on the 3D art: full ink in light */
-  --input:         #FFFFFF;
-  --success-bg:    rgba(122, 92, 255, 0.14);
-  --error:         #B3372C;
-  --veil: linear-gradient(180deg, rgba(247,244,238,0.35) 0%, rgba(247,244,238,0) 35%, rgba(247,244,238,0.06) 60%, rgba(247,244,238,0.34) 100%);
-  --bgfall: linear-gradient(170deg, #FCE3CF, #E6E0FA 45%, #F7F4EE 80%);
+  /* --- Theme colours: light ---------------------------------------------- */
+  --bg:       var(--white);  /* page */
+  --surface:  #F6F4F9;       /* cards (soft) */
+  --text:     var(--ink);
+  --muted:    #625C6C;       /* 6.3 : 1 on White */
+  --line:     rgba(28, 24, 36, 0.12);
+  --line-2:   rgba(28, 24, 36, 0.28);
+  --nav-bg:   var(--green);  /* menu bar: Pastel Green in light, Ink in night */
+  --btn-bg:   var(--ink);    /* buttons: Ink in light, Lilac in night */
+  --btn-text: var(--white);
+  --logo-ink: var(--ink);    /* lids and letters: Ink, White on dark */
+  --input:    var(--white);
 
-  /* --- Typography tokens -------------------------------------------------- */
-  --font-display: "Archivo", -apple-system, "Segoe UI", sans-serif;
+  /* --- Typography ---------------------------------------------------------- */
+  --font-display: "Gasoek One", "Rubik Black", "Arial Black", sans-serif;
   --font-body: "Inter", -apple-system, "Segoe UI", sans-serif;
 
   /* --- Shape / layout ------------------------------------------------------ */
@@ -49,108 +52,134 @@
   --radius:      22px;
   --radius-lg:   28px;
   --radius-pill: 999px;
-  --container:   1320px;
+  --container:   1240px;
   --gutter:      20px;
-  --blur:        blur(18px) saturate(1.2);
-  /* Readability layer over the forest: sharp at the top, blurred and washed
-     toward the bottom where the copy sits. */
-  --soften-blur: 5px;
-  --soften-from: 35%;         /* where the blur/wash starts (from the top) */
-  --soften-to:   95%;         /* where it reaches full strength */
-  --soften-wash: rgba(247, 244, 238, 0.14);
-  /* Soft page-colour glow behind the copy, so it reads without hiding the forest. */
-  --text-halo: 0 0 16px rgba(247, 244, 238, 0.95), 0 0 4px rgba(247, 244, 238, 0.95);
 
   color-scheme: light;
 }
 
-/* --- Theme colours: night ------------------------------------------------- */
+/* --- Theme colours: night (base colours swap, pastels stay) --------------- */
 :root[data-theme="night"] {
-  --bg:            #0B0A10;
-  --ink:           #F5F3EB;
-  --soft:          rgba(245, 243, 235, 0.78);
-  --faint:         rgba(245, 243, 235, 0.64);
-  --line:          rgba(245, 243, 235, 0.13);
-  --line-2:        rgba(245, 243, 235, 0.28);
-  --glass:         rgba(18, 16, 26, 0.55);
-  --glass-strong:  rgba(18, 16, 26, 0.8);
-  --header:        rgba(11, 10, 16, 0.62);
-  --kicker:        #B3A3FF;
-  --head-2:        #C6F135;
-  --hero-sub:      var(--soft);
-  --input:         #0B0A10;
-  --error:         #FF8F8F;
-  --soften-wash: rgba(11, 10, 16, 0.19);
-  --text-halo: 0 0 16px rgba(11, 10, 16, 0.95), 0 0 4px rgba(11, 10, 16, 0.95);
-  --veil: linear-gradient(180deg, rgba(11,10,16,0.32) 0%, rgba(11,10,16,0) 35%, rgba(11,10,16,0.05) 60%, rgba(11,10,16,0.33) 100%);
-  --bgfall: linear-gradient(170deg, #1A1030, #0B0A10 60%);
+  --bg:       var(--ink);
+  --surface:  #2A2533;
+  --text:     #F4F1F6;
+  --muted:    #A9A2B3;
+  --line:     rgba(244, 241, 246, 0.14);
+  --line-2:   rgba(244, 241, 246, 0.3);
+  --nav-bg:   var(--ink);
+  --btn-bg:   var(--lilac);
+  --btn-text: var(--ink);
+  --logo-ink: var(--white);
+  --input:    var(--surface);
 
   color-scheme: dark;
-}
-
-/* Phones / touch: glass is more opaque and unblurred (cheaper, more legible). */
-@media (max-width: 760px), (pointer: coarse) {
-  :root { --glass: rgba(255, 255, 255, 0.8); --header: rgba(250, 248, 243, 0.97); }
-  :root[data-theme="night"] { --glass: rgba(18, 16, 26, 0.84); --header: rgba(11, 10, 16, 0.97); }
 }
 
 /* ============================================================================
    Base / reset
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
   margin: 0;
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.55;
-  color: var(--ink);
+  color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;                      /* never allow horizontal scroll */
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.5s;
+  transition: background-color 0.3s, color 0.3s;
 }
 img, video, canvas, svg { max-width: 100%; }
 img { display: block; }
 a { color: inherit; }
-a:hover { opacity: 0.85; }
+a:hover { opacity: 0.8; }
 button { font: inherit; color: inherit; cursor: pointer; }
 h1, h2, h3, p { margin: 0; }
 [hidden] { display: none !important; }
-::selection { background: var(--accent); color: var(--on-accent); }
-:focus-visible { outline: 2px solid var(--kicker); outline-offset: 2px; }
-
-/* Everything sits above the fixed background */
-.nav, main { position: relative; z-index: 1; }
+::selection { background: var(--lilac); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
 
 /* Grid/flex children must be allowed to shrink below their min-content width,
    otherwise long content overflows the viewport on phones. Apply liberally. */
-.hero__row > *, .signup__row > * { min-width: 0; }
+.hero__grid > *, .signup__row > * { min-width: 0; }
 
 /* ============================================================================
    Layout + utilities
    ========================================================================== */
 .container { width: 100%; max-width: var(--container); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-.glass {
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
-}
-@media (max-width: 760px), (pointer: coarse) {
-  .glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Pastel tag (pill). Butter for highlights, Lilac/Green for categories. */
+.tag {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--butter);
+  color: var(--on-pastel);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
-.kicker {
-  margin: 0 0 14px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--kicker);
+/* ============================================================================
+   Logo: the third eye, and the BEYOND wordmark with the eye as its O
+   ========================================================================== */
+.eye { display: block; overflow: visible; }
+.eye__lid   { fill: var(--logo-ink); }
+.eye__white { fill: var(--lilac); }
+.eye__bindu { fill: var(--indigo); }
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--logo-ink);
+  text-decoration: none;
+  white-space: nowrap;
 }
-.kicker--plain { color: inherit; margin: 0; }
+.wordmark .eye { width: 1.5em; height: auto; margin: 0 0.06em; flex: 0 0 auto; max-width: none; }
+.wordmark:hover { opacity: 1; }
+
+/* ============================================================================
+   Header / nav — Pastel Green bar in light, Ink in night (brand guide p.29)
+   ========================================================================== */
+.nav { position: sticky; top: 0; z-index: 20; padding: 12px 0; background: var(--bg); }
+.nav__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 10px 22px;
+  border-radius: var(--radius);
+  background: var(--nav-bg);
+  color: var(--on-pastel);
+}
+[data-theme="night"] .nav__bar { border: 1px solid var(--line); }
+.nav__actions { display: flex; align-items: center; gap: 8px; }
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px 0 8px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font: 600 14px var(--font-body);
+}
+.theme-toggle__icon { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; }
+.icon-sun { display: none; }
+[data-theme="night"] .icon-sun { display: block; }
+[data-theme="night"] .icon-moon { display: none; }
 
 /* ============================================================================
    Buttons
@@ -160,220 +189,196 @@ h1, h2, h3, p { margin: 0; }
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 12px 18px;
-  border: 1px solid transparent;
+  padding: 12px 22px;
+  border: 0;
   border-radius: var(--radius-pill);
-  font-weight: 700;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-weight: 600;
   font-size: 15px;
   line-height: 1.2;
   text-decoration: none;
   text-align: center;
   transition: transform 0.2s;
 }
-.btn:hover { transform: translateY(-2px); opacity: 1; }
-.btn--accent { background: var(--accent); color: var(--on-accent); }
+.btn:hover { transform: translateY(-1px); opacity: 1; }
+.btn:disabled { opacity: 0.6; transform: none; cursor: default; }
 
 /* ============================================================================
-   Living background
+   Hero: copy + sign-up on the left, the eye on a Lilac block on the right
    ========================================================================== */
-.bg { position: fixed; inset: 0; z-index: 0; background: var(--bgfall); pointer-events: none; }
-.bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-/* Graded blur + wash: one mask fades both in from --soften-from to --soften-to. */
-.soften {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: var(--soften-wash);
-  -webkit-backdrop-filter: blur(var(--soften-blur));
-  backdrop-filter: blur(var(--soften-blur));
-  -webkit-mask-image: linear-gradient(180deg, transparent var(--soften-from), #000 var(--soften-to));
-  mask-image: linear-gradient(180deg, transparent var(--soften-from), #000 var(--soften-to));
+.hero { padding: 28px 0 56px; }
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  grid-template-areas: "copy art" "signup art";
+  gap: 28px 40px;
+  align-items: start;
 }
-
-/* ============================================================================
-   Header / nav
-   ========================================================================== */
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: var(--header);
-  border-bottom: 1px solid var(--line);
-}
-.nav__bar {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 12px var(--gutter);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: 125%;
-  letter-spacing: 0.02em;
-  font-size: 18px;
-}
-.logo svg { flex: 0 0 auto; max-width: none; }
-.logo__text { min-width: 0; }
-.logo__suffix { color: var(--kicker); }
-.nav__actions { display: flex; align-items: center; gap: 8px 18px; }
-
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 14px 0 6px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--line-2);
-  background: var(--glass);
-  color: var(--ink);
-  font: 600 13px var(--font-body);
-}
-.theme-toggle__icon {
-  width: 32px; height: 32px; border-radius: 50%;
-  background: var(--ink); color: var(--bg);
-  display: inline-flex; align-items: center; justify-content: center;
-}
-.icon-sun { display: none; }
-[data-theme="night"] .icon-sun { display: block; }
-[data-theme="night"] .icon-moon { display: none; }
-
-/* ============================================================================
-   Hero
-   ========================================================================== */
-.hero {
-  position: relative;
-  min-height: 700px;
-  min-height: max(620px, calc(100svh - 70px));
-  display: flex;
-  align-items: flex-end;
-  overflow: hidden;
-  touch-action: pan-y;
-}
-.bg__forest[hidden] { display: none; }
-.hero__veil { position: absolute; inset: 0; background: var(--veil); pointer-events: none; }
-.hero__inner { position: relative; z-index: 2; padding-top: 72px; padding-bottom: 56px; pointer-events: none; }
+.hero__copy { grid-area: copy; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding-top: 18px; }
 .hero__title {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: 125%;
-  font-size: clamp(52px, min(11vw, 16vh), 168px);   /* vh cap keeps the sign-up above the fold on short laptops */
-  line-height: 0.86;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  font-size: clamp(34px, 6.4vw, 92px);
+  line-height: 0.98;
+  letter-spacing: 0.005em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
-.hero__title-2 { color: var(--head-2); }
-.hero .kicker { text-shadow: var(--text-halo); }
-/* Subtitle and sign-up sit side by side on wide screens (so the form is above
-   the fold on a laptop) and stack on narrower ones. */
-.hero__row { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 56px; }
-.hero__sub { flex: 1 1 380px; max-width: 560px; font-size: clamp(16px, 1.6vw, 20px); font-weight: 500; color: var(--hero-sub); text-shadow: var(--text-halo); }
+/* The one Indigo highlight on the page: a short bar under the heading. */
+.hero__bar { width: 92px; height: 7px; border-radius: var(--radius-pill); background: var(--indigo); }
+.hero__sub { max-width: 600px; font-size: clamp(16px, 1.5vw, 19px); color: var(--text); }
 .hero__sub p + p { margin-top: 0.8em; }
 
+.hero__art {
+  grid-area: art;
+  align-self: stretch;
+  min-height: 420px;
+  border-radius: var(--radius-lg);
+  background: var(--lilac);
+  display: grid;
+  place-items: center;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+}
+/* The logo never sits straight on Lilac (its Lilac eye would disappear), so on
+   the Lilac block it sits on a White disc, the approved "on White" colourway,
+   in both themes. */
+.hero__disc { width: min(82%, 380px); aspect-ratio: 1; border-radius: 50%; background: var(--white); display: grid; place-items: center; }
+.hero__art .eye { width: 64%; height: auto; }
+.hero__art .eye__lid { fill: var(--ink); }
+/* Point sequence (brand graphic element): a quiet row of points in the corner. */
+.points { position: absolute; left: 28px; bottom: 26px; display: flex; gap: 10px; }
+.points i { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+.points i:nth-child(2) { opacity: 0.55; }
+.points i:nth-child(3) { opacity: 0.25; }
+
 /* ============================================================================
-   Sign-up (email capture, posts to /api/waitlist)
+   Sign-up (email capture, posts to /api/waitlist) — a Pastel Green callout
    ========================================================================== */
 .signup {
-  flex: 1 1 380px;
-  max-width: 560px;
-  padding: 22px;
-  border: 1px solid var(--line);
+  grid-area: signup;
+  max-width: 620px;
+  padding: 24px;
   border-radius: var(--radius);
-  background: var(--glass-strong);
+  background: var(--green);
+  color: var(--on-pastel);
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  pointer-events: auto;
+  gap: 16px;
+  color-scheme: light;   /* light checkboxes on the pastel in both themes */
 }
-.signup__title { font-family: var(--font-display); font-weight: 800; font-size: clamp(18px, 2vw, 22px); line-height: 1.2; }
+.signup__title { font-weight: 700; font-size: clamp(18px, 1.9vw, 22px); line-height: 1.25; }
 .signup__fields { display: flex; flex-direction: column; gap: 10px; }
 .signup__row { display: flex; flex-wrap: wrap; gap: 10px; }
 .signup__input {
   flex: 1 1 240px;
   min-height: 52px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--line-2);
-  background: var(--input);
+  border: 1px solid rgba(28, 24, 36, 0.28);
+  background: var(--white);
   color: var(--ink);
   padding: 0 20px;
   font: inherit;
   font-size: 16px;            /* 16px+ stops iOS zooming into the field */
 }
-.signup__btn { flex: 0 0 auto; min-height: 52px; padding: 14px 24px; font-size: 16px; }
-.signup__btn:disabled { opacity: 0.6; transform: none; }
-/* Consent checkbox: the whole label is the tap target (>= 44px tall). */
-.consent { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 4px 0; font-size: 14px; line-height: 1.45; color: var(--soft); cursor: pointer; }
-.consent__box { flex: 0 0 auto; width: 22px; height: 22px; margin: 0; accent-color: var(--violet); cursor: pointer; }
-.consent a, .page a { color: var(--kicker); text-decoration: underline; text-underline-offset: 2px; }
+.signup__input::placeholder { color: #6B6576; }
+/* The sign-up sits on Pastel Green in both themes, so its button stays Ink. */
+.signup__btn { flex: 0 0 auto; min-height: 52px; padding: 14px 26px; font-size: 16px; background: var(--ink); color: var(--white); }
+/* Consent checkboxes (separate and unticked, per the brand guide). The whole
+   label is the tap target (>= 44px tall). */
+.consent { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 4px 0; font-size: 14px; line-height: 1.45; cursor: pointer; }
+.consent__box { flex: 0 0 auto; width: 22px; height: 22px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.consent a, .page a, .footer a { text-decoration: underline; text-underline-offset: 2px; }
 /* Turnstile bot check: fills the form width ("compact" under 300px, see turnstile.js). */
 .turnstile { width: 100%; min-width: 0; }
-.form__msg { font-size: 14px; color: var(--error); }
+/* Errors are Ink and bold: Red is kept for legal warnings only. */
+.form__msg { font-size: 14px; font-weight: 600; }
 .form__msg:empty { display: none; }
-.signup__done { padding: 16px 18px; border-radius: 14px; background: var(--success-bg); color: var(--kicker); font-weight: 700; }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.signup__done { padding: 14px 18px; border-radius: 14px; background: var(--butter); color: var(--ink); font-weight: 600; }
+
+/* ============================================================================
+   Footer — the brand disclaimer on every page
+   ========================================================================== */
+.footer { padding: 0 0 28px; }
+.footer__card {
+  padding: 26px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.footer .wordmark { font-size: 20px; align-self: flex-start; text-decoration: none; }
+.footer__disclaimer { max-width: 900px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.footer__links { font-size: 14px; color: var(--muted); }
 
 /* ============================================================================
    Text pages (privacy notice, delete my data) — public/page.js
    ========================================================================== */
-.page-body { background: var(--bgfall); background-attachment: fixed; min-height: 100vh; }
-.page { max-width: 760px; padding-top: 56px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 14px; }
-.page__title { font-family: var(--font-display); font-weight: 900; font-stretch: 110%; text-transform: uppercase; font-size: clamp(30px, 6vw, 52px); line-height: 1.05; overflow-wrap: anywhere; }
-.page__meta { font-size: 14px; color: var(--faint); }
+.page { max-width: 780px; padding-top: 40px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 14px; }
+.page__title { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(30px, 6vw, 56px); line-height: 1; overflow-wrap: anywhere; }
+.page__bar { width: 80px; height: 6px; border-radius: var(--radius-pill); background: var(--indigo); margin-bottom: 6px; }
+.page__meta { font-size: 14px; color: var(--muted); }
 .page__lead { font-size: 17px; }
-.page__h2 { margin-top: 18px; font-family: var(--font-display); font-weight: 800; font-size: 20px; line-height: 1.25; }
-.page p { color: var(--soft); }
-.page .page__lead, .page__card p { color: var(--ink); }
-.page__card { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass-strong); display: flex; flex-direction: column; gap: 16px; }
-.page__btn { align-self: flex-start; min-height: 52px; padding: 14px 24px; font-size: 16px; }
-.page__btn:disabled { opacity: 0.6; transform: none; }
+.page__h2 { margin-top: 18px; font-weight: 700; font-size: 20px; line-height: 1.3; }
+.page p { color: var(--text); }
+.page .page__meta { color: var(--muted); }
+.page__card { padding: 24px; border-radius: var(--radius); background: var(--green); color: var(--on-pastel); display: flex; flex-direction: column; gap: 16px; color-scheme: light; }
+.page__card p { color: var(--on-pastel); }
+.page__btn { align-self: flex-start; min-height: 52px; padding: 14px 26px; font-size: 16px; background: var(--ink); color: var(--white); }
 .page__links { margin-top: 18px; font-size: 15px; }
+
+/* ============================================================================
+   Loader — fades out once main.js has built the page
+   ========================================================================== */
+.loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: var(--bg); transition: opacity .5s ease, visibility 0s linear .5s; }
+.is-ready .loader { opacity: 0; visibility: hidden; }
 
 /* ============================================================================
    Responsive
    ----------------------------------------------------------------------------
    Mobile-first is a hard requirement for this project — see AGENTS.md.
-   Most grids are fluid (auto-fit / flex-wrap), so only a few rules are needed.
-   Breakpoints: 760px (phone: compact nav), 520px (small: stacked sign-up).
+   Breakpoints: 860px (stack the hero), 760px (icon-only theme toggle),
+   520px (small phone: stacked sign-up).
    Rules to always respect on mobile:
      • No horizontal scrolling (body overflow-x: clip + sized elements).
      • Display type scales down to fit narrow viewports.
      • Touch targets >= ~44px.
    ========================================================================== */
+@media (max-width: 860px) {
+  .hero { padding-top: 12px; }
+  .hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "art" "signup"; gap: 22px; }
+  .hero__copy { padding-top: 8px; }
+  .hero__title { font-size: clamp(30px, 10.4vw, 80px); }
+  .hero__art { min-height: 0; padding: 28px 24px; }
+  .hero__disc { width: min(60%, 260px); }
+  .points { left: 20px; bottom: 18px; }
+  .points i { width: 10px; height: 10px; }
+}
+
 @media (max-width: 760px) {
-  /* The copy sits higher on a phone screen, so the readability layer starts higher. */
-  :root { --soften-from: 25%; --soften-to: 75%; }
   .theme-toggle__word { display: none; }
   .theme-toggle { width: 44px; padding: 0; justify-content: center; }
-  .theme-toggle__icon { width: auto; height: auto; background: none; color: var(--ink); }
-  .hero { min-height: max(560px, calc(100svh - 70px)); }
-  .hero__inner { padding-top: 64px; padding-bottom: 40px; }
 }
 
 @media (max-width: 520px) {
-  /* Extended-width display type: keep the longest strings ("THE ANCIENT.",
-     the nav logo) inside 320px screens. */
-  .hero__title { font-size: clamp(36px, 12.5vw, 64px); }
-  .logo { font-size: 12px; gap: 8px; min-width: 0; }
+  :root { --gutter: 16px; }
+  .nav { padding: 10px 0; }
+  .nav__bar { padding: 8px 8px 8px 16px; }
+  .wordmark { font-size: 22px; }
   .signup { padding: 18px; }
   .signup__btn { flex: 1 1 100%; }
   /* Borrow some of the card's padding so 375px phones fit the 300px widget. */
   .turnstile { width: calc(100% + 16px); margin: 0 -8px; }
-  .page { padding-top: 36px; }
+  .footer__card { padding: 20px; }
+  .page { padding-top: 28px; }
   .page__card { padding: 18px; }
   .page__btn { align-self: stretch; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn { transition: none; }
+  body, .btn, .loader { transition: none; }
 }
-

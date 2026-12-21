@@ -10,46 +10,46 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M3 13a10 10 0 0 1 20 0z' fill='%237A5CFF'/%3E%3Ccircle cx='9' cy='9.5' r='1.6' fill='%23F7F4EE'/%3E%3Ccircle cx='15.5' cy='7.5' r='1.2' fill='%23F7F4EE'/%3E%3Cpath d='M11 13h4l1 10h-6z' fill='%23C6F135'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D4F5C8'/%3E%3Cpath d='M5 32C17 18 47 18 59 32C47 46 17 46 5 32Z' fill='%231C1824'/%3E%3Cpath d='M14 32C23 24 41 24 50 32C41 40 23 40 14 32Z' fill='%23F0D4FB'/%3E%3Ccircle cx='32' cy='32' r='6.5' fill='%234353E0'/%3E%3C/svg%3E">
 </head>
 <body class="page-body" data-page="forget">
 
-  <header class="nav glass">
-    <nav class="nav__bar" aria-label="Main">
-      <a class="logo" href="/">
-        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 13a10 10 0 0 1 20 0z" fill="var(--violet)"></path><circle cx="9" cy="9.5" r="1.6" fill="var(--bg-light)"></circle><circle cx="15.5" cy="7.5" r="1.2" fill="var(--bg-light)"></circle><path d="M11 13h4l1 10h-6z" fill="var(--accent)"></path></svg>
-        <span class="logo__text"><span data-brand>BEYOND CONVENTION</span><span class="logo__suffix" data-brand-suffix></span></span>
-      </a>
-      <div class="nav__actions">
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to night mode">
-          <span class="theme-toggle__icon">
-            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
-            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
-          </span>
-          <span class="theme-toggle__word" data-theme-word>Night</span>
-        </button>
-      </div>
-    </nav>
+  <header class="nav">
+    <div class="container">
+      <nav class="nav__bar" aria-label="Main">
+        <a class="wordmark" href="/" aria-label="Beyond, home"><span aria-hidden="true">BEY</span><svg class="eye" viewBox="0 0 100 50" aria-hidden="true"><path class="eye__lid" d="M2 25C22 1 78 1 98 25C78 49 22 49 2 25Z"/><path class="eye__white" d="M17 25C33 11 67 11 83 25C67 39 33 39 17 25Z"/><circle class="eye__bindu" cx="50" cy="25" r="9"/></svg><span aria-hidden="true">ND</span></a>
+        <div class="nav__actions">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to night mode">
+            <span class="theme-toggle__icon">
+              <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+              <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+            </span>
+            <span class="theme-toggle__word" data-theme-word>Night</span>
+          </button>
+        </div>
+      </nav>
+    </div>
   </header>
 
   <main class="container page">
     <h1 class="page__title" id="f-title"></h1>
+    <div class="page__bar" aria-hidden="true"></div>
 
     <!-- With ?t=... (link from an email): confirm unsubscribe + deletion. -->
-    <section class="page__card glass" id="f-confirm" hidden>
+    <section class="page__card" id="f-confirm" hidden>
       <p class="page__lead" id="f-confirm-text"></p>
-      <button type="button" class="btn btn--accent page__btn" id="f-confirm-btn"></button>
+      <button type="button" class="btn page__btn" id="f-confirm-btn"></button>
     </section>
 
     <!-- Otherwise: ask for a link by email. -->
-    <form class="page__card glass" id="f-request" novalidate hidden>
+    <form class="page__card" id="f-request" novalidate hidden>
       <p class="page__lead" id="f-intro"></p>
       <div class="signup__row">
         <label class="sr-only" for="f-email" id="f-label"></label>
         <input class="signup__input" id="f-email" type="email" name="email" required autocomplete="email" inputmode="email">
-        <button type="submit" class="btn btn--accent signup__btn" id="f-cta"></button>
+        <button type="submit" class="btn signup__btn" id="f-cta"></button>
       </div>
       <div class="turnstile" id="f-turnstile"></div>
     </form>
@@ -58,6 +58,16 @@
     <p class="signup__done" id="f-done" role="status" hidden></p>
     <p class="page__links"><a href="/privacy" id="f-privacy">Privacy notice</a> · <a href="/" id="f-back"></a></p>
   </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__card">
+        <a class="wordmark" href="/" aria-label="Beyond, home"><span aria-hidden="true">BEY</span><svg class="eye" viewBox="0 0 100 50" aria-hidden="true"><path class="eye__lid" d="M2 25C22 1 78 1 98 25C78 49 22 49 2 25Z"/><path class="eye__white" d="M17 25C33 11 67 11 83 25C67 39 33 39 17 25Z"/><circle class="eye__bindu" cx="50" cy="25" r="9"/></svg><span aria-hidden="true">ND</span></a>
+        <p class="footer__disclaimer" data-footer-disclaimer></p>
+        <p class="footer__links"><a href="/privacy" data-footer-privacy></a> · <a href="/privacy/delete" data-footer-delete></a></p>
+      </div>
+    </div>
+  </footer>
 
   <script src="/turnstile.js"></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>

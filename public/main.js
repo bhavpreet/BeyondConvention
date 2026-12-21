@@ -1,6 +1,5 @@
 // Beyond Convention 2027 — site renderer.
 // Reads content.json (+ optional theme.json) and renders the landing page.
-// The WebGL background and mushroom forest live in scene.js.
 
 (function () {
   "use strict";
@@ -16,8 +15,6 @@
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
   const text = (sel, value) => { const el = $(sel); if (el) el.textContent = value == null ? "" : value; };
-
-  const scene = window.PsyconScene;
 
   async function loadJSON(path) {
     // No cache option: the server already says to revalidate every time, and a
@@ -55,16 +52,22 @@
     text("#hero-line2", c.hero.titleLine2);
     // subtitle: a string, or a list of strings for several paragraphs.
     $("#hero-sub").innerHTML = [].concat(c.hero.subtitle).map((t) => `<p>${esc(t)}</p>`).join("");
-    $("#hero-canvas").setAttribute("aria-label", c.hero.artLabel);
+    $("#hero-art").setAttribute("aria-label", c.hero.artLabel);
 
     const s = c.signup;
     text("#signup-title", s.title);
     text("#signup-label", s.label);
     $("#signup-email").placeholder = s.placeholder;
     text("#signup-cta", s.cta);
+    text("#signup-adult-text", s.adult);
     text("#signup-consent-text", s.consent);
     text("#signup-privacy", s.privacyLink);
     text("#signup-done", s.success);
+
+    // Footer: the brand disclaimer, word for word, on every page.
+    text("[data-footer-disclaimer]", c.footer.disclaimer);
+    text("[data-footer-privacy]", c.footer.privacy);
+    text("[data-footer-delete]", c.footer.delete);
   }
 
   /* ---------- Interactions ---------- */
@@ -75,7 +78,6 @@
       const night = root.dataset.theme === "night";
       $$("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-label", night ? "Switch to day mode" : "Switch to night mode"));
       $$("[data-theme-word]").forEach((w) => (w.textContent = night ? "Day" : "Night"));
-      if (scene) scene.setTheme(night);
     };
     document.addEventListener("click", (e) => {
       if (!e.target.closest("[data-theme-toggle]")) return;
@@ -86,29 +88,12 @@
     sync();
   }
 
-  function initScene(c) {
-    if (!scene) return;
-    const heroEl = $("#top");
-    const canvas = $("#hero-canvas");
-    const applyTier = (tier) => {
-      canvas.hidden = tier === "none";
-    };
-    canvas.hidden = false; // must be laid out before WebGL sizes it
-    const tier = scene.init({
-      bgCanvas: $("#bg-canvas"),
-      heroCanvas: canvas,
-      heroEl,
-      night: document.documentElement.dataset.theme === "night",
-      onTier: applyTier,
-    });
-    applyTier(tier);
-  }
-
   function initSignup(c) {
     const form = $("#signup");
     const msg = $("#form-msg");
     const btn = $("#signup-cta");
     const email = $("#signup-email");
+    const adult = $("#signup-adult");
     const consent = $("#signup-consent");
     const bot = window.BCTurnstile ? window.BCTurnstile.mount($("#signup-turnstile"), "signup") : null;
     form.addEventListener("submit", async (e) => {
@@ -117,6 +102,11 @@
       if (!email.value.trim() || !email.checkValidity()) {
         msg.textContent = c.signup.invalid;
         email.focus();
+        return;
+      }
+      if (!adult.checked) {
+        msg.textContent = c.signup.adultRequired;
+        adult.focus();
         return;
       }
       if (!consent.checked) {
@@ -129,7 +119,7 @@
         const res = await fetch("/api/waitlist", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ email: email.value, consent: consent.checked, turnstile: bot ? bot.token() : "" }),
+          body: JSON.stringify({ email: email.value, adult: adult.checked, consent: consent.checked, turnstile: bot ? bot.token() : "" }),
         });
         const body = await res.json().catch(() => ({}));
         if (res.ok && body.ok) {
@@ -159,7 +149,6 @@
       if (theme) applyTheme(theme);
 
       renderPage(content);
-      initScene(content);
       initTheme();
       initSignup(content);
     } catch (err) {
