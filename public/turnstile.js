@@ -20,10 +20,10 @@
     mount(el, action) {
       let id = null;
       ready(() => {
-        const night = document.documentElement.dataset.theme === "night";
+        // Always light: both forms sit on Pastel Green, which stays the same at night.
         // "flexible" needs at least 300px; narrow phones get the compact widget.
         const size = el.clientWidth >= 300 ? "flexible" : "compact";
-        id = window.turnstile.render(el, { sitekey, action, size, theme: night ? "dark" : "light" });
+        id = window.turnstile.render(el, { sitekey, action, size, theme: "light" });
       });
       return {
         token: () => (id !== null && window.turnstile ? window.turnstile.getResponse(id) || "" : ""),
