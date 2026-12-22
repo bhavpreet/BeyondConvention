@@ -161,7 +161,8 @@ h1, h2, h3, p { margin: 0; }
   background: var(--nav-bg);
   color: var(--on-pastel);
 }
-[data-theme="night"] .nav__bar { border: 1px solid var(--line); }
+/* Night: no box, just a thin line underneath (brand guide p.15). */
+[data-theme="night"] .nav__bar { padding-inline: 0; border-radius: 0; box-shadow: inset 0 -1px 0 var(--line); }
 .nav__actions { display: flex; align-items: center; gap: 8px; }
 
 .theme-toggle {
@@ -227,7 +228,7 @@ h1, h2, h3, p { margin: 0; }
 }
 /* The one Indigo highlight on the page: a short bar under the heading. */
 .hero__bar { width: 92px; height: 7px; border-radius: var(--radius-pill); background: var(--indigo); }
-.hero__sub { max-width: 600px; font-size: clamp(16px, 1.5vw, 19px); color: var(--text); }
+.hero__sub { max-width: 600px; font-size: clamp(16px, 1.5vw, 19px); color: var(--muted); }
 .hero__sub p + p { margin-top: 0.8em; }
 
 
