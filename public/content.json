@@ -23,10 +23,8 @@
     "invalid": "Please enter a valid email address.",
     "success": "Thank you. You’re on the list, and we’ll be in touch with news.",
     "error": "Something went wrong. Please try again, or write to team@thebeyondconvention.com",
-    "adult": "I’m 18 or older.",
-    "consent": "I agree to receive emails from Beyond Convention about the event. Unsubscribing at any time deletes my email from your records.",
+    "consent": "I’m 18 or older and agree to receive emails from Beyond Convention about the event. Unsubscribing at any time deletes my email from your records.",
     "privacyLink": "Privacy notice",
-    "adultRequired": "Please confirm you’re 18 or older.",
     "consentRequired": "Please tick the box to agree to receive our emails.",
     "botCheck": "Please complete the security check and try again."
   },

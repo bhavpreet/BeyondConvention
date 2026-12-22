@@ -263,7 +263,7 @@ h1, h2, h3, p { margin: 0; }
 .signup__input::placeholder { color: #6B6576; }
 /* The sign-up sits on Pastel Green in both themes, so its button stays Ink. */
 .signup__btn { flex: 0 0 auto; min-height: 52px; padding: 14px 26px; font-size: 16px; background: var(--ink); color: var(--white); }
-/* Consent checkboxes (separate and unticked, per the brand guide). The whole
+/* Consent checkbox (18+ and email consent in one, unticked). The whole
    label is the tap target (>= 44px tall). */
 .consent { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 4px 0; font-size: 14px; line-height: 1.45; cursor: pointer; }
 .consent__box { flex: 0 0 auto; width: 22px; height: 22px; margin: 0; accent-color: var(--ink); cursor: pointer; }
@@ -287,7 +287,6 @@ h1, h2, h3, p { margin: 0; }
   flex-direction: column;
   gap: 14px;
 }
-.footer .wordmark { font-size: 20px; align-self: flex-start; text-decoration: none; }
 .footer__disclaimer { max-width: 900px; font-size: 13px; line-height: 1.6; color: var(--muted); }
 .footer__links { font-size: 14px; color: var(--muted); }
 

@@ -133,7 +133,7 @@ Brand rules that the styles follow (the guide has the full list):
 - **Footer:** the short website disclaimer from the guide's website sample
   (p.29) on every page (`content.json` → `footer.disclaimer`); the full
   disclaimer (p.36) is the last section of the privacy notice.
-- **Sign-up:** 18+ confirmation and email consent are separate, unticked boxes.
+- **Sign-up:** one unticked box covers the 18+ confirmation and email consent.
 
 A few useful tokens:
 
@@ -172,9 +172,8 @@ Sign-ups go to a mailing list in [Resend](https://resend.com), which also sends
 the emails. Code: `src/list.js` (the list logic) and `src/mail.js` (every call
 to Resend, so moving provider means rewriting only that file).
 
-- **Sign-up:** the form posts `{ email, adult: true, consent: true }` to
-  `POST /api/waitlist`. Both boxes (18+ and email consent, separate and
-  unticked by default) are required. The Worker stores
+- **Sign-up:** the form posts `{ email, consent: true }` to `POST /api/waitlist`.
+  The box (18+ and email consent in one, unticked by default) is required. The Worker stores
   `{ email, at, consent: { text, at } }` under `wl:<email>` in the `WAITLIST`
   KV namespace (the exact consent wording is our proof of consent), then adds
   the person to Resend and sends the welcome email.

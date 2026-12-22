@@ -58,7 +58,6 @@
     text("#signup-label", s.label);
     $("#signup-email").placeholder = s.placeholder;
     text("#signup-cta", s.cta);
-    text("#signup-adult-text", s.adult);
     text("#signup-consent-text", s.consent);
     text("#signup-privacy", s.privacyLink);
     text("#signup-done", s.success);
@@ -92,7 +91,6 @@
     const msg = $("#form-msg");
     const btn = $("#signup-cta");
     const email = $("#signup-email");
-    const adult = $("#signup-adult");
     const consent = $("#signup-consent");
     const bot = window.BCTurnstile ? window.BCTurnstile.mount($("#signup-turnstile"), "signup") : null;
     form.addEventListener("submit", async (e) => {
@@ -101,11 +99,6 @@
       if (!email.value.trim() || !email.checkValidity()) {
         msg.textContent = c.signup.invalid;
         email.focus();
-        return;
-      }
-      if (!adult.checked) {
-        msg.textContent = c.signup.adultRequired;
-        adult.focus();
         return;
       }
       if (!consent.checked) {
@@ -118,7 +111,7 @@
         const res = await fetch("/api/waitlist", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ email: email.value, adult: adult.checked, consent: consent.checked, turnstile: bot ? bot.token() : "" }),
+          body: JSON.stringify({ email: email.value, consent: consent.checked, turnstile: bot ? bot.token() : "" }),
         });
         const body = await res.json().catch(() => ({}));
         if (res.ok && body.ok) {

@@ -80,7 +80,6 @@
           <div class="hero__sub" id="hero-sub"></div>
         </div>
 
-
         <form class="signup" id="signup" novalidate>
           <p class="signup__title" id="signup-title"></p>
           <div class="signup__fields" id="signup-fields">
@@ -89,12 +88,7 @@
               <input class="signup__input" id="signup-email" type="email" name="email" required autocomplete="email" inputmode="email">
               <button type="submit" class="btn signup__btn" id="signup-cta"></button>
             </div>
-            <!-- Two separate, unticked boxes (brand guide: ask for 18+ confirmation;
-                 keep consent boxes separate and unticked). -->
-            <label class="consent" for="signup-adult">
-              <input class="consent__box" id="signup-adult" type="checkbox" name="adult" required>
-              <span id="signup-adult-text"></span>
-            </label>
+            <!-- One unticked box: 18+ confirmation and email consent together. -->
             <label class="consent" for="signup-consent">
               <input class="consent__box" id="signup-consent" type="checkbox" name="consent" required>
               <span><span id="signup-consent-text"></span> <a href="/privacy" id="signup-privacy"></a></span>
@@ -112,7 +106,6 @@
   <footer class="footer">
     <div class="container">
       <div class="footer__card">
-        <a class="wordmark" href="/" aria-label="Beyond, home"><span aria-hidden="true">BEY</span><svg class="eye" viewBox="0 0 100 50" aria-hidden="true"><path class="eye__lid" d="M2 25C22 1 78 1 98 25C78 49 22 49 2 25Z"/><path class="eye__white" d="M17 25C33 11 67 11 83 25C67 39 33 39 17 25Z"/><circle class="eye__bindu" cx="50" cy="25" r="9"/></svg><span aria-hidden="true">ND</span></a>
         <p class="footer__disclaimer" data-footer-disclaimer></p>
         <p class="footer__links"><a href="/privacy" data-footer-privacy></a> · <a href="/privacy/delete" data-footer-delete></a></p>
       </div>

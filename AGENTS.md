@@ -145,7 +145,7 @@ add the missing rows without touching existing ones:
 
 ## Mailing list
 
-Sign-ups go to Resend with two required boxes (18+ and email consent); a welcome email is sent at
+Sign-ups go to Resend with one required box (18+ and email consent); a welcome email is sent at
 once; unsubscribing (any route) or `/privacy/delete` deletes the person from
 Resend and KV. Details and setup: README → "Mailing list (Resend)".
 
@@ -185,7 +185,7 @@ wrangler deploy     # deploy to the Beyond Conference account (beconv.beyond-con
   `scripts/notion-setup.mjs --database …` to give editors rows for them.
 - Keep the design **token-driven** — no magic colour/font values outside the
   `:root` block (or `theme.json`).
-- The sign-up endpoint is `POST /api/waitlist` (JSON `{ email, adult: true, consent: true }`).
+- The sign-up endpoint is `POST /api/waitlist` (JSON `{ email, consent: true }`).
   See README → "Mailing list (Resend)" for the whole flow and its setup.
 - **DPDP (India's data protection law):** collect only the email and the
   consent record; unsubscribing must delete the person everywhere (Resend and

@@ -98,7 +98,7 @@ async function humanCheck(request, env, token, action) {
 
 // --- Sign-up -----------------------------------------------------------------
 
-// POST /api/waitlist  { email, adult: true, consent: true, turnstile }
+// POST /api/waitlist  { email, consent: true, turnstile }
 export async function handleSignup(request, env, ctx) {
   const data = await readBody(request);
   if (!data) return json({ ok: false, error: "Invalid request body." }, 400);
@@ -108,9 +108,6 @@ export async function handleSignup(request, env, ctx) {
     return json({ ok: false, error: "Please enter a valid email address." }, 400);
   }
   const content = await getContent(env);
-  if (data.adult !== true) {
-    return json({ ok: false, error: content.signup.adultRequired }, 400);
-  }
   if (data.consent !== true) {
     return json({ ok: false, error: content.signup.consentRequired }, 400);
   }
@@ -131,7 +128,7 @@ export async function handleSignup(request, env, ctx) {
     at: existing.value?.at || now,
     // The exact wording they agreed to, and when: our proof of consent.
     consent: {
-      text: `${content.signup.adult} ${content.signup.consent} (${content.signup.privacyLink}: ${site(env)}/privacy)`,
+      text: `${content.signup.consent} (${content.signup.privacyLink}: ${site(env)}/privacy)`,
       at: now,
     },
   };
