@@ -140,7 +140,7 @@ A few useful tokens:
 | Token            | Value      | Purpose                                  |
 | ---------------- | ---------- | ---------------------------------------- |
 | `--lilac`        | `#F0D4FB`  | panels and hero blocks                   |
-| `--green`        | `#D4F5C8`  | text boxes, callouts, menu bar (light)   |
+| `--green`        | `#D4F5C8`  | text boxes and callouts                  |
 | `--butter`       | `#FFF1A8`  | tags and highlights                      |
 | `--ink`          | `#1C1824`  | text and the eye                         |
 | `--indigo`       | `#4353E0`  | the bindu (+ one highlight)              |

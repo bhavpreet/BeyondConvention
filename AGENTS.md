@@ -159,7 +159,7 @@ Two ways (see README for the token table):
    the CSS defaults at runtime. Delete the file (or any key) to fall back to CSS.
 
 Key tokens: brand `--white`, `--lilac`, `--green`, `--butter`, `--ink`,
-`--indigo`; theme `--bg`, `--surface`, `--text`, `--muted`, `--nav-bg`,
+`--indigo`; theme `--bg`, `--surface`, `--text`, `--muted`,
 `--btn-bg`, `--logo-ink`; fonts `--font-display` (Gasoek One, headings only)
 and `--font-body` (Inter). Theme values live in `:root` and
 `:root[data-theme="night"]`; brand pastels are the same in both.
