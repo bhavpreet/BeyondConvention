@@ -6,7 +6,7 @@ Guidance for AI agents (and humans) working in this repository.
 
 Landing page for **Beyond Convention Delhi 2027** — an evidence-based forum on
 psychedelic science, harm reduction and the future of consciousness in the age
-of AI. Styled to the Beyond Brand Guidelines (v0.3): see README → "How to re-theme"
+of AI. Styled to the Beyond Visual Identity Guide (December 2026): see README → "How to re-theme"
 for the brand rules the styles follow.
 
 - **Stack:** plain HTML/CSS/JS static site + a thin Cloudflare Worker.
@@ -19,6 +19,7 @@ for the brand rules the styles follow.
 public/
   index.html        # page shell / template
   styles.css        # design tokens (:root) + component styles + responsive rules
+  brand.js          # day/night switch + the footer pattern, on every page
   main.js           # renders content.json into the page + the email sign-up
   page.js           # renders the privacy and "delete my data" pages
   turnstile.js      # Cloudflare Turnstile bot check on both forms (public site key)
@@ -57,9 +58,8 @@ Concrete rules:
 - **Responsive breakpoints** (defined at the bottom of `styles.css`). Most
   grids are fluid (`auto-fit` / `flex-wrap`), so they reflow on their own:
   - `860px`  — the hero stacks: copy, then the sign-up.
-  - `760px`  — phone: compact nav (icon-only theme toggle).
-  - `520px`  — small phone: sign-up button drops under the email field,
-    smaller display type, tighter padding.
+  - `620px`  — phone: sign-up button drops under the email field, thinner
+    footer pattern.
 - **Viewport meta tag** must remain present in `index.html` (`width=device-width,
   initial-scale=1`).
 
@@ -158,17 +158,17 @@ Two ways (see README for the token table):
 2. **Quick palette experiments.** Edit `public/theme.json`; values there override
    the CSS defaults at runtime. Delete the file (or any key) to fall back to CSS.
 
-Key tokens: brand `--white`, `--lilac`, `--green`, `--butter`, `--ink`,
-`--indigo`; theme `--bg`, `--surface`, `--text`, `--muted`,
-`--btn-bg`, `--logo-ink`; fonts `--font-display` (Gasoek One, headings only)
-and `--font-body` (Inter). Theme values live in `:root` and
-`:root[data-theme="night"]`; brand pastels are the same in both.
+Key tokens: brand `--indigo`, `--midnight`, `--chalk`, `--marigold`, `--madder`,
+`--neel`; theme `--bg`, `--text`, `--muted`, `--btn-bg`, `--jaali-*`; fonts
+`--font-display` (Gasoek One, headings only) and `--font-body` (Inter), both
+self-hosted in `public/fonts`. Theme values live in `:root` and
+`:root[data-theme="night"]`; the brand colours are the same in both.
 
-Brand rules to keep (from the guide): no mushrooms, plants, pills or trippy
-visuals anywhere (the old WebGL mushroom forest was removed for this reason);
-no gradients or neon; Indigo only for the bindu plus one small highlight; Red
-only for legal warnings; the logo never on a Lilac ground; a disclaimer in
-every page footer (short version; the full one is on /privacy).
+Brand rules to keep (from the guide): no mushrooms, plants, pills or powders
+anywhere; no gradients or effects; the logo's letters are Midnight by day and
+Chalk by night with an always-Marigold pupil; the logo never sits on a pattern
+and patterns never sit behind text; Madder is used least; a disclaimer in every
+page footer (short version; the full one is on /privacy).
 
 ## Commands
 

@@ -1,9 +1,8 @@
 # Beyond Convention Delhi 2027 — Website
 
 Single-page landing site for **Beyond Convention Delhi 2027**, styled to the
-**Beyond Brand Guidelines (v0.3, December 2026)**: soft pastels, Ink, one indigo
-point, Gasoek One headings and Inter text, and the third-eye logo. Built as a
-static site on **Cloudflare Workers** (deployed with `wrangler`).
+**Beyond Visual Identity Guide (December 2026)**: Indigo, Midnight, Chalk and
+Marigold, big Gasoek One headlines, and a jaali of eyes in the footer.
 
 ## Stack
 
@@ -18,6 +17,7 @@ static site on **Cloudflare Workers** (deployed with `wrangler`).
 public/
   index.html        # page shell / template
   styles.css        # design tokens (:root) + all component styles
+  brand.js          # day/night switch + the footer pattern, on every page
   main.js           # renders content.json into the page + the email sign-up
   page.js           # renders the privacy and "delete my data" pages
   turnstile.js      # Cloudflare Turnstile bot check on both forms (public site key)
@@ -117,19 +117,20 @@ is remembered in `localStorage`.
 
 Brand rules that the styles follow (the guide has the full list):
 
-- **Colour use:** mostly White, Lilac and Pastel Green; Ink carries the words;
-  Butter and Ajna Indigo are small and rare. Indigo is the logo's bindu plus at
-  most one small highlight per layout (the bar under the heading).
-- **Night mode** swaps only the base colours (page Ink `#1C1824`, cards
-  `#2A2533`, text `#F4F1F6`, muted `#A9A2B3`, buttons Lilac). Pastels stay,
-  always with Ink text.
-- **Red is for legal warnings only**, so form errors are Ink.
-- **Logo:** the third eye (Ink lids, Lilac eye, Indigo bindu); the wordmark is
-  BEYOND with the eye as its O. Never on a Lilac ground, never recoloured,
-  tilted, outlined or animated into a wink. Favicon: the eye on Pastel Green.
-- **Imagery:** never mushrooms, plants, pills or "trippy" visuals; no gradients
-  or neon. Graphic elements come from the eye: the bindu, lids, ripples and the
-  point sequence (used in the loader).
+- **Colour use:** Indigo leads; Midnight and Chalk are the grounds and the words;
+  Marigold is the accent; Madder is used least.
+- **Day** is Midnight on Chalk with Indigo buttons; **night** is Chalk on
+  Midnight with Marigold buttons.
+- **Logo:** the event lockup, inline in each page's header. Letters are Midnight
+  by day and Chalk by night, and the pupil is always Marigold (the team's choice;
+  the brand pack's own files use other pupil colours on some grounds). Never on a
+  pattern, never stretched, tilted, outlined or retyped.
+- **Pattern:** the jaali of closed eyes in the footer, drawn by `public/brand.js`.
+  Always two rows (`--jaali-height`), never behind text. Eyes open near the
+  pointer, and all of them open after a sign-up.
+- **Icons and link preview:** straight from the brand pack (`favicon.*`,
+  `icon-*.png`, `beyond-share-*.png`).
+- **Imagery:** never mushrooms, plants, pills or powders; no gradients or effects.
 - **Footer:** the short website disclaimer from the guide's website sample
   (p.29) on every page (`content.json` → `footer.disclaimer`); the full
   disclaimer (p.36) is the last section of the privacy notice.
@@ -139,12 +140,14 @@ A few useful tokens:
 
 | Token            | Value      | Purpose                                  |
 | ---------------- | ---------- | ---------------------------------------- |
-| `--lilac`        | `#F0D4FB`  | panels and hero blocks                   |
-| `--green`        | `#D4F5C8`  | text boxes and callouts                  |
-| `--butter`       | `#FFF1A8`  | tags and highlights                      |
-| `--ink`          | `#1C1824`  | text and the eye                         |
-| `--indigo`       | `#4353E0`  | the bindu (+ one highlight)              |
-| `--bg` / `--surface` / `--text` / `--muted` | | theme colours (light and night) |
+| `--indigo`       | `#2F22CE`  | the lead colour: buttons, footer pattern |
+| `--midnight`     | `#120E3D`  | text by day, page by night               |
+| `--chalk`        | `#F8F3E7`  | page by day, text by night               |
+| `--marigold`     | `#FFB000`  | the pupil; buttons by night              |
+| `--madder`       | `#E63A1E`  | rare: tiny dots in the night pattern     |
+| `--neel`         | `#6E8BFF`  | small details                            |
+| `--bg` / `--text` / `--muted` / `--btn-bg` | | theme colours (light and night) |
+| `--jaali-*`      |            | the footer pattern: colours and height   |
 | `--font-display` | Gasoek One | page headings, caps only                 |
 | `--font-body`    | Inter      | everything else                          |
 

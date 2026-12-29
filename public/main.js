@@ -13,7 +13,6 @@
       .replace(/'/g, "&#39;");
 
   const $ = (sel) => document.querySelector(sel);
-  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
   const text = (sel, value) => { const el = $(sel); if (el) el.textContent = value == null ? "" : value; };
 
   async function loadJSON(path) {
@@ -44,8 +43,6 @@
 
   function renderPage(c) {
     document.title = `${c.brand.full} — ${c.hero.titleLine1} ${c.hero.titleLine2}`;
-    text("#nav-logo", c.brand.short);
-    text("#nav-logo-suffix", c.brand.suffix);
 
     text("#hero-kicker", c.hero.kicker);
     text("#hero-line1", c.hero.titleLine1);
@@ -69,22 +66,6 @@
   }
 
   /* ---------- Interactions ---------- */
-
-  function initTheme() {
-    const root = document.documentElement;
-    const sync = () => {
-      const night = root.dataset.theme === "night";
-      $$("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-label", night ? "Switch to day mode" : "Switch to night mode"));
-      $$("[data-theme-word]").forEach((w) => (w.textContent = night ? "Day" : "Night"));
-    };
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest("[data-theme-toggle]")) return;
-      root.dataset.theme = root.dataset.theme === "night" ? "light" : "night";
-      try { localStorage.setItem("psycon-theme", root.dataset.theme); } catch {}
-      sync();
-    });
-    sync();
-  }
 
   function initSignup(c) {
     const form = $("#signup");
@@ -116,7 +97,9 @@
         const body = await res.json().catch(() => ({}));
         if (res.ok && body.ok) {
           $("#signup-fields").hidden = true;
+          $("#signup-title").hidden = true;
           $("#signup-done").hidden = false;
+          if (window.BCBrand) window.BCBrand.openAllEyes();
         } else {
           msg.textContent = body.error || c.signup.error;
         }
@@ -141,7 +124,6 @@
       if (theme) applyTheme(theme);
 
       renderPage(content);
-      initTheme();
       initSignup(content);
     } catch (err) {
       console.error("Beyond Convention site failed to load:", err);

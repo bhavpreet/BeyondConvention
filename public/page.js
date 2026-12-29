@@ -7,22 +7,6 @@
   const $ = (sel) => document.querySelector(sel);
   const text = (sel, value) => { const el = $(sel); if (el) el.textContent = value == null ? "" : value; };
 
-  function initTheme() {
-    const root = document.documentElement;
-    const sync = () => {
-      const night = root.dataset.theme === "night";
-      document.querySelectorAll("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-label", night ? "Switch to day mode" : "Switch to night mode"));
-      document.querySelectorAll("[data-theme-word]").forEach((w) => (w.textContent = night ? "Day" : "Night"));
-    };
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest("[data-theme-toggle]")) return;
-      root.dataset.theme = root.dataset.theme === "night" ? "light" : "night";
-      try { localStorage.setItem("psycon-theme", root.dataset.theme); } catch {}
-      sync();
-    });
-    sync();
-  }
-
   function renderPrivacy(c) {
     const p = c.privacy;
     document.title = `${p.title} — ${c.brand.full}`;
@@ -136,7 +120,6 @@
   }
 
   async function boot() {
-    initTheme();
     try {
       const c = await (await fetch("/content.json")).json();
       text("[data-footer-disclaimer]", c.footer.disclaimer);

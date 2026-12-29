@@ -1,74 +1,74 @@
 /* ============================================================================
-   BEYOND — Design system (Beyond Brand Guidelines v0.3, December 2026)
+   BEYOND — Design system (Beyond Visual Identity Guide, December 2026)
    ----------------------------------------------------------------------------
    HOW TO RE-THEME
    ---------------
    Everything visual is driven by the CSS custom properties in the :root block
    below (the "design tokens"). The site has two themes: light (the default)
-   and night ([data-theme="night"], toggled from the nav). Per the brand guide,
-   only the base colours change in night mode; the pastels stay as they are,
-   always with Ink text on them. For quick experiments without touching CSS,
-   override tokens in theme.json.
+   and night ([data-theme="night"], toggled from the header). For quick
+   experiments without touching CSS, override tokens in theme.json.
 
    Brand rules that shape this file (see the guide for the full list):
-     • Use ratio: mostly White, Lilac and Pastel Green; Ink carries the words;
-       Butter and Ajna Indigo are small and rare.
-     • Ajna Indigo is for the bindu in the logo plus at most one small
-       highlight per layout (here: the bar under the hero heading).
-     • Red is for legal warnings only, so form errors are Ink, not red.
+     • Indigo leads; Midnight and Chalk carry the words and grounds; Marigold
+       is the accent; Madder is used least.
+     • The logo's letters are Midnight by day and Chalk by night. The pupil is
+       always Marigold.
+     • The logo never sits on a pattern, and patterns never sit behind text.
      • Gasoek One (caps) for page headings only; Inter for everything else.
-     • Flat and soft: no gradients, no neon, nothing "trippy".
+     • Flat colour: no gradients, no outlines on the logo, no effects.
    ========================================================================== */
+
+@font-face { font-family: "Gasoek One"; src: url("/fonts/GasoekOne-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/Inter-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/Inter-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/Inter-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
   /* --- Brand palette (same in both themes) ------------------------------- */
-  --white:   #FFFFFF;
-  --lilac:   #F0D4FB;   /* calm and insight: panels and hero blocks */
-  --green:   #D4F5C8;   /* care: text boxes and callouts */
-  --butter:  #FFF1A8;   /* warmth: tags and highlights */
-  --ink:     #1C1824;   /* text and the eye */
-  --indigo:  #4353E0;   /* Ajna Indigo: the bindu only (+ one highlight) */
-  --on-pastel: var(--ink);   /* pastels always carry Ink text */
+  --indigo:   #2F22CE;
+  --midnight: #120E3D;
+  --chalk:    #F8F3E7;
+  --marigold: #FFB000;
+  --madder:   #E63A1E;
+  --neel:     #6E8BFF;
 
   /* --- Theme colours: light ---------------------------------------------- */
-  --bg:       var(--white);  /* page */
-  --surface:  #F6F4F9;       /* cards (soft) */
-  --text:     var(--ink);
-  --muted:    #625C6C;       /* 6.3 : 1 on White */
-  --line:     rgba(28, 24, 36, 0.12);
-  --line-2:   rgba(28, 24, 36, 0.28);
-  --btn-bg:   var(--ink);    /* buttons: Ink in light, Lilac in night */
-  --btn-text: var(--white);
-  --logo-ink: var(--ink);    /* lids and letters: Ink, White on dark */
-  --input:    var(--white);
+  --bg:       var(--chalk);
+  --text:     var(--midnight);
+  --muted:    color-mix(in srgb, var(--midnight) 76%, var(--chalk));
+  --accent:   var(--indigo);     /* focus rings */
+  --btn-bg:   var(--indigo);
+  --btn-text: var(--chalk);
+  --input:    #FFFFFF;           /* checkbox */
+  --jaali-ground: var(--indigo); /* footer pattern */
+  --jaali-lid:    var(--chalk);
+  --jaali-dot:    var(--neel);
+  --jaali-ring:   var(--indigo);
 
   /* --- Typography ---------------------------------------------------------- */
   --font-display: "Gasoek One", "Rubik Black", "Arial Black", sans-serif;
   --font-body: "Inter", -apple-system, "Segoe UI", sans-serif;
 
-  /* --- Shape / layout ------------------------------------------------------ */
-  --radius-sm:   12px;
-  --radius:      22px;
-  --radius-lg:   28px;
-  --radius-pill: 999px;
-  --container:   1240px;
-  --gutter:      20px;
+  /* --- Layout -------------------------------------------------------------- */
+  --gutter: max(20px, 4vw);
+  --jaali-height: 128px;         /* always two rows of eyes */
 
   color-scheme: light;
 }
 
-/* --- Theme colours: night (base colours swap, pastels stay) --------------- */
+/* --- Theme colours: night -------------------------------------------------- */
 :root[data-theme="night"] {
-  --bg:       var(--ink);
-  --surface:  #2A2533;
-  --text:     #F4F1F6;
-  --muted:    #A9A2B3;
-  --line:     rgba(244, 241, 246, 0.14);
-  --line-2:   rgba(244, 241, 246, 0.3);
-  --btn-bg:   var(--lilac);
-  --btn-text: var(--ink);
-  --logo-ink: var(--white);
-  --input:    var(--surface);
+  --bg:       var(--midnight);
+  --text:     var(--chalk);
+  --muted:    color-mix(in srgb, var(--chalk) 78%, var(--midnight));
+  --accent:   var(--neel);
+  --btn-bg:   var(--marigold);
+  --btn-text: var(--midnight);
+  --input:    #1D1857;
+  --jaali-ground: var(--marigold);
+  --jaali-lid:    var(--midnight);
+  --jaali-dot:    var(--madder);
+  --jaali-ring:   var(--midnight);
 
   color-scheme: dark;
 }
@@ -77,275 +77,152 @@
    Base / reset
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.55;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font: 400 17px/1.55 var(--font-body);
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;                      /* never allow horizontal scroll */
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.3s, color 0.3s;
 }
-img, video, canvas, svg { max-width: 100%; }
-img { display: block; }
-a { color: inherit; }
-a:hover { opacity: 0.8; }
-button { font: inherit; color: inherit; cursor: pointer; }
+main { flex: 1 0 auto; }                 /* footer sits at the bottom on tall screens */
+a { color: inherit; text-underline-offset: 3px; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
 h1, h2, h3, p { margin: 0; }
 [hidden] { display: none !important; }
-::selection { background: var(--lilac); color: var(--ink); }
-:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
-
-/* Grid/flex children must be allowed to shrink below their min-content width,
-   otherwise long content overflows the viewport on phones. Apply liberally. */
-.hero__grid > *, .signup__row > * { min-width: 0; }
-
-/* ============================================================================
-   Layout + utilities
-   ========================================================================== */
-.container { width: 100%; max-width: var(--container); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+::selection { background: var(--marigold); color: var(--midnight); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* Pastel tag (pill). Butter for highlights, Lilac/Green for categories. */
-.tag {
-  display: inline-block;
-  padding: 5px 14px;
-  border-radius: var(--radius-pill);
-  background: var(--butter);
-  color: var(--on-pastel);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.4;
-}
+/* ============================================================================
+   Header: the event logo and the day/night switch
+   ========================================================================== */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px var(--gutter); }
+.logo { display: block; width: 176px; line-height: 0; color: var(--text); }
+.logo svg { width: 100%; height: auto; }
+.logo__pupil { fill: var(--marigold); }
+.logo__glint { fill: var(--chalk); }
+
+.theme-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px; border: 0; background: none; font-weight: 600; font-size: 15px; }
+.theme-toggle svg { width: 34px; height: 24px; }
+/* By day: a closed eye, for night. By night: an open one, for day. */
+.icon-open, [data-theme="night"] .icon-closed { display: none; }
+[data-theme="night"] .icon-open { display: block; }
 
 /* ============================================================================
-   Logo: the third eye, and the BEYOND wordmark with the eye as its O
+   Hero: a headline as wide as the page, then the copy beside the sign-up
    ========================================================================== */
-.eye { display: block; overflow: visible; }
-.eye__lid   { fill: var(--logo-ink); }
-.eye__white { fill: var(--lilac); }
-.eye__bindu { fill: var(--indigo); }
-
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 26px;
-  line-height: 1;
-  letter-spacing: 0.01em;
-  color: var(--logo-ink);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.wordmark .eye { width: 1.5em; height: auto; margin: 0 0.06em; flex: 0 0 auto; max-width: none; }
-.wordmark:hover { opacity: 1; }
-
-/* ============================================================================
-   Header / nav — page colour with a thin line underneath (brand guide p.15)
-   ========================================================================== */
-.nav { position: sticky; top: 0; z-index: 20; padding: 12px 0; background: var(--bg); }
-.nav__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 0;
-  box-shadow: inset 0 -1px 0 var(--line);
-}
-.nav__actions { display: flex; align-items: center; gap: 8px; }
-
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 18px 0 8px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--btn-bg);
-  color: var(--btn-text);
-  font: 600 14px var(--font-body);
-}
-.theme-toggle__icon { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; }
-.icon-sun { display: none; }
-[data-theme="night"] .icon-sun { display: block; }
-[data-theme="night"] .icon-moon { display: none; }
-
-/* ============================================================================
-   Buttons
-   ========================================================================== */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 12px 22px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--btn-bg);
-  color: var(--btn-text);
-  font-weight: 600;
-  font-size: 15px;
-  line-height: 1.2;
-  text-decoration: none;
-  text-align: center;
-  transition: transform 0.2s;
-}
-.btn:hover { transform: translateY(-1px); opacity: 1; }
-.btn:disabled { opacity: 0.6; transform: none; cursor: default; }
-
-/* ============================================================================
-   Hero: copy on the left, the sign-up callout on the right
-   ========================================================================== */
-.hero { padding: 28px 0 56px; }
-.hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  grid-template-areas: "copy signup";
-  gap: 28px 48px;
-  align-items: end;
-}
-.hero__copy { grid-area: copy; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding-top: 18px; }
+.hero { padding: 2vh var(--gutter) 48px; }
 .hero__title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(34px, 6.4vw, 92px);
-  line-height: 0.98;
-  letter-spacing: 0.005em;
+  font: 400 min(12.1vw, 24vh)/0.94 var(--font-display);
+  letter-spacing: -0.005em;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
-/* The one Indigo highlight on the page: a short bar under the heading. */
-.hero__bar { width: 92px; height: 7px; border-radius: var(--radius-pill); background: var(--indigo); }
-.hero__sub { max-width: 600px; font-size: clamp(16px, 1.5vw, 19px); color: var(--muted); }
+.hero__title span { display: block; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 5vw; padding-top: 26px; }
+.hero__date { margin-bottom: 12px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.hero__sub { max-width: 60ch; color: var(--muted); }
 .hero__sub p + p { margin-top: 0.8em; }
 
-
 /* ============================================================================
-   Sign-up (email capture, posts to /api/waitlist) — a Pastel Green callout
+   Sign-up (email capture, posts to /api/waitlist); also used by /privacy/delete
    ========================================================================== */
-.signup {
-  grid-area: signup;
-  max-width: 620px;
-  padding: 24px;
-  border-radius: var(--radius);
-  background: var(--green);
-  color: var(--on-pastel);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  color-scheme: light;   /* light checkboxes on the pastel in both themes */
-}
-.signup__title { font-weight: 700; font-size: clamp(18px, 1.9vw, 22px); line-height: 1.25; }
-.signup__fields { display: flex; flex-direction: column; gap: 10px; }
-.signup__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.signup, .signup__fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
+.signup__title { font: 700 20px/1.3 var(--font-body); text-wrap: balance; }
+.signup__row { display: flex; }
 .signup__input {
-  flex: 1 1 240px;
-  min-height: 52px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(28, 24, 36, 0.28);
-  background: var(--white);
-  color: var(--ink);
-  padding: 0 20px;
-  font: inherit;
-  font-size: 16px;            /* 16px+ stops iOS zooming into the field */
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 3px solid var(--text);
+  border-radius: 0;
+  background: transparent;
+  font-size: 19px;               /* 16px+ stops iOS zooming into the field */
 }
-.signup__input::placeholder { color: #6B6576; }
-/* The sign-up sits on Pastel Green in both themes, so its button stays Ink. */
-.signup__btn { flex: 0 0 auto; min-height: 52px; padding: 14px 26px; font-size: 16px; background: var(--ink); color: var(--white); }
+.signup__input::placeholder { color: var(--muted); opacity: 1; }
+.btn { min-height: 54px; padding: 0 22px; border: 0; border-radius: 0; background: var(--btn-bg); color: var(--btn-text); font-weight: 700; }
+.btn:hover { filter: brightness(1.1); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.signup__btn { flex: 0 0 auto; white-space: nowrap; }
+
 /* Consent checkbox (18+ and email consent in one, unticked). The whole
    label is the tap target (>= 44px tall). */
-.consent { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 4px 0; font-size: 14px; line-height: 1.45; cursor: pointer; }
-.consent__box { flex: 0 0 auto; width: 22px; height: 22px; margin: 0; accent-color: var(--ink); cursor: pointer; }
-.consent a, .page a, .footer a { text-decoration: underline; text-underline-offset: 2px; }
-/* Turnstile bot check: fills the form width ("compact" under 300px, see turnstile.js). */
-.turnstile { width: 100%; min-width: 0; }
-/* Errors are Ink and bold: Red is kept for legal warnings only. */
-.form__msg { font-size: 14px; font-weight: 600; }
+.consent { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; min-height: 44px; padding: 4px 0; font-size: 14px; line-height: 1.5; cursor: pointer; }
+.consent__box { appearance: none; display: grid; place-items: center; width: 26px; height: 26px; margin: 0; border: 2px solid currentColor; border-radius: 0; background: var(--input); cursor: pointer; }
+.consent__box:checked { background: var(--btn-bg); border-color: var(--btn-bg); }
+.consent__box:checked::after { content: ""; width: 7px; height: 13px; border: solid var(--btn-text); border-width: 0 3px 3px 0; transform: translateY(-2px) rotate(45deg); }
+
+/* Turnstile bot check ("compact" under 300px, see turnstile.js). */
+.turnstile { width: 100%; max-width: 400px; min-width: 0; min-height: 65px; }
+.form__msg { font-size: 15px; font-weight: 600; }
 .form__msg:empty { display: none; }
-.signup__done { padding: 14px 18px; border-radius: 14px; background: var(--butter); color: var(--ink); font-weight: 600; }
+.signup__done { font: 700 22px/1.35 var(--font-body); }
 
 /* ============================================================================
-   Footer — the brand disclaimer on every page
+   Footer: the jaali (drawn by brand.js), then the disclaimer and links
    ========================================================================== */
-.footer { padding: 0 0 28px; }
-.footer__card {
-  padding: 26px;
-  border-radius: var(--radius);
-  background: var(--surface);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.footer__disclaimer { max-width: 900px; font-size: 13px; line-height: 1.6; color: var(--muted); }
-.footer__links { font-size: 14px; color: var(--muted); }
+.jaali { height: var(--jaali-height); background: var(--jaali-ground); overflow: hidden; line-height: 0; touch-action: pan-y; }
+.jaali svg { display: block; }
+.jaali__lids  { fill: var(--jaali-lid); }
+.jaali__dots  { fill: var(--jaali-dot); }
+.jaali__ring  { fill: var(--jaali-ring); }
+.jaali__pupil { fill: var(--marigold); }
+.jaali__glint { fill: var(--chalk); }
+.jaali__eye { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.jaali__eye.is-open { transform: scale(1); transition-duration: 0.2s; }
+
+.footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; padding: 20px var(--gutter) 24px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.footer__disclaimer { padding: 11px 0; }
+.footer__links { display: flex; gap: 22px; color: var(--text); }
+.footer__links a { padding: 11px 0; }
 
 /* ============================================================================
    Text pages (privacy notice, delete my data) — public/page.js
    ========================================================================== */
-.page { max-width: 780px; padding-top: 40px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 14px; }
-.page__title { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(30px, 6vw, 56px); line-height: 1; overflow-wrap: anywhere; }
-.page__bar { width: 80px; height: 6px; border-radius: var(--radius-pill); background: var(--indigo); margin-bottom: 6px; }
+.page { width: 100%; max-width: calc(760px + 2 * var(--gutter)); padding: 4vh var(--gutter) 64px; display: flex; flex-direction: column; gap: 14px; }
+.page__title { margin-bottom: 8px; font: 400 clamp(32px, 7vw, 72px)/0.98 var(--font-display); text-transform: uppercase; overflow-wrap: anywhere; }
 .page__meta { font-size: 14px; color: var(--muted); }
-.page__lead { font-size: 17px; }
-.page__h2 { margin-top: 18px; font-weight: 700; font-size: 20px; line-height: 1.3; }
-.page p { color: var(--text); }
-.page .page__meta { color: var(--muted); }
-.page__card { padding: 24px; border-radius: var(--radius); background: var(--green); color: var(--on-pastel); display: flex; flex-direction: column; gap: 16px; color-scheme: light; }
-.page__card p { color: var(--on-pastel); }
-.page__btn { align-self: flex-start; min-height: 52px; padding: 14px 26px; font-size: 16px; background: var(--ink); color: var(--white); }
+.page__lead { font-size: 18px; }
+.page__h2 { margin-top: 26px; font: 700 20px/1.3 var(--font-body); }
+.page__h2 + p { margin-top: 8px; }
+#p-sections p + p { margin-top: 10px; }
+.page__card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.page__btn { justify-self: start; }
 .page__links { margin-top: 18px; font-size: 15px; }
-
-/* ============================================================================
-   Loader — fades out once main.js has built the page
-   ========================================================================== */
-.loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: var(--bg); transition: opacity .5s ease, visibility 0s linear .5s; }
-.is-ready .loader { opacity: 0; visibility: hidden; }
+.page__links a { display: inline-block; padding: 10px 0; }
 
 /* ============================================================================
    Responsive
    ----------------------------------------------------------------------------
-   Mobile-first is a hard requirement for this project — see AGENTS.md.
-   Breakpoints: 860px (stack the hero), 760px (icon-only theme toggle),
-   520px (small phone: stacked sign-up).
+   Mobile-friendliness is a hard requirement for this project — see AGENTS.md.
+   Breakpoints: 860px (stack the copy and the sign-up), 620px (phone: the
+   button drops under the email field, thinner footer pattern).
    Rules to always respect on mobile:
      • No horizontal scrolling (body overflow-x: clip + sized elements).
      • Display type scales down to fit narrow viewports.
      • Touch targets >= ~44px.
    ========================================================================== */
 @media (max-width: 860px) {
-  .hero { padding-top: 12px; }
-  .hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "signup"; gap: 26px; }
-  .hero__copy { padding-top: 8px; }
-  .hero__title { font-size: clamp(30px, 10.4vw, 80px); }
+  .hero__title { font-size: 11.6vw; }
+  .hero__grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (max-width: 760px) {
-  .theme-toggle__word { display: none; }
-  .theme-toggle { width: 44px; padding: 0; justify-content: center; }
-}
-
-@media (max-width: 520px) {
-  :root { --gutter: 16px; }
-  .nav { padding: 10px 0; }
-  .nav__bar { padding: 8px 0; }
-  .wordmark { font-size: 22px; }
-  .signup { padding: 18px; }
-  .signup__btn { flex: 1 1 100%; }
-  /* Borrow some of the card's padding so 375px phones fit the 300px widget. */
-  .turnstile { width: calc(100% + 16px); margin: 0 -8px; }
-  .footer__card { padding: 20px; }
-  .page { padding-top: 28px; }
-  .page__card { padding: 18px; }
-  .page__btn { align-self: stretch; }
+@media (max-width: 620px) {
+  :root { --jaali-height: 96px; }
+  .signup__row { flex-direction: column; gap: 10px; }
+  .signup__input { flex: none; width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  body, .btn, .loader { transition: none; }
+  .jaali__eye { transition: none; }
 }

@@ -6,7 +6,7 @@
   },
 
   "hero": {
-    "kicker": "Coming in March 2027 · Dates and venue to be announced",
+    "kicker": "March 2027 | New Delhi",
     "titleLine1": "The Ancient.",
     "titleLine2": "The New.",
     "subtitle": [
@@ -16,14 +16,14 @@
   },
 
   "signup": {
-    "title": "Hear first when dates, venue, speakers and tickets are announced.",
+    "title": "Subscribe to the Newsletter",
     "label": "Email address",
     "placeholder": "you@example.com",
     "cta": "Keep me posted",
     "invalid": "Please enter a valid email address.",
-    "success": "Thank you. You’re on the list, and we’ll be in touch with news.",
+    "success": "Thank you. You’re on the list, and we’ll be in touch.",
     "error": "Something went wrong. Please try again, or write to team@thebeyondconvention.com",
-    "consent": "I’m 18 or older and agree to receive emails from Beyond Convention about the event. Unsubscribing at any time deletes my email from your records.",
+    "consent": "I’m 18 or older and agree to receive emails from Beyond Convention. Unsubscribing at any time deletes my email from your records.",
     "privacyLink": "Privacy notice",
     "consentRequired": "Please tick the box to agree to receive our emails.",
     "botCheck": "Please complete the security check and try again."

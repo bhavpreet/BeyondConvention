@@ -19,11 +19,17 @@
   window.BCTurnstile = {
     mount(el, action) {
       let id = null;
-      ready(() => {
-        // Always light: both forms sit on Pastel Green, which stays the same at night.
+      const night = () => document.documentElement.dataset.theme === "night";
+      const render = () => {
+        if (id !== null) window.turnstile.remove(id);
         // "flexible" needs at least 300px; narrow phones get the compact widget.
         const size = el.clientWidth >= 300 ? "flexible" : "compact";
-        id = window.turnstile.render(el, { sitekey, action, size, theme: "light" });
+        id = window.turnstile.render(el, { sitekey, action, size, theme: night() ? "dark" : "light" });
+      };
+      ready(() => {
+        render();
+        // The widget can't change colour once drawn, so redraw it with the day/night switch.
+        new MutationObserver(() => { if (el.offsetParent) render(); }).observe(document.documentElement, { attributeFilter: ["data-theme"] });
       });
       return {
         token: () => (id !== null && window.turnstile ? window.turnstile.getResponse(id) || "" : ""),
