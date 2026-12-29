@@ -11,7 +11,8 @@
 // the bundled public/content.json with those overrides applied. So:
 //   - a row that is unticked, deleted or empty falls back to the repo's text;
 //   - if Notion is down or misconfigured, the last good copy keeps serving;
-//   - with no Notion configured at all, the site serves content.json as is.
+//   - with no Notion configured (NOTION_DATABASE_ID empty, as now), the site
+//     serves content.json as is and ignores any text left in KV.
 
 const KV_KEY = "cms:overrides";
 const NOTION_VERSION = "2022-06-28";
@@ -108,6 +109,7 @@ export function applyOverrides(content, overrides) {
 // If KV can't be read (e.g. the free plan's daily read limit), or anything
 // else goes wrong, serve the repo's content.json rather than an error.
 export async function serveContent(request, env) {
+  if (!cmsConfigured(env)) return env.ASSETS.fetch(request);
   let stored = null;
   try {
     stored = await env.WAITLIST.get(KV_KEY, "json");
@@ -141,6 +143,7 @@ export async function serveContent(request, env) {
 export async function getContent(env) {
   const base = await env.ASSETS.fetch(new Request("https://assets.local/content.json"));
   const content = await base.json();
+  if (!cmsConfigured(env)) return content;
   try {
     const stored = await env.WAITLIST.get(KV_KEY, "json");
     if (stored && stored.overrides) return applyOverrides(content, stored.overrides);

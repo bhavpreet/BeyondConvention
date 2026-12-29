@@ -60,7 +60,13 @@ edit the site without touching code:
 | Hero kicker / title / subtitle | `public/content.json` → `hero`                   |
 | Sign-up form wording           | `public/content.json` → `signup`                 |
 
-## Editing text in Notion
+## Editing text in Notion (switched off)
+
+**Off since 29 December 2026.** The site's text comes only from
+`public/content.json`; editing the Notion table changes nothing. To switch it
+back on, first bring the table's rows in line with `content.json` (published
+rows override it), then set `NOTION_DATABASE_ID` in `wrangler.jsonc` to
+`4374bad3bb7e80e498cad882c559dd19` and deploy. How it works when on:
 
 The site's text can also be edited in a Notion table, without a deploy. Each
 row is one piece of text:

@@ -107,7 +107,13 @@ no dates, venue, tickets or programme until those are fixed.
 | Hero kicker / title / subtitle | `public/content.json` → `hero`                   |
 | Sign-up form wording           | `public/content.json` → `signup`                 |
 
-## Editing text in Notion
+## Editing text in Notion (switched off)
+
+**Off since 29 December 2026.** The site's text comes only from
+`public/content.json`; editing the Notion table changes nothing. To switch it
+back on, first bring the table's rows in line with `content.json` (published
+rows override it), then set `NOTION_DATABASE_ID` in `wrangler.jsonc` to
+`4374bad3bb7e80e498cad882c559dd19` and deploy. How it works when on:
 
 The site's text can also be edited in a Notion table, without a deploy. Each
 row is one piece of text:
@@ -182,7 +188,7 @@ wrangler deploy     # deploy to the Beyond Conference account (beconv.beyond-con
 ## Conventions
 
 - Content is **data, not markup** — don't hardcode copy into `index.html` or
-  `main.js`; add it to the JSON files instead. Text published in Notion
+  `main.js`; add it to the JSON files instead. When the Notion sync is on (it is off now), text published in Notion
   overrides `content.json` key by key, so after adding new keys run
   `scripts/notion-setup.mjs --database …` to give editors rows for them.
 - Keep the design **token-driven** — no magic colour/font values outside the

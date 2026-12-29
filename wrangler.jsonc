@@ -29,7 +29,9 @@
   // Notion CMS (src/cms.js). The token and refresh key are secrets:
   //   wrangler secret put NOTION_TOKEN
   //   wrangler secret put CMS_REFRESH_KEY
-  // Leave NOTION_DATABASE_ID empty to serve public/content.json unchanged.
+  // Switched OFF on 29 December 2026: an empty NOTION_DATABASE_ID serves
+  // public/content.json unchanged. To switch it back on, set it to
+  // "4374bad3bb7e80e498cad882c559dd19" (the team's table) and deploy.
   //
   // Mailing list (src/list.js, src/mail.js). Secrets:
   //   wrangler secret put RESEND_API_KEY          Resend API key (full access)
@@ -40,7 +42,7 @@
   // RESEND_WELCOME_TEMPLATE: id or alias of the published welcome template in
   // Resend; leave empty to add people to the list without a welcome email.
   "vars": {
-    "NOTION_DATABASE_ID": "4374bad3bb7e80e498cad882c559dd19",
+    "NOTION_DATABASE_ID": "",
     "SITE_URL": "https://thebeyondconvention.com",
     "MAIL_FROM": "Beyond Convention <no-reply@thebeyondconvention.com>",
     "RESEND_WELCOME_TEMPLATE": "",
@@ -50,7 +52,7 @@
     "ALERT_AT": "900"
   },
 
-  // Every 10 minutes: pull published text from Notion, retry pending sign-ups.
+  // Every 10 minutes: retry pending sign-ups (and pull Notion text, when that is on).
   "triggers": {
     "crons": ["*/10 * * * *"]
   },
