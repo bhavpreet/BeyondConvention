@@ -28,7 +28,7 @@ Madder is for shapes only: it reaches 4.2:1 on White, 4.3:1 on Midnight, 3.8:1
 under Chalk and 2.3:1 on Marigold, and body text needs 4.5:1. Marigold is never
 text on White or Chalk (1.8:1).
 
-**Day and night.** Only the grounds change; the accents stay.
+**Day and night.** Night is the default. Only the grounds change; the accents stay.
 
 | Role       | Day      | Night             |
 | ---------- | -------- | ----------------- |

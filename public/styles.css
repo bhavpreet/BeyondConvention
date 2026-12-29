@@ -7,8 +7,8 @@
    ---------------
    Everything visual is driven by the CSS custom properties in the :root block
    below (the "design tokens"). Component rules only ever use tokens, never
-   raw colours or font names. The site has two themes: light (the default)
-   and night ([data-theme="night"], toggled from the header). For quick
+   raw colours or font names. The site has two themes: light
+   and night (the default, [data-theme="night"], toggled from the header). For quick
    experiments without touching CSS, override tokens in theme.json.
    ========================================================================== */
 
