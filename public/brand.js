@@ -15,7 +15,7 @@
       document.querySelectorAll("[data-theme-word]").forEach((w) => (w.textContent = night ? "Day" : "Night"));
       // Browser bar on phones: follow the page colour.
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = getComputedStyle(root).getPropertyValue(night ? "--midnight" : "--chalk").trim();
+      if (meta) meta.content = getComputedStyle(root).getPropertyValue(night ? "--midnight" : "--white").trim();
     };
     document.addEventListener("click", (e) => {
       if (!e.target.closest("[data-theme-toggle]")) return;

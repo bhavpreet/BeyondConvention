@@ -6,8 +6,9 @@ Guidance for AI agents (and humans) working in this repository.
 
 Landing page for **Beyond Convention Delhi 2027** — an evidence-based forum on
 psychedelic science, harm reduction and the future of consciousness in the age
-of AI. Styled to the Beyond Visual Identity Guide (December 2026): see README → "How to re-theme"
-for the brand rules the styles follow.
+of AI. Styled to the Beyond Brand Guidelines v0.5 plus Madder. **Read
+[BRAND.md](BRAND.md) before any visual change**: it holds the colour, type, logo
+and pattern rules.
 
 - **Stack:** plain HTML/CSS/JS static site + a thin Cloudflare Worker.
 - **Host:** Cloudflare Workers, deployed with `wrangler`.
@@ -27,6 +28,8 @@ public/
   privacy/delete.html  # unsubscribe / delete my data (/privacy/delete)
   content.json      # editable copy: hero, sign-up, privacy pages, emails
   theme.json        # optional design-token overrides (re-theme without CSS)
+BRAND.md            # brand rules (guide v0.5 + Madder)
+brand/logos/        # logo artwork, day and night versions
 src/index.js        # Worker: routes requests, runs the cron
 src/list.js         # mailing list: sign-up with consent, unsubscribe, delete my data
 src/mail.js         # every call to Resend (email provider)
@@ -158,17 +161,16 @@ Two ways (see README for the token table):
 2. **Quick palette experiments.** Edit `public/theme.json`; values there override
    the CSS defaults at runtime. Delete the file (or any key) to fall back to CSS.
 
-Key tokens: brand `--indigo`, `--midnight`, `--chalk`, `--marigold`, `--madder`,
-`--neel`; theme `--bg`, `--text`, `--muted`, `--btn-bg`, `--jaali-*`; fonts
-`--font-display` (Gasoek One, headings only) and `--font-body` (Inter), both
-self-hosted in `public/fonts`. Theme values live in `:root` and
-`:root[data-theme="night"]`; the brand colours are the same in both.
+Key tokens: brand `--midnight`, `--chalk`, `--marigold`, `--madder`; theme
+`--bg`, `--surface`, `--text`, `--muted`, `--btn-bg`, `--alert`, `--jaali-*`;
+type `--font-display`, `--font-body`, `--size-*`; shape `--radius-*`. Theme values
+live in `:root` and `:root[data-theme="night"]`; the brand colours are the same
+in both.
 
-Brand rules to keep (from the guide): no mushrooms, plants, pills or powders
-anywhere; no gradients or effects; the logo's letters are Midnight by day and
-Chalk by night with an always-Marigold pupil; the logo never sits on a pattern
-and patterns never sit behind text; Madder is used least; a disclaimer in every
-page footer (short version; the full one is on /privacy).
+**Brand rules:** follow `BRAND.md`. The ones most often broken: only those four
+colours (plus White as paper), Madder used least and never for text, the iris
+always Marigold, nothing on top of a pattern, Gasoek One for page headings only,
+no plants, mushrooms, pills or powders, and a disclaimer in every page footer.
 
 ## Commands
 

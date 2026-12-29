@@ -1,8 +1,9 @@
 # Beyond Convention Delhi 2027 — Website
 
 Single-page landing site for **Beyond Convention Delhi 2027**, styled to the
-**Beyond Visual Identity Guide (December 2026)**: Indigo, Midnight, Chalk and
-Marigold, big Gasoek One headlines, and a jaali of eyes in the footer.
+**Beyond Brand Guidelines v0.5 (December 2026)**: Midnight, Chalk, Marigold and
+a little Madder, big Gasoek One headlines, and a jaali of eyes in the footer.
+The rules are in [BRAND.md](BRAND.md).
 
 ## Stack
 
@@ -115,38 +116,31 @@ The site has a **light / night** theme toggle in the nav; day (light) is the def
 the `:root[data-theme="night"]` block right below `:root`. The visitor's choice
 is remembered in `localStorage`.
 
-Brand rules that the styles follow (the guide has the full list):
+The brand rules (colour, type, logo, patterns) are in [BRAND.md](BRAND.md).
+How this site applies them:
 
-- **Colour use:** Indigo leads; Midnight and Chalk are the grounds and the words;
-  Marigold is the accent; Madder is used least.
-- **Day** is Midnight on Chalk with Indigo buttons; **night** is Chalk on
-  Midnight with Marigold buttons.
-- **Logo:** the event lockup, inline in each page's header. Letters are Midnight
-  by day and Chalk by night, and the pupil is always Marigold (the team's choice;
-  the brand pack's own files use other pupil colours on some grounds). Never on a
-  pattern, never stretched, tilted, outlined or retyped.
+- **Logo:** the event lockup, inline in each page's header. Source files are in
+  `brand/logos`.
 - **Pattern:** the jaali of closed eyes in the footer, drawn by `public/brand.js`.
   Always two rows (`--jaali-height`), never behind text. Eyes open near the
   pointer, and all of them open after a sign-up.
-- **Icons and link preview:** straight from the brand pack (`favicon.*`,
-  `icon-*.png`, `beyond-share-*.png`).
-- **Imagery:** never mushrooms, plants, pills or powders; no gradients or effects.
-- **Footer:** the short website disclaimer from the guide's website sample
-  (p.29) on every page (`content.json` → `footer.disclaimer`); the full
-  disclaimer (p.36) is the last section of the privacy notice.
+- **Icons and link preview** (`favicon.*`, `icon-*.png`, `beyond-share-*.png`)
+  are made from the same logo files.
+- **Footer:** the guide's short website disclaimer on every page
+  (`content.json` → `footer.disclaimer`); the full one is the last section of
+  the privacy notice.
 - **Sign-up:** one unticked box covers the 18+ confirmation and email consent.
 
 A few useful tokens:
 
 | Token            | Value      | Purpose                                  |
 | ---------------- | ---------- | ---------------------------------------- |
-| `--indigo`       | `#2F22CE`  | the lead colour: buttons, footer pattern |
-| `--midnight`     | `#120E3D`  | text by day, page by night               |
-| `--chalk`        | `#F8F3E7`  | page by day, text by night               |
-| `--marigold`     | `#FFB000`  | the pupil; buttons by night              |
-| `--madder`       | `#E63A1E`  | rare: tiny dots in the night pattern     |
-| `--neel`         | `#6E8BFF`  | small details                            |
-| `--bg` / `--text` / `--muted` / `--btn-bg` | | theme colours (light and night) |
+| `--midnight`     | `#120E3D`  | leads: text and buttons by day, page by night |
+| `--chalk`        | `#F8F3E7`  | panels by day, text by night             |
+| `--marigold`     | `#FFB000`  | the iris; buttons by night               |
+| `--madder`       | `#E63A1E`  | rare: tiny pattern dots, the error bar   |
+| `--bg` / `--surface` / `--text` / `--muted` / `--btn-bg` | | theme colours (light and night) |
+| `--size-*`       |            | the guide's type sizes                   |
 | `--jaali-*`      |            | the footer pattern: colours and height   |
 | `--font-display` | Gasoek One | page headings, caps only                 |
 | `--font-body`    | Inter      | everything else                          |
