@@ -20,7 +20,7 @@ and pattern rules.
 public/
   index.html        # page shell / template
   styles.css        # design tokens (:root) + component styles + responsive rules
-  brand.js          # day/night switch + the footer pattern, on every page
+  brand.js          # day/night switch, the opening replay, the privacy pages' footer pattern
   main.js           # renders content.json into the page + the email sign-up
   page.js           # renders the privacy and "delete my data" pages
   turnstile.js      # Cloudflare Turnstile bot check on both forms (public site key)
@@ -54,13 +54,13 @@ Concrete rules:
   document.documentElement.clientWidth`.
 - **Display type must scale down.** The hero title and nav logo use
   `clamp()` / responsive `font-size` so big uppercase headings never overflow.
-  Keep an eye on the longest strings ("THE ANCIENT." in Gasoek One, the
+  Keep an eye on the longest strings ("THE ANCIENT," in Gasoek One, the
   BEYOND wordmark in the nav).
 - **Touch targets >= ~44px.** The theme toggle, the email field, the consent
   checkbox (its whole label) and the buttons must be comfortably tappable.
 - **Responsive breakpoints** (defined at the bottom of `styles.css`). Most
   grids are fluid (`auto-fit` / `flex-wrap`), so they reflow on their own:
-  - `860px`  — the hero stacks: copy, then the sign-up.
+  - `860px`  — the side panel (the column of eyes) moves on top of the copy.
   - `620px`  — phone: sign-up button drops under the email field, thinner
     footer pattern.
 - **Viewport meta tag** must remain present in `index.html` (`width=device-width,
@@ -115,7 +115,7 @@ row is one piece of text:
 | Column      | What it is                                                     |
 | ----------- | -------------------------------------------------------------- |
 | `Key`       | Where the text goes, as a path into `content.json`, e.g. `hero.kicker` |
-| `Text`      | The text. For lists (e.g. `hero.subtitle`), separate paragraphs with a blank line |
+| `Text`      | The text. For lists (e.g. `hero.subtitle`), separate paragraphs with a blank line; a single line break starts a new line |
 | `Published` | Only ticked rows go live                                       |
 | `Notes`     | Free notes for editors; the site ignores this                  |
 
@@ -162,7 +162,7 @@ Two ways (see README for the token table):
    the CSS defaults at runtime. Delete the file (or any key) to fall back to CSS.
 
 Key tokens: brand `--midnight`, `--chalk`, `--marigold`, `--madder`; theme
-`--bg`, `--surface`, `--text`, `--muted`, `--btn-bg`, `--alert`, `--jaali-*`;
+`--bg`, `--surface`, `--text`, `--muted`, `--btn-bg`, `--alert`, `--panel`, `--jaali-*`;
 type `--font-display`, `--font-body`, `--size-*`; shape `--radius-*`. Theme values
 live in `:root` and `:root[data-theme="night"]`; the brand colours are the same
 in both.

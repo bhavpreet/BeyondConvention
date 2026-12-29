@@ -27,12 +27,11 @@
   }
 
   /* ---------- Footer jaali: a lattice of closed eyes ----------
-     Two rows of eyes. They open near the pointer, a few stay open, and all of
-     them open after a sign-up. Colours come from styles.css (.jaali). */
+     On the privacy pages. Two rows of eyes: they open near the pointer, and a
+     few stay open. Colours come from styles.css (.jaali). */
 
   const REACH = 105; // px around the pointer in which eyes open
   let eyes = [];
-  let allOpen = false;
 
   function drawJaali(box) {
     const W = box.clientWidth;
@@ -60,7 +59,7 @@
   }
 
   function look(x, y) {
-    for (const e of eyes) e.el.classList.toggle("is-open", allOpen || e.keep || Math.hypot(e.x - x, e.y - y) < REACH);
+    for (const e of eyes) e.el.classList.toggle("is-open", e.keep || Math.hypot(e.x - x, e.y - y) < REACH);
   }
 
   function initJaali() {
@@ -75,12 +74,12 @@
   }
 
   window.BCBrand = {
-    // The sign-up thank-you: open every eye, from the middle outwards.
-    openAllEyes() {
-      allOpen = true;
-      const mid = innerWidth / 2;
-      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      for (const e of eyes) setTimeout(() => e.el.classList.add("is-open"), calm ? 0 : Math.abs(e.x - mid) * 1.1);
+    // The sign-up thank-you: play the landing page's opening again.
+    replayOpening() {
+      const steps = document.querySelectorAll(".opening__step");
+      steps.forEach((el) => (el.style.animation = "none"));
+      if (steps.length) steps[0].getBoundingClientRect(); // apply "none" before restoring
+      steps.forEach((el) => (el.style.animation = ""));
     },
   };
 

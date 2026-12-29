@@ -36,7 +36,8 @@
   --btn-text: var(--chalk);
   --input:    var(--white);      /* checkbox */
   --alert:    var(--madder);     /* the bar beside a form error; the words stay --text */
-  --jaali-ground: var(--midnight); /* footer pattern */
+  --panel:    var(--midnight);   /* the landing page's side panel */
+  --jaali-ground: var(--midnight); /* footer pattern on the privacy pages */
   --jaali-lid:    var(--chalk);
   --jaali-dot:    var(--madder);
   --jaali-ring:   var(--midnight);
@@ -70,6 +71,7 @@
   --btn-bg:   var(--marigold);
   --btn-text: var(--midnight);
   --input:    var(--surface);
+  --panel:    var(--surface);
   --jaali-ground: var(--marigold);
   --jaali-lid:    var(--midnight);
   --jaali-dot:    var(--madder);
@@ -122,19 +124,38 @@ h1, h2, h3, p { margin: 0; }
 [data-theme="night"] .icon-open { display: block; }
 
 /* ============================================================================
-   Hero: a headline as wide as the page, then the copy beside the sign-up
+   Landing page: "The Opening". The brand's primary column on a panel at the
+   left (on top on phones), the headline, copy and sign-up beside it.
    ========================================================================== */
-.hero { padding: 2vh var(--gutter) 48px; }
+.opening { flex: 1 0 auto; display: flex; }
+.opening__panel { flex: 0 0 36%; background: var(--panel); color: var(--chalk); }
+.opening__column { position: sticky; top: 0; display: grid; justify-items: center; align-content: center; gap: 4.5vh; height: 100vh; padding: 0 12%; }
+.opening__eyes { width: auto; max-width: 100%; height: min(58vh, 620px); }
+.opening .logo { width: min(240px, 100%); color: var(--chalk); }
+.opening__panel :focus-visible { outline-color: var(--marigold); }
+.opening__page { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.opening__page .nav { justify-content: flex-end; }
+
+/* The four steps open one after another once the loader lifts, and again
+   after a sign-up (brand.js). */
+.opening__step { transform-box: fill-box; transform-origin: center; }
+.is-ready .opening__step { animation: opening 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.is-ready .opening__step:nth-child(2) { animation-delay: 0.35s; }
+.is-ready .opening__step:nth-child(3) { animation-delay: 0.7s; }
+.is-ready .opening__step:nth-child(4) { animation-delay: 1.05s; }
+@keyframes opening { from { opacity: 0; transform: scaleY(0.05); } }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 26px; padding: 0 var(--gutter) 40px; }
 .hero__title {
-  font: 400 min(12.1vw, 24vh, var(--size-heading-max))/0.94 var(--font-display);
+  font: 400 min(6.9vw, 17vh, var(--size-heading-max))/0.94 var(--font-display);
   letter-spacing: -0.005em;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .hero__title span { display: block; }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 5vw; padding-top: 26px; }
+.hero .signup { max-width: 560px; padding-top: 6px; }
 .hero__date { margin-bottom: 12px; font-size: 16px; font-weight: 600; line-height: 1.4; }
-.hero__sub { max-width: 60ch; color: var(--muted); }
+.hero__sub { max-width: 60ch; color: var(--muted); white-space: pre-line; text-wrap: pretty; } /* a line break in the text is a line break on the page */
 .hero__sub p + p { margin-top: 0.8em; }
 
 /* ============================================================================
@@ -210,7 +231,7 @@ h1, h2, h3, p { margin: 0; }
    Responsive
    ----------------------------------------------------------------------------
    Mobile-friendliness is a hard requirement for this project — see AGENTS.md.
-   Breakpoints: 860px (stack the copy and the sign-up), 620px (phone: the
+   Breakpoints: 860px (the panel moves on top), 620px (phone: the
    button drops under the email field, thinner footer pattern).
    Rules to always respect on mobile:
      • No horizontal scrolling (body overflow-x: clip + sized elements).
@@ -218,8 +239,15 @@ h1, h2, h3, p { margin: 0; }
      • Touch targets >= ~44px.
    ========================================================================== */
 @media (max-width: 860px) {
+  .opening { flex-direction: column; position: relative; }
+  .opening__panel { flex: none; }
+  .opening__column { position: static; height: auto; gap: 20px; padding: 28px 0 26px; }
+  .opening__eyes { height: 232px; }
+  .opening .logo { width: 176px; }
+  .opening__page .nav { position: absolute; top: 0; right: 0; padding-top: 8px; color: var(--chalk); }
+  .opening__page .nav :focus-visible { outline-color: var(--marigold); }
+  .hero { align-content: start; gap: 20px; padding-top: 28px; }
   .hero__title { font-size: 11.6vw; }
-  .hero__grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 620px) {
@@ -230,4 +258,5 @@ h1, h2, h3, p { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .jaali__eye { transition: none; }
+  .is-ready .opening__step { animation: none; }
 }

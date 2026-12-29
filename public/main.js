@@ -99,7 +99,7 @@
           $("#signup-fields").hidden = true;
           $("#signup-title").hidden = true;
           $("#signup-done").hidden = false;
-          if (window.BCBrand) window.BCBrand.openAllEyes();
+          if (window.BCBrand) window.BCBrand.replayOpening();
         } else {
           msg.textContent = body.error || c.signup.error;
         }

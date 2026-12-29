@@ -74,7 +74,8 @@ Midnight), so use the files here instead of the pack's.
 - Patterns are built from the eye: the point, the line, the lens. They use
   Midnight, Marigold and Chalk, with Madder only as a small detail.
 - Never put text or the logo on a pattern. Give them a solid block beside it.
-- One pattern per screen. This site's is the jaali in the footer (`public/brand.js`).
+- One pattern per screen. The landing page has none: it uses the primary
+  logo column. The privacy pages have the jaali in the footer (`public/brand.js`).
 - Never mushrooms, leaves, pills, powders, "trippy" visuals or people who look intoxicated.
 
 ## Page parts

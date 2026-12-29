@@ -6,17 +6,17 @@
   },
 
   "hero": {
-    "kicker": "March 2027 | New Delhi",
-    "titleLine1": "The Ancient.",
-    "titleLine2": "The New.",
+    "kicker": "MARCH 2027 | NEW DELHI",
+    "titleLine1": "The Ancient,",
+    "titleLine2": "The New",
     "subtitle": [
-      "An evidence-based forum on psychedelic science, harm reduction and the past and future of consciousness.",
-      "The vision is to bring together the worlds of modern medicine, neuroscience, psychology, traditional knowledge systems, indigenous wisdom, policy and research."
+      "How does ancient Indian wisdom link with current Psychedelic Research?\nWhat are altered states?\nWho are we beyond?",
+      "India’s first evidence-based convention on Psychedelic Science, Harm Reduction, and the future of Consciousness, moving seamlessly between expert speakers, panels and experiential workshops, all within a span of one day."
     ]
   },
 
   "signup": {
-    "title": "Subscribe to the Newsletter",
+    "title": "Sign Up To Go Beyond",
     "label": "Email address",
     "placeholder": "you@example.com",
     "cta": "Keep me posted",

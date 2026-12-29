@@ -2,7 +2,7 @@
 
 Single-page landing site for **Beyond Convention Delhi 2027**, styled to the
 **Beyond Brand Guidelines v0.5 (December 2026)**: Midnight, Chalk, Marigold and
-a little Madder, big Gasoek One headlines, and a jaali of eyes in the footer.
+a little Madder, big Gasoek One headlines, and the brand's column of opening eyes beside the copy.
 The rules are in [BRAND.md](BRAND.md).
 
 ## Stack
@@ -18,7 +18,7 @@ The rules are in [BRAND.md](BRAND.md).
 public/
   index.html        # page shell / template
   styles.css        # design tokens (:root) + all component styles
-  brand.js          # day/night switch + the footer pattern, on every page
+  brand.js          # day/night switch, the opening replay, the privacy pages' footer pattern
   main.js           # renders content.json into the page + the email sign-up
   page.js           # renders the privacy and "delete my data" pages
   turnstile.js      # Cloudflare Turnstile bot check on both forms (public site key)
@@ -121,9 +121,11 @@ How this site applies them:
 
 - **Logo:** the event lockup, inline in each page's header. Source files are in
   `brand/logos`.
-- **Pattern:** the jaali of closed eyes in the footer, drawn by `public/brand.js`.
+- **Pattern:** the jaali of closed eyes in the footer of the privacy pages, drawn by `public/brand.js`.
   Always two rows (`--jaali-height`), never behind text. Eyes open near the
-  pointer, and all of them open after a sign-up.
+  pointer.
+- **Landing page:** the primary logo column on a side panel. It opens step by step
+  on load, and again after a sign-up.
 - **Icons and link preview** (`favicon.*`, `icon-*.png`, `beyond-share-*.png`)
   are made from the same logo files.
 - **Footer:** the guide's short website disclaimer on every page
@@ -141,7 +143,8 @@ A few useful tokens:
 | `--madder`       | `#E63A1E`  | rare: tiny pattern dots, the error bar   |
 | `--bg` / `--surface` / `--text` / `--muted` / `--btn-bg` | | theme colours (light and night) |
 | `--size-*`       |            | the guide's type sizes                   |
-| `--jaali-*`      |            | the footer pattern: colours and height   |
+| `--panel`        |            | the landing page's side panel            |
+| `--jaali-*`      |            | the privacy pages' footer pattern        |
 | `--font-display` | Gasoek One | page headings, caps only                 |
 | `--font-body`    | Inter      | everything else                          |
 
