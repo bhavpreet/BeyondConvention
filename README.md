@@ -117,10 +117,12 @@ There are two ways, both safe:
    to fall back to the CSS defaults. Top-level keys override the light theme;
    keys inside a `"night"` object override the night theme.
 
-The site has a **light / night** theme toggle in the nav; night is the default
-(set on `<html data-theme="night">` in `index.html`). Night tokens live in
-the `:root[data-theme="night"]` block right below `:root`. The visitor's choice
-is remembered in `localStorage`.
+The site always shows the **night** theme (set on `<html data-theme="night">` in
+each page). The day/night button was removed on 30 December 2026, but the light
+theme is still in `styles.css` (`:root`; night is the block right below it) and
+the switching code in `brand.js`: a button with `data-theme-toggle` works again.
+To remember the visitor's choice, also restore the small `psycon-theme` script in
+each page's `<head>` (see git history).
 
 The brand rules (colour, type, logo, patterns) are in [BRAND.md](BRAND.md).
 How this site applies them:

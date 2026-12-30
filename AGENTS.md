@@ -56,7 +56,7 @@ Concrete rules:
   `clamp()` / responsive `font-size` so big uppercase headings never overflow.
   Keep an eye on the longest strings ("THE ANCIENT," in Gasoek One, the
   BEYOND wordmark in the nav).
-- **Touch targets >= ~44px.** The theme toggle, the email field, the consent
+- **Touch targets >= ~44px.** The email field, the consent
   checkbox (its whole label) and the buttons must be comfortably tappable.
 - **Responsive breakpoints** (defined at the bottom of `styles.css`). Most
   grids are fluid (`auto-fit` / `flex-wrap`), so they reflow on their own:

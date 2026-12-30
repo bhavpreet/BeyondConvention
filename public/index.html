@@ -15,10 +15,6 @@
 <meta property="og:image:alt" content="Beyond Convention, Delhi 2027">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#120E3D">
-<script>
-  // Night is the default; apply a saved light/night choice before first paint (no flash).
-  try { var t = localStorage.getItem("psycon-theme"); if (t === "night" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
-</script>
 <!-- Loader: inline so it paints with the very first bytes, before styles.css. main.js adds
      .is-ready once the page is built; a timeout clears it anyway if something fails. -->
 <style>
@@ -74,14 +70,6 @@
     </div>
 
     <div class="opening__page">
-      <header class="nav">
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to day mode">
-          <svg class="icon-closed" viewBox="24 56 672 464" aria-hidden="true"><path fill="currentColor" d="M24 250Q360 470 696 250Q360 590 24 250Z"/></svg>
-          <svg class="icon-open" viewBox="24 56 672 464" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M24 288C144.96-21.12 575.04-21.12 696 288C575.04 597.12 144.96 597.12 24 288ZM511.87 288A151.87 151.87 0 1 1 208.13 288A151.87 151.87 0 1 1 511.87 288Z"/><circle class="logo__pupil" cx="360" cy="288" r="91"/></svg>
-          <span data-theme-word>Day</span>
-        </button>
-      </header>
-
       <main class="hero" id="top">
         <h1 class="hero__title"><span id="hero-line1"></span> <span id="hero-line2"></span></h1>
         <div>

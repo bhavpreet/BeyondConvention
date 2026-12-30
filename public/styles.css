@@ -8,7 +8,7 @@
    Everything visual is driven by the CSS custom properties in the :root block
    below (the "design tokens"). Component rules only ever use tokens, never
    raw colours or font names. The site has two themes: light
-   and night (the default, [data-theme="night"], toggled from the header). For quick
+   and night ([data-theme="night"]). The pages use night; there is no switch. For quick
    experiments without touching CSS, override tokens in theme.json.
    ========================================================================== */
 
@@ -136,7 +136,7 @@ h1, h2, h3, p { margin: 0; }
 .is-ready .opening__step:nth-child(4) { animation-delay: 1.05s; }
 @keyframes opening { from { opacity: 0; transform: scaleY(0.05); } }
 
-.hero { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 26px; padding: 0 var(--gutter) 40px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 26px; padding: 40px var(--gutter); }
 .hero__title {
   font: 400 min(6.9vw, 17vh, var(--size-heading-max))/0.94 var(--font-display);
   letter-spacing: -0.005em;
@@ -196,7 +196,7 @@ h1, h2, h3, p { margin: 0; }
 /* ============================================================================
    Text pages (privacy notice, delete my data) — public/page.js
    ========================================================================== */
-.page { width: 100%; max-width: calc(760px + 2 * var(--gutter)); padding: 4vh var(--gutter) 64px; display: flex; flex-direction: column; gap: 14px; }
+.page { width: 100%; max-width: calc(760px + 2 * var(--gutter)); padding: max(40px, 8vh) var(--gutter) 64px; display: flex; flex-direction: column; gap: 14px; }
 .page__title { margin-bottom: 8px; font: 400 clamp(32px, 6vw, 72px)/0.98 var(--font-display); text-transform: uppercase; overflow-wrap: anywhere; }
 .page__meta { font-size: 14px; color: var(--muted); }
 .page__lead { font-size: 18px; }
@@ -232,6 +232,7 @@ h1, h2, h3, p { margin: 0; }
   .page-body .opening__column { justify-items: start; padding: 18px var(--gutter); }
   .page-body .opening__page .nav { padding-top: 18px; }
   .page__title { font-size: clamp(32px, 7vw, 72px); }
+  .page { padding-top: 32px; }
   .hero { align-content: start; gap: 20px; padding-top: 28px; }
   .hero__title { font-size: 11.6vw; }
 }
