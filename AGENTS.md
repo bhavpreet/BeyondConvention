@@ -20,7 +20,7 @@ and pattern rules.
 public/
   index.html        # page shell / template
   styles.css        # design tokens (:root) + component styles + responsive rules
-  brand.js          # day/night switch, the opening replay, the privacy pages' footer pattern
+  brand.js          # day/night switch + the opening replay, on every page
   main.js           # renders content.json into the page + the email sign-up
   page.js           # renders the privacy and "delete my data" pages
   turnstile.js      # Cloudflare Turnstile bot check on both forms (public site key)
@@ -60,9 +60,9 @@ Concrete rules:
   checkbox (its whole label) and the buttons must be comfortably tappable.
 - **Responsive breakpoints** (defined at the bottom of `styles.css`). Most
   grids are fluid (`auto-fit` / `flex-wrap`), so they reflow on their own:
-  - `860px`  — the side panel (the column of eyes) moves on top of the copy.
-  - `620px`  — phone: sign-up button drops under the email field, thinner
-    footer pattern.
+  - `860px`  — the side panel (the column of eyes) moves on top of the copy;
+    the privacy pages then show only the logo.
+  - `620px`  — phone: sign-up button drops under the email field.
 - **Viewport meta tag** must remain present in `index.html` (`width=device-width,
   initial-scale=1`).
 
@@ -168,7 +168,7 @@ Two ways (see README for the token table):
    the CSS defaults at runtime. Delete the file (or any key) to fall back to CSS.
 
 Key tokens: brand `--midnight`, `--chalk`, `--marigold`, `--madder`; theme
-`--bg`, `--surface`, `--text`, `--muted`, `--btn-bg`, `--alert`, `--panel`, `--jaali-*`;
+`--bg`, `--surface`, `--text`, `--muted`, `--btn-bg`, `--alert`, `--panel`;
 type `--font-display`, `--font-body`, `--size-*`; shape `--radius-*`. Theme values
 live in `:root` and `:root[data-theme="night"]`; the brand colours are the same
 in both.

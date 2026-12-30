@@ -1,4 +1,4 @@
-// Shared by every page: the day/night switch and the jaali pattern in the footer.
+// Shared by every page: the day/night switch and the opening replay.
 // Loaded before main.js / page.js, which use window.BCBrand.
 
 (function () {
@@ -26,53 +26,6 @@
     sync();
   }
 
-  /* ---------- Footer jaali: a lattice of closed eyes ----------
-     On the privacy pages. Two rows of eyes: they open near the pointer, and a
-     few stay open. Colours come from styles.css (.jaali). */
-
-  const REACH = 105; // px around the pointer in which eyes open
-  let eyes = [];
-
-  function drawJaali(box) {
-    const W = box.clientWidth;
-    const H = box.clientHeight;
-    if (!W || !H) return;
-    const s = H / 2; // tile size: exactly two rows, so no eye is cut at an edge
-    const k = s * 0.4142;
-    const cols = Math.ceil(W / s) + 1;
-    const left = (W - (cols - 1) * s) / 2 - s / 2;
-    const flat = (x, y) => `M${x} ${y}Q${x + s / 2} ${y - k} ${x + s} ${y}Q${x + s / 2} ${y + k} ${x} ${y}Z`;
-    const tall = (x, y) => `M${x} ${y}Q${x + k} ${y + s / 2} ${x} ${y + s}Q${x - k} ${y + s / 2} ${x} ${y}Z`;
-    let lids = "", dots = "", open = "";
-    for (let j = 0; j <= 3; j++) {
-      for (let i = 0; i <= cols; i++) {
-        const x = left + i * s, y = (j - 0.5) * s, cx = x + s / 2, cy = y + s / 2, a = s * 0.055;
-        lids += flat(x, y) + tall(x, y);
-        dots += `M${cx} ${cy - a}L${cx + a} ${cy}L${cx} ${cy + a}L${cx - a} ${cy}Z`;
-        const keep = (i * 7 + j * 5) % 13 === 3;
-        open += `<g class="jaali__eye" data-x="${cx}" data-y="${y}"${keep ? " data-keep" : ""}><circle class="jaali__ring" cx="${cx}" cy="${y}" r="${s * 0.155}"/><circle class="jaali__pupil" cx="${cx}" cy="${y}" r="${s * 0.1}"/><circle class="jaali__glint" cx="${cx - s * 0.036}" cy="${y - s * 0.04}" r="${s * 0.033}"/></g>`;
-      }
-    }
-    box.innerHTML = `<svg width="${W}" height="${H}" focusable="false"><path class="jaali__lids" d="${lids}"/><path class="jaali__dots" d="${dots}"/>${open}</svg>`;
-    eyes = Array.from(box.querySelectorAll(".jaali__eye"), (el) => ({ el, x: +el.dataset.x, y: +el.dataset.y, keep: "keep" in el.dataset }));
-    look(-999, -999);
-  }
-
-  function look(x, y) {
-    for (const e of eyes) e.el.classList.toggle("is-open", e.keep || Math.hypot(e.x - x, e.y - y) < REACH);
-  }
-
-  function initJaali() {
-    const box = document.querySelector("[data-jaali]");
-    if (!box) return;
-    new ResizeObserver(() => drawJaali(box)).observe(box);
-    box.addEventListener("pointermove", (e) => {
-      const b = box.getBoundingClientRect();
-      look(e.clientX - b.left, e.clientY - b.top);
-    });
-    box.addEventListener("pointerleave", () => look(-999, -999));
-  }
-
   window.BCBrand = {
     // The sign-up thank-you: play the landing page's opening again.
     replayOpening() {
@@ -84,5 +37,4 @@
   };
 
   initTheme();
-  initJaali();
 })();
